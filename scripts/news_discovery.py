@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from news_diagnostics import archive, trace, recording
+
 from news_http import read_bounded
 
 from concurrent.futures import ThreadPoolExecutor
@@ -50,7 +52,7 @@ TITLE_TRADE_TERMS = re.compile(
 EXCLUDE = re.compile(
     r"\b(?:drug seizure|narcotics seizure|award ceremony|farewell ceremony|job vacancies)\b|"
     r"禁毒|贩毒|販毒|组织人事|招录公告|颁奖|頒獎|性別平等|活動圓滿成功|"
-    r"경연대회|역사적 가치|ICT services exports|domestic trade turnover|telecommunication performance indicators",
+    r"경연대회|역사적 가치|마약단속왕|마약수사관|수료식|ICT services exports|domestic trade turnover|telecommunication performance indicators",
     re.IGNORECASE,
 )
 PUBLICATION_LABEL = re.compile(
@@ -466,7 +468,7 @@ def armenia_road_notices(market: Market, window: date) -> tuple[list[dict], int]
     if not index:
         raise ValueError("亚美尼亚道路网页没有可核对的公告列表")
     index_days = {stamp.date() for stamp, _ in index.values()}
-    if not min(index_days) <= window <= max(index_days):
+    if not archive(ARMENIA_ROADS_INDEX, index_days, window):
         return [], 1
     nearby = [slug for slug, (stamp, _) in sorted(index.items(), key=lambda item: (
         item[1][0].date() != window, abs((item[1][0].date() - window).days), -item[1][0].timestamp(),
@@ -536,11 +538,14 @@ def discover_market(key: str | None, market: Market, window: date,
     source_checks = []
     direct_error = ""
     try:
-        notices, direct_checked, uncertain = local_market_notices(market, window)
+        with recording() as direct_checks:
+            notices, direct_checked, uncertain = local_market_notices(market, window)
     except (OSError, HTTPException, ValueError, RuntimeError, EOFError, LookupError, OverflowError) as error:
         from news_local_sources import reason
         direct_error = reason(error)
         notices, uncertain = [], 1
+    if not direct_error:
+        direct_error = next((item["stage"] + " " + item["issue"] for item in direct_checks if item["issue"]), "")
     if local_sources:
         from news_local_sources import scan_source
 
@@ -601,7 +606,7 @@ def discover_market(key: str | None, market: Market, window: date,
         if direct_issue:
             detail = f"{direct_issue['name']}：{direct_issue['issues'][-1]}"
     elif direct_checked and not failures:
-        state, detail = "checked_no_match", "已读当地官方发布记录，未发现符合日期和主题的消息"
+        state, detail = "checked_no_match", "已读当地发布记录，未发现符合日期和主题的消息"
     elif not ran:
         state, detail = "failed", next(iter(search_errors), "未能核实当地来源，未启用补充检索")
     else:
@@ -610,7 +615,7 @@ def discover_market(key: str | None, market: Market, window: date,
     if direct_error:
         detail += f"；专项来源 {direct_error}"
     return notices, {
-        "direct_error": direct_error, "id": market.id, "name": market.name, "region": market.region, "state": state,
+        "direct_error": direct_error, "direct_checks": direct_checks, "id": market.id, "name": market.name, "region": market.region, "state": state,
         "found": len(notices), "detail": detail, "search_queries": ran,
         "search_failures": search_errors,
         "official_links": official_links, "direct_checked": direct_checked, "pending_candidates": uncertain,
@@ -618,12 +623,28 @@ def discover_market(key: str | None, market: Market, window: date,
     }
 
 
+# Supplemental editorial desks must never inflate the fixed market denominator.
+SUPPLEMENTS = {
+    "eu": ("欧盟", "欧洲"), "ec": ("厄瓜多尔", "拉美"),
+    "cn": ("中国内地", "东亚及东南亚"), "tn": ("突尼斯", "非洲"),
+}
+
+
 def discover_markets(window: date, config: Path) -> tuple[list[dict], list[dict]]:
     from news_local_sources import load_sources
 
     markets = load_markets(config)
     local_sources = load_sources(Path(__file__).resolve().parent)
+    extras = []
+    if config.resolve() == Path(__file__).resolve().parent / "deploy" / "news-markets.json":
+        extras = [Market(mid, name, region, "", ()) for mid, (name, region) in SUPPLEMENTS.items()
+                  if mid in local_sources and not any(m.id == mid for m in markets)]
     key = _key("deepseek")
     with ThreadPoolExecutor(max_workers=min(len(markets), CONCURRENT_MARKETS)) as pool:
-        results = list(pool.map(lambda market: discover_market(key, market, window, local_sources.get(market.id, ())), markets))
+        def collect(market):
+            extra = market in extras
+            entries, check = discover_market(None if extra else key, market, window, local_sources.get(market.id, ()))
+            check["supplemental"] = extra
+            return entries, check
+        results = list(pool.map(collect, markets + extras))
     return [notice for notices, _ in results for notice in notices], [check for _, check in results]

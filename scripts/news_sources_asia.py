@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from news_diagnostics import archive, trace
+
 from news_http import read_bounded
 
 from datetime import date, datetime, timedelta
@@ -80,16 +82,16 @@ class OfficialRedirect(HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-def fetch_html(url: str, hosts: frozenset[str]) -> str:
+def fetch_html(url: str, hosts: frozenset[str], *, limit: int = MAX_PAGE, timeout: int = REQUEST_TIMEOUT) -> str:
     if not safe_url(url, hosts):
         raise OSError("官方来源地址无效")
     request = Request(url, headers={
         "User-Agent": "Mozilla/5.0 (compatible; Foreign Trade News Hunter/1.0)",
         "Accept": "text/html",
     })
-    with build_opener(OfficialRedirect(hosts)).open(request, timeout=REQUEST_TIMEOUT) as response:
-        payload = read_bounded(response, MAX_PAGE)
-        if len(payload) > MAX_PAGE:
+    with build_opener(OfficialRedirect(hosts)).open(request, timeout=timeout) as response:
+        payload = read_bounded(response, limit, transfer_seconds=2 * timeout)
+        if len(payload) > limit:
             raise ValueError("官方页面超出读取上限")
         return payload.decode(response.headers.get_content_charset("utf-8"), errors="replace")
 
@@ -224,9 +226,10 @@ def kyrgyz_index(html: str) -> tuple[dict, set[date]]:
 def kyrgyz_notices(market, window: date) -> tuple[list[dict], bool, int]:
     try:
         candidates, days = kyrgyz_index(fetch_html(KYRGYZ_INDEX, KYRGYZ_HOSTS))
-    except (OSError, ValueError):
+    except (OSError, ValueError) as error:
+        trace(KYRGYZ_INDEX, error)
         return [], False, 1
-    if not days or not min(days) <= window <= max(days):
+    if not archive(KYRGYZ_INDEX, days, window):
         return [], False, 1
     selected = [(url, stamp, title) for url, (stamp, title) in candidates.items() if stamp.date() == window]
     unresolved = max(0, len(selected) - MAX_ARTICLES)
@@ -276,17 +279,19 @@ def kazakh_notices(market, window: date) -> tuple[list[dict], bool, int]:
         index = KAZAKH_INDEX.format(page=page)
         try:
             current, covered = kazakh_index(fetch_html(index, KAZAKH_HOSTS), index)
-        except (OSError, ValueError):
+        except (OSError, ValueError) as error:
+            trace(index, error)
             unresolved += 1
             break
         if not covered:
+            trace(index, "目录未提取到带日期的记录")
             unresolved += 1
             break
         days.update(covered)
         candidates.update(current)
         if min(days) < window - timedelta(days=1):
             break
-    if not days or not min(days) <= window <= max(days):
+    if not archive(KAZAKH_INDEX.format(page=1), days, window):
         return [], False, max(unresolved, 1)
     selected = sorted(((url, day, title) for url, (day, title) in candidates.items()
                        if day in {window - timedelta(days=1), window}), key=lambda item: item[1], reverse=True)
@@ -328,11 +333,10 @@ def discover_local_notices(market, window: date) -> tuple[list[dict], bool, int]
             days = {day for day, _ in candidates.values()}
         else:
             candidates, days = vietnam_candidates(listing, index)
-    except (OSError, ValueError):
+    except (OSError, ValueError) as error:
+        trace(index, error)
         return [], False, 1
-    if not days:
-        return [], False, 1
-    if not min(days) <= window <= max(days):
+    if not archive(index, days, window):
         return [], False, 1
 
     # Vietnam publishes in UTC+7. The previous local day can contain the opening

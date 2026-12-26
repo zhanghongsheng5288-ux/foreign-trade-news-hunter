@@ -63,6 +63,7 @@ class Notice:
     publication_precision: str = "timestamp"
     source_date: str = ""
     attachment_url: str = ""
+    publisher: str = ""
 
 
 @dataclass(frozen=True)
@@ -452,7 +453,7 @@ def market_news(window: date, config: Path) -> tuple[list[Notice], list[dict]]:
         source = Source(market_id, record["market"], region, record["url"], "market")
         notices.append(Notice(source, record["title"], "", record["url"], stamp,
                               record.get("publication_precision", "timestamp"), record.get("source_date", ""),
-                              record.get("attachment_url", "")))
+                              record.get("attachment_url", ""), record.get("source_name", "")))
     return notices, checks
 
 
@@ -488,12 +489,14 @@ def publish_market_checks(folder: Path, window: date, notices: list[Notice],
             item["local_date"] = notice.source_date
         else:
             item["published_at"] = notice.published.isoformat(timespec="seconds")
+        if notice.publisher:
+            item["publisher"] = notice.publisher
         if https_url(notice.attachment_url):
             item["attachment_url"] = notice.attachment_url
         by_url = items_by_market.setdefault(market_id, {})
         if original or notice.url not in by_url:
             by_url[notice.url] = item
-    rows = []
+    rows, supplemental = [], []
     target_date = window.isoformat()
     for check in checks:
         items = list(items_by_market.get(check["id"], {}).values())
@@ -523,13 +526,15 @@ def publish_market_checks(folder: Path, window: date, notices: list[Notice],
                 state, detail = "incomplete", f"{readable.label}订阅或当地原文仍待核"
             elif feeds[0].detail:
                 detail += f"；{feeds[0].label}订阅：{feeds[0].detail}"
-        rows.append({"id": check["id"], "name": check["name"], "region": check["region"],
+        destination = supplemental if check.get("supplemental") else rows
+        destination.append({"id": check["id"], "name": check["name"], "region": check["region"],
                      "state": state, "found": len(items), "detail": detail, "items": items,
                      "originals": originals, "feed_candidates": candidates,
                      "has_gaps": bool(check.get("pending_candidates") or check.get("search_failures")
-                                      or candidates or ambiguous or any(f.state != "checked" for f in feeds)
+                                      or check.get("direct_error") or candidates or ambiguous or any(f.state != "checked" for f in feeds)
                                       or state not in ("verified", "checked_no_match")),
                      "direct_error": check.get("direct_error", ""),
+                     "direct_checks": check.get("direct_checks", []),
                      "direct_checked": check.get("direct_checked", False),
                      "search_queries": check.get("search_queries", 0),
                      "search_failures": check.get("search_failures", {}),
@@ -538,7 +543,8 @@ def publish_market_checks(folder: Path, window: date, notices: list[Notice],
                      "local_sources": check.get("local_sources", []),
                      "pending_candidates": check.get("pending_candidates", 0)})
     finished = datetime.now(BEIJING).isoformat(timespec="seconds")
-    report = {"date": window.isoformat(), "finished_at": finished, "markets": rows}
+    report = {"date": window.isoformat(), "finished_at": finished,
+              "markets": rows, "supplemental": supplemental}
     atomic_write(folder / "market-checks" / f"{window.isoformat()}.json",
                  json.dumps(report, ensure_ascii=False, indent=2) + "\n", replace=True)
     return report
@@ -601,13 +607,16 @@ def main() -> int:
         report = publish_market_checks(args.brief_dir, window, all_found, market_checks, titles, feed_checks)
         counts = Counter(row["state"] for row in report["markets"])
         markets = report["markets"]
+        extra = report["supplemental"]
         total = sum(row["found"] for row in markets)
         originals = sum(row["originals"] for row in markets)
         print(f"{window.isoformat()} 市场核查 {dict(counts)}，共 {total} 条"
               f"（已读 {originals} 条原文，订阅待核 {total - originals} 条）。")
+        if extra:
+            print("名单外另读到 %d 条原文，不计入上述市场。" % sum(r["originals"] for r in extra))
         if counts["verified"] + counts["checked_no_match"] == 0:
             return 1
-        return 3 if any(row["has_gaps"] for row in markets) else 0
+        return 3 if any(row["has_gaps"] for row in markets + extra) else 0
     with ThreadPoolExecutor(max_workers=13) as pool:
         scanning = pool.submit(market_news, window, args.markets) if args.markets else None
         results = list(pool.map(lambda source: fetch_source(source, window), sources))
@@ -638,8 +647,10 @@ def main() -> int:
         report = publish_market_checks(args.brief_dir, window, market_items, market_checks, titles, feed_checks)
         market_checks = report["markets"]
         status["market_states"] = dict(Counter(row["state"] for row in market_checks))
+        status["supplemental_originals"] = sum(r["originals"] for r in report["supplemental"])
+        status["supplemental_gaps"] = any(r["has_gaps"] for r in report["supplemental"])
     status["coverage_state"] = ("partial" if (args.markets and not market_checks)
-                                or any(row["has_gaps"] for row in market_checks)
+                                or status.get("supplemental_gaps") or any(row["has_gaps"] for row in market_checks)
                                 or any(c.state != "checked" for c in checks) else "complete")
     status["originals"] = sum(n.source.kind == "market" for n in notices)
     status["feed_candidates"] = len(notices) - status["originals"]

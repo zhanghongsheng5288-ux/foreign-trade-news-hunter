@@ -1,0 +1,211 @@
+[
+  {
+    "market": "hk",
+    "name": "香港特区政府新闻公报·中文每日目录",
+    "index": "https://www.info.gov.hk/gia/general/{year}{month}/{day}c.htm",
+    "hosts": [
+      "www.info.gov.hk"
+    ],
+    "href": "^/gia/general/\\d{6}/\\d{2}/P\\d+\\.htm$",
+    "terms": "進出口|食物安全|供應|貨物|通關|物流|運輸|碼頭|進口|貨櫃|暫停進口",
+    "article_body": "release",
+    "date_regex": "(\\d{4}年\\d{1,2}月\\d{1,2}日（星期.）<br\\s*/?>\\s*香港時間\\d{1,2}時\\d{1,2}分)",
+    "formats": [
+      "%Y年%m月%d日 香港時間%H時%M分"
+    ],
+    "zone": "Asia/Hong_Kong"
+  },
+  {
+    "market": "vn",
+    "name": "越南人民代表报·经济",
+    "index": "https://daibieunhandan.vn/kinh-te",
+    "hosts": [
+      "daibieunhandan.vn"
+    ],
+    "href": "^/[\\w-]+-\\d+\\.html$",
+    "terms": "xuất xứ|hàng hóa|logistics|cảng biển|thuế quan|phòng vệ thương mại|hải quan|xuất khẩu|nhập khẩu",
+    "article_body": "paragraphs",
+    "strict_terms": true
+  },
+  {
+    "market": "kz",
+    "name": "哈萨克斯坦总理府·哈萨克语新闻",
+    "index": "https://primeminister.kz/kz/news",
+    "hosts": [
+      "primeminister.kz"
+    ],
+    "href": "^/(?:kz/)?news/[\\w-]+-\\d+$",
+    "terms": "кеден|экспорт|импорт|көлік|тасымал|сауда|логистика|теміржол|транзит|жүк|порт",
+    "article_body": "paragraphs",
+    "date_regex": "<p class=\"article__date\">\\s*(\\d{1,2}\\s+\\w+\\s+\\d{4},\\s+\\d\\d:\\d\\d)",
+    "formats": [
+      "%d %m %Y, %H:%M"
+    ],
+    "zone": "Asia/Almaty",
+    "months": {
+      "қаңтар": 1,
+      "ақпан": 2,
+      "наурыз": 3,
+      "сәуір": 4,
+      "мамыр": 5,
+      "маусым": 6,
+      "шілде": 7,
+      "тамыз": 8,
+      "қыркүйек": 9,
+      "қазан": 10,
+      "қараша": 11,
+      "желтоқсан": 12
+    }
+  },
+  {
+    "market": "in",
+    "name": "印度《论坛报》·印度新闻",
+    "index": "https://www.tribuneindia.com/news/india/",
+    "hosts": [
+      "www.tribuneindia.com"
+    ],
+    "href": "^/news/india/[\\w-]+/$",
+    "terms": "\\b(?:rail freight|goods trains?|cargo|border trade|trade deal|consignments?|ports?|supply chains?)\\b",
+    "article_body": "paragraphs"
+  },
+  {
+    "market": "id",
+    "name": "印尼 Gema Sumatra·国内经济",
+    "index": "https://gemasumatra.com/feed/",
+    "hosts": [
+      "gemasumatra.com"
+    ],
+    "href": "^/(?:berita-nasional|ekonomi|bisnis|ekonomi-bisnis)/[\\w-]+/?$",
+    "terms": "pungutan|sawit|perdagangan|logistik|ekspor|impor|angkutan barang",
+    "article_body": "paragraphs",
+    "date_regex": "<meta\\s+property=[\"\\x27]article:published_time[\"\\x27]\\s+content=[\"\\x27]([^\"\\x27]+)"
+  },
+  {
+    "market": "id",
+    "name": "印尼安塔拉西苏门答腊分社·经济与全国动态",
+    "index": [
+      "https://sumbar.antaranews.com/ekonomi-bisnis",
+      "https://sumbar.antaranews.com/nasional",
+      "https://sumbar.antaranews.com/rss/terkini.xml"
+    ],
+    "hosts": [
+      "sumbar.antaranews.com"
+    ],
+    "href": "^/berita/\\d+/[\\w-]+/?$",
+    "terms": "pungutan|sawit|perdagangan|logistik|ekspor|impor|angkutan barang",
+    "article_body": "paragraphs"
+  },
+  {
+    "market": "sa",
+    "name": "阿拉伯新闻报·沙特贸易与港口",
+    "index": "https://www.arabnews.com/business",
+    "hosts": [
+      "www.arabnews.com"
+    ],
+    "href": "^/business/[\\w-]+-\\d+/?$",
+    "terms": "(?=.*\\b(?:saudi|ksa|riyadh|jeddah|dammam|mawani)\\b).*(?:\\bports?\\b|trade|cargo|supply chain|logistics|shipping|exports?|imports?|tariff|freight|crude|refiner|shipment)",
+    "article_body": "paragraphs",
+    "strict_terms": true
+  },
+  {
+    "market": "th",
+    "name": "泰国气象局·风浪和风暴预警",
+    "index": "https://www.tmd.go.th/en/warning-and-events/warning-storm",
+    "hosts": [
+      "www.tmd.go.th"
+    ],
+    "href": "^/en/warning-and-events/warning-storm/[\\w-]+$",
+    "terms": "waves?|gulf|storm|cyclone|typhoon|flood|heavy rain|monsoon",
+    "article_body": "paragraphs",
+    "date_regex": ">\\s*Date\\s+(\\d{1,2} \\w+ \\d{4})\\s*<",
+    "strict_terms": true
+  },
+  {
+    "market": "au",
+    "name": "澳大利亚气象局·灾害预警视频文字稿",
+    "index": "https://www.bom.gov.au/api/v1/content_list_rest/article+audio+video/100749+100064/100054+100039+100042+100034+100043",
+    "hosts": [
+      "www.bom.gov.au"
+    ],
+    "href": "^/video/[\\w-]+$",
+    "terms": "severe weather|cyclone|fire danger|flood|storms?|heavy rain",
+    "article_body": "transcript",
+    "index_decode": "bom",
+    "formats": [
+      "%a, %d/%m/%Y - %H:%M"
+    ],
+    "zone": "Australia/Melbourne",
+    "strict_terms": true
+  },
+  {
+    "market": "tn",
+    "name": "突尼斯《新闻报》·经济及对欧出口",
+    "index": "https://www.lapresse.tn/category/economie/feed/",
+    "hosts": [
+      "www.lapresse.tn"
+    ],
+    "href": "^/\\d{4}/\\d\\d/\\d\\d/[\\w-]+/$",
+    "terms": "emballage|douan|export|import|transport maritime|commerce ext|fret|approvisionnement",
+    "article_body": "paragraphs"
+  },
+  {
+    "market": "eu",
+    "name": "欧盟委员会环境总司·产品与包装法规",
+    "index": "https://environment.ec.europa.eu/news_en",
+    "hosts": [
+      "environment.ec.europa.eu"
+    ],
+    "href": "^/news/[\\w-]+_en$",
+    "terms": "packaging|waste|product|supply chain|chemical|plastics?|recycl|batteries|deforestation",
+    "article_body": "paragraphs",
+    "date_regex": "class=\"ecl-page-header__meta-item\">(\\d{1,2} \\w+ \\d{4})<"
+  },
+  {
+    "market": "ec",
+    "name": "厄瓜多尔《宇宙报》·生产与经济",
+    "index": "https://www.eluniverso.com/economia/produccion/",
+    "hosts": [
+      "www.eluniverso.com"
+    ],
+    "href": "^/economia/[\\w-]+/[\\w-]+-nota/$",
+    "terms": "petroecuador|refinería|petróleo|abastecimiento|puerto|carga|banano|camarón|combustibles?",
+    "article_body": "paragraphs"
+  },
+  {
+    "market": "cn",
+    "name": "福建省政府·福建要闻",
+    "index": "https://www.fj.gov.cn/xwdt/fjyw/",
+    "hosts": [
+      "www.fj.gov.cn"
+    ],
+    "href": "^/xwdt/fjyw/\\d{6}/t\\d{8}_\\d+\\.htm$",
+    "terms": "外贸|一线.*二线|自贸|海运|货运|通关|跨境|保税",
+    "article_body": "paragraphs",
+    "zone": "Asia/Shanghai"
+  },
+  {
+    "market": "cn",
+    "name": "怀化市政府·部门动态",
+    "index": "https://www.huaihua.gov.cn/huaihua/c101115/list.shtml",
+    "hosts": [
+      "www.huaihua.gov.cn"
+    ],
+    "href": "^/huaihua/c101115/\\d{6}/\\w+\\.shtml$",
+    "terms": "陆港|外贸|冷链|国际班列|铁海联运|跨境|通关",
+    "article_body": "paragraphs",
+    "date_regex": "发布时间[：:]\\s*(?:<[^>]+>\\s*)?(\\d{4}-\\d\\d-\\d\\d \\d\\d:\\d\\d)",
+    "zone": "Asia/Shanghai"
+  },
+  {
+    "market": "cn",
+    "name": "湖南日报华声在线·湖南在线",
+    "index": "https://hunan.voc.com.cn/",
+    "hosts": [
+      "hunan.voc.com.cn"
+    ],
+    "href": "^/news/\\d{6}/\\d+\\.html$",
+    "terms": "外贸|冷链|货运|陆港|铁海联运|跨境|通关|海运|国际班列|自贸|直达(?:东盟|马来西亚|欧洲|越南|泰国|中亚)",
+    "article_body": "paragraphs",
+    "zone": "Asia/Shanghai"
+  }
+]

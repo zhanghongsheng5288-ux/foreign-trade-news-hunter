@@ -1,0 +1,379 @@
+[
+  {
+    "market": "gb",
+    "name": "英国卫报·英国产品及贸易",
+    "index": "https://www.theguardian.com/business/rss",
+    "hosts": [
+      "www.theguardian.com"
+    ],
+    "href": "^/(?:business|politics|uk-news|environment|world)/",
+    "terms": "(?=.*\\b(?:UK|Britain|British|England|Scotland|Wales)\\b).*(?:tariff|import|export|trade|supply chain|customs|ports?\\b|freight|shipping|recall)",
+    "article_body": "paragraphs",
+    "strict_terms": true
+  },
+  {
+    "market": "it",
+    "name": "意大利 Shipping Italy·海运及港口",
+    "index": "https://www.shippingitaly.it/feed/",
+    "hosts": [
+      "www.shippingitaly.it"
+    ],
+    "href": "^/\\d{4}/\\d\\d/\\d\\d/",
+    "terms": "\\b(?:port[oi]|contain[e]?r|banchin\\w+|merci|trasport\\w+|logistic\\w+|terminal|navigazione|dazi|dogana|MSC)\\b",
+    "article_body": "paragraphs",
+    "date_regex": "<meta\\s+property=[\"\\x27]article:published_time[\"\\x27]\\s+content=[\"\\x27]([^\"\\x27]+)",
+    "metadata_date": false
+  },
+  {
+    "market": "mx",
+    "name": "墨西哥 T21·物流运输",
+    "index": "https://t21.com.mx/feed/",
+    "hosts": [
+      "t21.com.mx"
+    ],
+    "href": "^/[\\w-]+/?$",
+    "terms": "aduan|transporte de carga|puerto|logística|fletes|manzanillo|ferrocarril|contenedor|t-mec",
+    "article_body": "paragraphs"
+  },
+  {
+    "market": "pa",
+    "name": "巴拿马 América·经济",
+    "index": "https://www.panamaamerica.com.pa/economia",
+    "hosts": [
+      "www.panamaamerica.com.pa"
+    ],
+    "href": "^/economia/[\\w-]+",
+    "terms": "canal de panamá|puertos?|comercio exterior|naviera|fletes|transporte de carga|aduan|importación|exportación",
+    "article_body": "paragraphs"
+  },
+  {
+    "market": "tz",
+    "name": "坦桑尼亚 Daily News·生产与进出口",
+    "index": "https://dailynews.co.tz/category/business/feed/",
+    "hosts": [
+      "dailynews.co.tz"
+    ],
+    "href": "^/[\\w-]+/?$",
+    "terms": "\\b(?:coffee output|cashew|cocoa|cargo|fisheries|trade balance|maritime|ports?|textile|manufacturing|tea output|supply chain)\\b",
+    "article_body": "paragraphs"
+  },
+  {
+    "market": "ma",
+    "name": "摩洛哥 Hespress·经济",
+    "index": "https://en.hespress.com/economy/feed",
+    "hosts": [
+      "en.hespress.com"
+    ],
+    "href": "^/\\d+-",
+    "terms": "trade (?:surplus|deficit|balance|pact)|phosphate|port of|citrus|trade with|automotive|manufacturing|supply chain",
+    "article_body": "paragraphs"
+  },
+  {
+    "market": "nz",
+    "name": "新西兰国家电台·商业",
+    "index": "https://www.rnz.co.nz/rss/business.xml",
+    "hosts": [
+      "www.rnz.co.nz"
+    ],
+    "href": "^/news/",
+    "terms": "exporters?|shipping|tariffs?|dairy|milk powder|lamb export|supply chain|freight|cargo",
+    "article_body": "paragraphs",
+    "date_regex": "<time\\s+datetime=\"([^\"]+)\""
+  },
+  {
+    "market": "mm",
+    "name": "缅甸环球新光报·商务",
+    "index": "https://www.gnlm.com.mm/category/business/feed/",
+    "hosts": [
+      "www.gnlm.com.mm"
+    ],
+    "href": "^/[\\w-]+/?$",
+    "terms": "container|gacc|trade volume|trade deficit|border trade|foreign trade|freight|cargo|palm oil|import\\w*|export\\w*",
+    "article_body": "paragraphs"
+  },
+  {
+    "market": "uz",
+    "name": "乌兹别克斯坦 Gazeta·能源运输与贸易",
+    "index": "https://www.gazeta.uz/en/rss/",
+    "hosts": [
+      "www.gazeta.uz"
+    ],
+    "href": "^/en/\\d{4}/\\d\\d/",
+    "terms": "pipeline|cargo|railway|trade|cross-border|export|import|fuel supply|logistics",
+    "article_body": "paragraphs"
+  },
+  {
+    "market": "kg",
+    "name": "吉尔吉斯斯坦 24.kg·英语新闻",
+    "index": "https://24.kg/english/",
+    "hosts": [
+      "24.kg"
+    ],
+    "href": "^/en/article/",
+    "terms": "border crossing|railway|cargo|transit|customs|trade|imports?|exports?|shipment",
+    "article_body": "paragraphs"
+  },
+  {
+    "market": "us",
+    "name": "美国 FreightWaves·货运",
+    "index": "https://www.freightwaves.com/feed",
+    "hosts": [
+      "www.freightwaves.com"
+    ],
+    "href": "^/news/",
+    "terms": "(?=.*\\b(?:U\\.?S\\.?|America\\w*|Texas|LA|California|New York|Long Beach|Los Angeles|Georgia|Houston|Savannah)\\b).*(?:\\bport\\b|tariffs?|imports?|exports?|shipping|rail freight|cargo|container|border)",
+    "article_body": "paragraphs",
+    "strict_terms": true
+  },
+  {
+    "market": "gh",
+    "name": "加纳 Joy Business·外贸原料与炼油",
+    "index": "https://www.myjoyonline.com/business/feed/",
+    "hosts": [
+      "www.myjoyonline.com"
+    ],
+    "href": "^/[\\w-]+/?$",
+    "terms": "cocoa (?:export|output|production|shipment|prices)|gold exports?|ports?|refinery|shipping|trade deficit|supply disruption|imports?",
+    "article_body": "paragraphs"
+  },
+  {
+    "market": "br",
+    "name": "巴西国家通讯社·经济",
+    "index": "https://agenciabrasil.ebc.com.br/rss/economia/feed.xml",
+    "hosts": [
+      "agenciabrasil.ebc.com.br"
+    ],
+    "href": "^/economia/noticia/",
+    "terms": "produção.*barris|portos?\\b|agronegócio|petróleo|balança comercial|exporta|importa|tarifas aduaneiras",
+    "article_body": "paragraphs"
+  },
+  {
+    "market": "ar",
+    "name": "阿根廷 Clarín·供给及工业",
+    "index": "https://www.clarin.com/rss/economia/",
+    "hosts": [
+      "www.clarin.com"
+    ],
+    "href": "^/economia/",
+    "terms": "exporta|importa|arancel|producción|fábrica.*(?:suspension|producción|cierra|turno)|\\bpuertos?\\b|petróleo|cosecha|frigoríficos",
+    "article_body": "paragraphs"
+  },
+  {
+    "market": "jp",
+    "name": "日本时报·商业新闻网页",
+    "index": "https://www.japantimes.co.jp/business/",
+    "hosts": [
+      "www.japantimes.co.jp"
+    ],
+    "href": "^/business/\\d{4}/\\d\\d/",
+    "terms": "(?=.*(?:japan|toyota|nissan|honda|mitsubishi|tokyo|yokohama)).*(?:export|import|freight|\\bports?\\b|tariff|supply|trade|shipment|shipping)",
+    "article_body": "paragraphs",
+    "strict_terms": true,
+    "date_regex": "<meta\\s+property=[\"\\x27]article:published_time[\"\\x27]\\s+content=[\"\\x27]([^\"\\x27]+)",
+    "metadata_date": false
+  },
+  {
+    "market": "tj",
+    "name": "塔吉克斯坦国家通讯社·能源矿产",
+    "index": "https://eng.khovar.tj/feed/",
+    "hosts": [
+      "eng.khovar.tj"
+    ],
+    "href": "^/\\d{4}/\\d\\d/",
+    "terms": "border crossing|energy export|cargo|customs|pipeline|trade|logistic|freight|imports?|exports?|supply chain|mineral processing|solar power plants",
+    "article_body": "paragraphs",
+    "date_regex": "<span class=\"meta\">\\s*(\\d{1,2} \\w+, \\d{4} \\d{1,2}:\\d\\d)",
+    "formats": [
+      "%d %m, %Y %H:%M"
+    ],
+    "months": {
+      "января": 1,
+      "февраля": 2,
+      "марта": 3,
+      "апреля": 4,
+      "мая": 5,
+      "июня": 6,
+      "июля": 7,
+      "августа": 8,
+      "сентября": 9,
+      "октября": 10,
+      "ноября": 11,
+      "декабря": 12
+    },
+    "zone": "Asia/Dushanbe"
+  },
+  {
+    "market": "tr",
+    "name": "土耳其广播电视总台 TRT·出口",
+    "index": "https://www.trthaber.com/etiket/ihracat/",
+    "hosts": [
+      "www.trthaber.com"
+    ],
+    "href": "^/haber/[\\w-]+/[\\w-]+-\\d+\\.html$",
+    "terms": "ihraca|ithala|gümrük|dış ticaret|liman|nakliye",
+    "article_body": "paragraphs",
+    "limit": 5,
+    "strict_terms": true
+  },
+  {
+    "market": "tr",
+    "name": "土耳其《世界报》·进出口",
+    "index": "https://www.dunya.com/ihracat",
+    "hosts": [
+      "www.dunya.com"
+    ],
+    "href": "^/(?:ihracat|ekonomi)/[\\w-]+-haberi-\\d+$",
+    "terms": "ihraca|ithala|gümrük|dış ticaret|liman|nakliye",
+    "article_body": "paragraphs",
+    "limit": 4,
+    "strict_terms": true
+  },
+  {
+    "market": "ke",
+    "name": "肯尼亚 Standard·运输与外贸",
+    "index": "https://www.standardmedia.co.ke/rss/business.php",
+    "hosts": [
+      "www.standardmedia.co.ke"
+    ],
+    "href": "^/(?:business|business-news)/",
+    "terms": "\\b(?:shipping|milk imports?|importers?|exports?|cargo|freight|container|ports?|pipeline|customs|logistics|tariffs?)\\b(?! of skilled)",
+    "article_body": "paragraphs",
+    "strict_terms": true
+  },
+  {
+    "market": "lk",
+    "name": "斯里兰卡 Daily FT·商业",
+    "index": "https://www.ft.lk/business/34",
+    "hosts": [
+      "www.ft.lk"
+    ],
+    "href": "^/business/[\\w-]+/\\d+-\\d+",
+    "terms": "^(?!.*(?:awards?|wins? (?:silver|gold)|anniversary)).*(?:export|import|trade deal|customs|logistics|maritime|cargo|shipping|port of colombo)",
+    "article_body": "paragraphs",
+    "strict_terms": true
+  },
+  {
+    "market": "pe",
+    "name": "秘鲁 Gestión·经济",
+    "index": "https://gestion.pe/economia/",
+    "hosts": [
+      "gestion.pe"
+    ],
+    "href": "^/economia/[\\w/-]+-noticia/",
+    "terms": "\\b(?:chancay|puertos?|exportaci\\w+|importaci\\w+|logística|carga)\\b",
+    "article_body": "paragraphs",
+    "strict_terms": true
+  },
+  {
+    "market": "ph",
+    "name": "菲律宾 PortCalls·海关与航运",
+    "index": "https://portcalls.com/feed/",
+    "hosts": [
+      "portcalls.com"
+    ],
+    "href": "^/[\\w-]+/?$",
+    "terms": "^(?!.*(?:drugs?|smuggling|seiz\\w*)\\b).*(?:\\bBOC\\b|\\bports?\\b|excise tax|cargo|freight|terminal|container|MICP|customs|import|export)",
+    "article_body": "paragraphs",
+    "date_regex": "<meta\\s+property=[\"\\x27]article:published_time[\"\\x27]\\s+content=[\"\\x27]([^\"\\x27]+)",
+    "strict_terms": true
+  },
+  {
+    "market": "ng",
+    "name": "尼日利亚 Ships & Ports·清关运输",
+    "index": "https://shipsandports.com.ng/feed/",
+    "hosts": [
+      "shipsandports.com.ng"
+    ],
+    "href": "^/[\\w-]+/?$",
+    "terms": "(?=.*\\b(?:nigeria\\w*|ncs|lagos|apapa|lekki|customs board|npa)\\b).*(?:freight|import|export|duty|terminal|port|cargo|container|shipping|trade)",
+    "article_body": "paragraphs",
+    "strict_terms": true,
+    "date_regex": "<meta\\s+property=[\"\\x27]article:published_time[\"\\x27]\\s+content=[\"\\x27]([^\"\\x27]+)"
+  },
+  {
+    "market": "nl",
+    "name": "荷兰 NT·货运与港口",
+    "index": "https://www.nt.nl/feed/",
+    "hosts": [
+      "www.nt.nl"
+    ],
+    "href": "^/[\\w-]+/\\d{4}/",
+    "terms": "(?=.*(?:nederland|rotterdam|terneuzen|schiphol|amsterdam)).*(?:schip|vaart|logistiek|haven|terminal|invoer|uitvoer|container|douane)",
+    "article_body": "paragraphs",
+    "strict_terms": true,
+    "date_regex": "<meta\\s+property=[\"\\x27]article:published_time[\"\\x27]\\s+content=[\"\\x27]([^\"\\x27]+)"
+  },
+  {
+    "market": "my",
+    "name": "马来西亚 BusinessToday·工业与贸易",
+    "index": "https://www.businesstoday.com.my/feed/",
+    "hosts": [
+      "www.businesstoday.com.my"
+    ],
+    "href": "^/\\d{4}/\\d\\d/\\d\\d/",
+    "terms": "(?=.*(?:malaysia|sabah|sarawak|klang|selangor|penang|johor|palm oil)).*(?:trade|tariff|manufactur|import|export|supply chain|transport|cargo|terminal|shipping|logistic|production)",
+    "article_body": "paragraphs",
+    "strict_terms": true,
+    "date_regex": "<meta\\s+property=[\"\\x27]article:published_time[\"\\x27]\\s+content=[\"\\x27]([^\"\\x27]+)"
+  },
+  {
+    "market": "ma",
+    "name": "摩洛哥 Hespress·出口专题",
+    "index": "https://en.hespress.com/tag/exports/feed",
+    "hosts": [
+      "en.hespress.com"
+    ],
+    "href": "^/\\d+-",
+    "terms": "trade (?:surplus|deficit|balance|pact)|duty-free|phosphate|port of|citrus|trade with|automotive|supply chain|export",
+    "article_body": "paragraphs",
+    "date_regex": "<meta\\s+property=[\"\\x27]article:published_time[\"\\x27]\\s+content=[\"\\x27]([^\"\\x27]+)"
+  },
+  {
+    "market": "ru",
+    "name": "俄罗斯国际文传电讯社·经济频道",
+    "index": "https://www.interfax.ru/business/",
+    "hosts": [
+      "www.interfax.ru"
+    ],
+    "href": "^/business/\\d+",
+    "terms": "(?=.*(?:росси|рф\\b|газпром|москв|роснефт|камаз)).*(?:экспорт|импорт|груз|морск\\w* порт|поставк\\w* (?:газ|нефт)|российск\\w+ товар|нефтепровод|пошлин|тамож|поставк)",
+    "article_body": "paragraphs",
+    "strict_terms": true
+  },
+  {
+    "market": "dz",
+    "name": "阿尔及利亚 Algérie Eco·进出口和工业",
+    "index": "https://algerie-eco.com/feed/",
+    "hosts": [
+      "algerie-eco.com"
+    ],
+    "href": "^/\\d{4}/\\d\\d/\\d\\d/[\\w-]+/?$",
+    "terms": "importations?|exportations?|commerce extérieur|douanes?|marchandises|portuaire|transbordement|approvisionnement|appel d.offres|production locale",
+    "article_body": "paragraphs",
+    "strict_terms": true
+  },
+  {
+    "market": "tz",
+    "name": "坦桑尼亚 The Citizen·陆运监管及货物流通",
+    "index": "https://www.thecitizen.co.tz/tanzania/rss.xml",
+    "hosts": [
+      "www.thecitizen.co.tz"
+    ],
+    "href": "^/tanzania/(?:news/national|business)/[\\w-]+-\\d+$",
+    "terms": "\\b(?:export\\w*|import(?:s|ed|ing|ation)?|customs|freight|cargo|logistics|port of|shipping|railway|trucking|transport operators|transport regulator|port operations|trade agreement|border crossing)\\b",
+    "strict_terms": true,
+    "article_body": "paragraphs"
+  },
+  {
+    "market": "tz",
+    "name": "坦桑尼亚 TanzaniaInvest·港口、工业与贸易",
+    "index": "https://www.tanzaniainvest.com/feed",
+    "hosts": [
+      "www.tanzaniainvest.com"
+    ],
+    "href": "^/(?:industry|economy|energy|transport|agriculture)/[\\w/-]+$",
+    "terms": "\\b(?:exports?|imports?|customs|freight|rail|ports?|cargo|logistics|industrial parks?|steel plant|supply chain|shipping|foreign trade|tariffs?|trade agreement)\\b",
+    "strict_terms": true,
+    "article_body": "paragraphs"
+  }
+]

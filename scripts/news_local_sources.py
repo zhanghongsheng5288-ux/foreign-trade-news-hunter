@@ -33,7 +33,7 @@ MAX_PDF = 5_000_000
 TIMEOUT = 8
 MAX_ORIGINALS = 8
 TAG = re.compile(r"<[^>]+>")
-CHALLENGE = re.compile(r"^(?:just a moment|access denied|attention required|request rejected|403 forbidden|checking your browser|verify you are human|service unavailable|page not found|404 not found|captcha)(?:\W|$)", re.I)
+CHALLENGE = re.compile(r"^(?:just a moment|client challenge|access denied|attention required|request rejected|403 forbidden|checking your browser|verify you are human|service unavailable|page not found|404 not found|captcha)(?:\W|$)", re.I)
 BLOCK = {"article", "aside", "div", "footer", "h1", "h2", "h3", "header", "li", "main", "nav",
          "p", "section", "time", "tr", "td", "br"}
 HIDDEN = {"script", "style", "noscript", "template", "svg"}
@@ -80,6 +80,7 @@ class LocalSource:
     strict_terms: bool
     ocr_pdf: bool
     url_date: re.Pattern | None = None
+    article_body: str = ""
 
 
 @dataclass
@@ -112,6 +113,7 @@ def load_sources(path) -> dict[str, list[LocalSource]]:
                 row.get("strict_terms", False),
                 row.get("ocr_pdf", False),
                 re.compile(row["url_date"], re.I) if row.get("url_date") else None,
+                row.get("article_body", ""),
             )
             sources.setdefault(source.market, []).append(source)
     return sources
@@ -152,6 +154,8 @@ def reason(error: Exception) -> str:
     if isinstance(error, ssl.SSLError):
         return "TLS 证书或握手失败"
     if isinstance(error, SourceReadError):
+        return str(error)
+    if isinstance(error, ValueError) and str(error) in {"超过读取上限", "解压后超出读取上限"}:
         return str(error)
     return f"读取失败（{type(error).__name__}）"
 
@@ -324,6 +328,8 @@ def date_value(source: LocalSource, raw: str) -> date | datetime | None:
     if not value:
         return None
 
+    if source.market == "hk":
+        value = re.sub(r"\(星期.\)\s*(?=香港時間)", " ", value)
     # A local customs branch can publish a Republic of China year (115 = 2026).
     if source.market == "tw" and re.fullmatch(r"\d{3}-\d{2}-\d{2}", value):
         value = str(int(value[:3]) + 1911) + value[3:]
@@ -422,6 +428,15 @@ def feed_items(source: LocalSource, index: str, text: str) -> list[Publication]:
 
 
 def index_items(source: LocalSource, index: str, text: str) -> list[Publication]:
+    if source.index_decode == "bom":
+        results = []
+        for row in json.loads(text)["data"]["search_results"]:
+            if isinstance(row, dict) and isinstance(row.get("url"), str):
+                item = make_candidate(source, index, row["url"], str(row.get("title") or ""),
+                                      date_value(source, str(row.get("publish_date") or "")))
+                if item:
+                    results.append(item)
+        return results
     if source.index_rows:
         if source.index_decode == "escaped_json":
             text = re.sub(r"\\u([0-9a-f]{4})", lambda match: chr(int(match[1], 16)), unescape(text), flags=re.I)
@@ -439,6 +454,29 @@ def index_items(source: LocalSource, index: str, text: str) -> list[Publication]
     if not page.links:
         return []
     return [item for href, title in page.links if (item := make_candidate(source, index, href, title))]
+
+
+def check_body(mode: str, text: str, title: str) -> None:
+    """Require substantive text, not a long menu around a headline."""
+    if mode == "transcript":
+        match = re.search(r'<div\b[^>]*id="transcript-control-[^"]+"[^>]*>(.*?)</div>', text, re.I | re.S)
+        paragraphs = [match[1]] if match else []
+    elif mode == "release":
+        match = re.search(r'<span\b[^>]*id="pressrelease"[^>]*>(.*?)</span>', text, re.I | re.S)
+        paragraphs = [match[1]] if match else []
+    elif mode == "paragraphs":
+        paragraphs = re.findall(r"<p\b[^>]*>(.*?)</p\s*>", text, re.S | re.I)
+    else:
+        raise SourceReadError("未知正文核验方式")
+    distinct = set()
+    for chunk in paragraphs:
+        if re.search(r"<(?:script|style|nav|footer)\b", chunk, re.I):
+            continue
+        line = title_key(clean(chunk))
+        if len(line) >= 38 and line != title_key(title):
+            distinct.add(line)
+    if sum(map(len, distinct)) < 115:
+        raise SourceReadError("原文缺少可核对的正文段落")
 
 
 def verify(source: LocalSource, candidate: Publication) -> Publication:
@@ -459,11 +497,17 @@ def verify(source: LocalSource, candidate: Publication) -> Publication:
     body = title_key(" ".join(page.lines))
     if len(body) < max(120, len(title_key(title)) + 65):
         raise SourceReadError("原文缺少可读取的正文")
+    if source.article_body:
+        check_body(source.article_body, text, title)
     raw_dates = list(captures(source.date_regex, text, "date"))
     times = {stamp for value in raw_dates if (stamp := date_value(source, value)) is not None}
     if not times and source.metadata_date:
-        times = {stamp for value in metadata.published + ARTICLE_TIME.findall(text)
-                 if (stamp := date_value(source, value)) is not None}
+        # Sidebar cards often have their own <time class="entry-date">.
+        # Prefer page-level publication metadata; never break a tie between conflicting dates.
+        for values in (metadata.published, ARTICLE_TIME.findall(text)):
+            times = {stamp for value in values if (stamp := date_value(source, value)) is not None}
+            if times:
+                break
     if not times and source.date_from_index and candidate.published:
         times = {candidate.published}
     precise = {stamp for stamp in times if isinstance(stamp, datetime)}
@@ -522,7 +566,7 @@ def scan_source(source: LocalSource, market, window: date) -> SourceResult:
     for address in indexes:
         try:
             items = index_items(source, address, fetch(address, source.hosts, timeout=source.timeout))
-        except (OSError, ValueError, HTTPException, EOFError) as error:
+        except (OSError, ValueError, HTTPException, EOFError, KeyError, TypeError) as error:
             issues.append(f"目录 {reason(error)}")
             continue
         if not items:
@@ -546,18 +590,21 @@ def scan_source(source: LocalSource, market, window: date) -> SourceResult:
         return (2, 0) if is_trade(source, item.title) else (3, 0)
 
     selected = sorted((item for item in candidates.values()
-                       if (not item.title or is_trade(source, item.title) or len(title_key(item.title)) < 12)
+                       if (is_trade(source, item.title) or (not source.article_body and
+                                                           (not item.title or len(title_key(item.title)) < 12)))
                        and (item.published is None or abs((effective_day(item.published) - window).days) <= 1)),
                       key=priority)
     notices = []
     examined = 0
     published_days = set()
     failures = []
+    rejected = []
     for item in selected[:source.limit]:
         try:
             original = verify(source, item)
         except (OSError, ValueError, HTTPException, EOFError) as error:
             failures.append(reason(error))
+            rejected.append({"url": item.url, "reason": reason(error)})
             continue
         stamp = original.published
         day = effective_day(stamp)
@@ -594,5 +641,8 @@ def scan_source(source: LocalSource, market, window: date) -> SourceResult:
         "covered": reached, "links": len(candidates), "verified_originals": examined,
         "date_from": min(days).isoformat() if days else "", "date_to": max(days).isoformat() if days else "",
         "matched": len(notices), "issues": list(dict.fromkeys(issues)),
+        "selected": len(selected), "attempted": min(len(selected), source.limit),
+        "rejected": rejected, "verified_days": sorted(d.isoformat() for d in published_days),
+        "indexes": indexes,
     }
     return SourceResult(notices, detail)

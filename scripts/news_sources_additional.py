@@ -1,7 +1,8 @@
+"""Direct official publication indexes for Korea and New Zealand."""
 from __future__ import annotations
 
+from news_diagnostics import archive, trace
 from news_http import read_bounded
-"""Direct official publication indexes for Korea and New Zealand."""
 
 from datetime import date, datetime, timedelta
 from html.parser import HTMLParser
@@ -76,6 +77,26 @@ class ReleaseLinks(HTMLParser):
             self.identifier = ""
 
 
+def korea_attachment(html: str, title: str) -> str:
+    """The Korean press room embeds an iframe. Its surrounding menu is not the release."""
+    from news_local_sources import fetch, parsed_page, SourceReadError
+    from news_discovery import title_key
+
+    links = [urljoin(KOREA, href) for href, text in parsed_page(html).links
+             if text.lower().endswith(".pdf") and
+             re.fullmatch(r"/common/download\.do\?fileId=\d+&tblKey=GMN", href)]
+    headline = title_key(title)
+    fragments = {headline[i:i + 6] for i in range(len(headline) - 5)}
+    for pdf in list(dict.fromkeys(links))[:2]:
+        document = fetch(pdf, ("www.korea.kr",), True, 12)
+        if "<html" in document[:500].lower() or len(title_key(document)) < 160:
+            continue
+        intro = title_key(document[:1500])
+        if sum(part in intro for part in fragments) >= min(4, max(2, len(fragments) // 2)):
+            return pdf
+    raise SourceReadError("韩国新闻稿 PDF 不可读或未与标题互证")
+
+
 def korea(market, window: date) -> tuple[list[dict], bool, int]:
     domains = ("korea.kr",)
     rows = {}
@@ -87,16 +108,18 @@ def korea(market, window: date) -> tuple[list[dict], bool, int]:
         try:
             listing = ReleaseLinks()
             listing.feed(read_source(KOREA_RELEASES + "?" + queries, domains))
-        except (OSError, ValueError):
+        except (OSError, ValueError) as error:
+            trace(KOREA_RELEASES + "?" + queries, error)
             unresolved += 1
             continue
         if not listing.rows:
+            trace(KOREA_RELEASES + "?" + queries, "未提取到带日期的新闻")
             unresolved += 1
         rows.update(listing.rows)
     if not rows:
         return [], False, 1
     days = {release_day for _, release_day in rows.values()}
-    if min(days) > window or max(days) < window:
+    if not archive(KOREA_RELEASES, days, window):
         return [], False, 1
     picked = [(identifier, title) for identifier, (title, release_day) in rows.items()
               if release_day == window and relevant(title)]
@@ -105,15 +128,19 @@ def korea(market, window: date) -> tuple[list[dict], bool, int]:
         address = KOREA + "/briefing/pressReleaseView.do?newsId=" + identifier
         try:
             original = PublicationMetadata()
-            original.feed(read_source(address, domains))
+            html = read_source(address, domains)
+            original.feed(html)
             times = {when for raw in original.published if (when := timestamp(raw)) is not None}
             if not times or title not in [plain(text) for text in original.titles]:
                 raise ValueError("原文发布日期或标题未确认")
             for published in sorted(times):
                 if published.date() == window:
-                    result.append(notice(market, title, address, published))
+                    entry = notice(market, title, address, published)
+                    entry["attachment_url"] = korea_attachment(html, title)
+                    result.append(entry)
                     break
-        except (OSError, ValueError):
+        except (OSError, ValueError) as error:
+            trace(address, error, stage="原文或附件")
             unresolved += 1
     return result, True, unresolved + max(0, len(picked) - 7)
 
@@ -161,7 +188,7 @@ def new_zealand(market, window: date) -> tuple[list[dict], bool, int]:
                 and relevant(title) and isinstance(path, str)
                 and path.startswith("/about-us/news/important-notices/")):
             eligible.append((title, path, publication))
-    if not dates or min(dates) > window or max(dates) < window:
+    if not archive(NEW_ZEALAND_NOTICES, dates, window):
         return [], False, 1
     result, unresolved = [], 0
     for title, path, local_day in eligible[:6]:

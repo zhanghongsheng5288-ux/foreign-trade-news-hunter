@@ -1,6 +1,8 @@
 """Direct, dated official trade sources for three American markets."""
 from __future__ import annotations
 
+from news_diagnostics import archive, trace
+
 from news_http import read_bounded
 
 from datetime import date, datetime
@@ -145,7 +147,7 @@ def canada_notices(market, window: date) -> tuple[list[dict], bool, int]:
             dated.append((time[2], link))
     if not dated:
         raise ValueError("加拿大海关公告目录没有带日期的记录")
-    if not min(dated)[0] <= window.isoformat() <= max(dated)[0]:
+    if not archive(f"{CBSA}/publications/cn-ad/menu-eng.html", {d for d, _ in dated}, window.isoformat()):
         return [], False, 1
     results = []
     unresolved = 0
@@ -158,17 +160,22 @@ def canada_notices(market, window: date) -> tuple[list[dict], bool, int]:
             fields = metadata(html)
             issued = fields.get("dcterms.issued")
             if issued and issued != updated:
+                trace(url, "签发日与目录更新日不同", stage="原文")
+                unresolved += 1
                 continue
             if not issued or issued not in [entry[1] for entry in TIME.findall(html)]:
+                trace(url, "签发日期与正文日期未互证", stage="原文")
                 unresolved += 1
                 continue
             title = next((plain(value) for value in HEADING.findall(html) if
                           re.match(r"Customs Notice\s+\d{2}-\d{2,3}\b", plain(value))), "")
             if not title or len(plain(html)) < 450:
+                trace(url, "海关通告标题或正文过短", stage="原文")
                 unresolved += 1
                 continue
             results.append(notice(market, window, title, url))
-        except (OSError, ValueError):
+        except (OSError, ValueError) as error:
+            trace(url, error, stage="原文")
             unresolved += 1
     return results, True, unresolved
 
@@ -182,7 +189,8 @@ def argentina_news(market, window: date) -> tuple[list[dict], bool, int]:
     for path in index_paths:
         try:
             index = read_official(urljoin(ARGENTINA, path)).decode("utf-8")
-        except (OSError, ValueError):
+        except (OSError, ValueError) as error:
+            trace(urljoin(ARGENTINA, path), error)
             unresolved += 1
             continue
         entries = []
@@ -199,10 +207,11 @@ def argentina_news(market, window: date) -> tuple[list[dict], bool, int]:
             entries.append((local_stamp.astimezone(BEIJING), local, plain(HEADING.search(markup)[1])
                             if HEADING.search(markup) else plain(markup)))
         if not entries:
+            trace(urljoin(ARGENTINA, path), "未识别带日期的文章")
             unresolved += 1
             continue
         days = {stamp.date() for stamp, _, _ in entries}
-        if min(days) <= window <= max(days):
+        if archive(urljoin(ARGENTINA, path), days, window):
             checked = True
         else:
             unresolved += 1
@@ -239,5 +248,8 @@ def discover_local_notices(market, window: date) -> tuple[list[dict], bool, int]
         return [], False, 0
     try:
         return collector(market, window)
-    except (OSError, ValueError, ElementTree.ParseError):
+    except (OSError, ValueError, ElementTree.ParseError) as error:
+        trace({"ca": f"{CBSA}/publications/cn-ad/menu-eng.html",
+               "us": f"{GOVINFO}/bulkdata/FR/{window:%Y/%m}/FR-{window.isoformat()}.xml",
+               "ar": ARGENTINA + "/economia"}[market.id], error)
         return [], False, 1

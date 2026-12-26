@@ -1,5 +1,7 @@
-from __future__ import annotations
 """Read Malaysian trade press releases from the official MATRADE feed."""
+from __future__ import annotations
+
+from news_diagnostics import archive, trace
 
 from datetime import date
 from http.client import HTTPException
@@ -26,7 +28,8 @@ def discover_local_notices(market, window: date) -> tuple[list[dict], bool, int]
         if re.search(r"<!\s*(?:DOCTYPE|ENTITY)\b", xml, re.I):
             return [], False, 1
         feed = ElementTree.fromstring(xml)
-    except (OSError, ValueError, ElementTree.ParseError):
+    except (OSError, ValueError, ElementTree.ParseError) as error:
+        trace(MATRADE_FEED, error)
         return [], False, 1
 
     days = set()
@@ -56,17 +59,18 @@ def discover_local_notices(market, window: date) -> tuple[list[dict], bool, int]
             continue
         from news_local_sources import parsed_page, title_key
         try:
-            page = parsed_page(fetch_html(url, MATRADE_HOSTS))
+            page = parsed_page(fetch_html(url, MATRADE_HOSTS, limit=2_000_000, timeout=20))
             key = title_key(title)
             if not key or not any(key in title_key(t) for t in page.headings + [page.page_title]):
                 raise ValueError("原文与目录标题不符")
             if len(title_key(" ".join(page.lines))) < len(key) + 120:
                 raise ValueError("原文正文不足")
-        except (OSError, HTTPException, ValueError):
+        except (OSError, HTTPException, ValueError) as error:
+            trace(url, error, stage="原文")
             unresolved += 1
             continue
         notices[url] = notice_record(market, title, url, published, "timestamp", day)
 
-    if not days or not min(days) <= window <= max(days):
+    if not archive(MATRADE_FEED, days, window):
         return [], False, max(unresolved, 1)
     return list(notices.values()), True, unresolved

@@ -1,8 +1,10 @@
 # 外贸新闻猎手
 
-把全球货物贸易新闻整理成中文早报。适合做进出口的业务人员，用于跟踪关税、海关、产品召回、港口和跨境供应变化。
+做外贸，每天最想知道几件事。货还能不能发？清关要多交什么材料？运费和交期会不会变？哪些市场的需求可能有变化？
 
-**v1.0.0-beta.2 · 公开测试版**　[下载 Skill 压缩包](https://github.com/zhanghongsheng5288-ux/foreign-trade-news-hunter/releases/download/v1.0.0-beta.2/foreign-trade-news-hunter-v1.0.0-beta.2.zip) · [安装与排查](references/runtime-operations.md) · [市场清单](references/markets.md) · [MIT 许可证](LICENSE)
+外贸新闻猎手帮你从各地的公开消息里找线索。联网助手按这套规则核对原文，整理成中文早报，让你知道发生了什么、可能影响哪笔生意、还要向谁确认。
+
+**[下载 v1.0.0-beta.3 测试版 ZIP](https://github.com/zhanghongsheng5288-ux/foreign-trade-news-hunter/releases/download/v1.0.0-beta.3/foreign-trade-news-hunter-v1.0.0-beta.3.zip)** · [抓什么、怎么查、怎么判断](references/how-it-works.md) · [安装与排查](references/runtime-operations.md) · [市场清单](references/markets.md) · [MIT 许可证](LICENSE)
 
 ## 第一次用
 
@@ -14,11 +16,13 @@
 
 > 用 $foreign-trade-news-hunter 查北京时间昨天的全球外贸新闻。先讲重点，再按地区整理。每条给出原文链接，区分已经发生的事和可能影响。最后列出没查完整的市场及原因。
 
-## 它做了哪些工作
+## 新闻怎么来
 
-1. 采集器读取公开目录和订阅，按北京时间筛选。默认覆盖 [56 个重点市场](references/markets.md)，配置了 125 条当地采集规则和 15 个机构订阅。多个入口可能属于同一家机构。
-2. 采集器尝试读取具体文章、公告文件或官方数据。无准确时刻的条目保留当地日期。只有订阅标题、链接或摘要的记录单列待核。
-3. 联网助手依照 [SKILL.md](SKILL.md) 补查缺口，核对原文和适用条件，合并同一事件，编写中文早报。**只运行 Python 会得到候选初稿和核查记录。**
+1. **先找消息。** 默认查北京时间昨天发布的消息。采集器按 170 条采集规则和 15 个机构订阅，重点查 [56 个市场](references/markets.md)。欧盟、厄瓜多尔、中国内地和突尼斯的补充来源单独统计。多个入口可能属于同一家机构。
+2. **再查原文。** 采集器尝试读取文章、公告附件和官方数据。只有标题、摘要或链接的，留作待核线索。**只运行 Python 会得到候选初稿和核查记录。**
+3. **最后写早报。** 联网助手按 [SKILL.md](SKILL.md) 用当地语言补查，也关注名单外的大事。核对日期、适用商品和生效条件，合并重复报道，把事实和可能的影响分开写。查不完整的地方要说明原因。
+
+举个例子，港口宣布因台风临时停装，早报会写清哪个码头、何时停装，提醒你向货代确认船期。船公司没通知涨价，就不能写成运费已经上涨。
 
 ## 在命令行试用
 

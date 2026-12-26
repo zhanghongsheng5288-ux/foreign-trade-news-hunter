@@ -23,15 +23,17 @@ def check():
     feeds = news_daily.load_sources(FEEDS)
     local = news_local_sources.load_sources(HERE)
     ids = {m.id for m in markets}
-    if set(local) - ids or {f.market_id for f in feeds if f.market_id} - ids:
+    if set(local) - ids - news_discovery.SUPPLEMENTS.keys() or {f.market_id for f in feeds if f.market_id} - ids:
         raise ValueError("部分来源指向未知市场")
+    if news_discovery.SUPPLEMENTS.keys() - local.keys():
+        raise ValueError("缺少名单外的补充来源")
     cfg = json.loads(incremental_monitor.DEFAULT_CONFIG.read_text(encoding="utf-8"))
     errs = incremental_monitor.validate_config(cfg)
     if errs:
         raise ValueError(" / ".join(errs))
     plan = global_discovery_queries.build(date(2026, 1, 1))
     counts = (len(ids), sum(map(len, local.values())), len(feeds), len(cfg["sources"]), len(plan))
-    if any(a < b for a, b in zip(counts, (56, 125, 15, 6, 16))):
+    if any(a < b for a, b in zip(counts, (56, 170, 15, 6, 16))):
         raise ValueError(f"与分享版清单不符，请检查解压是否完整或是否修改过来源配置。实际数量 {counts}")
     for path in ("SKILL.md", "references/markets.md", "references/quality-gates.md",
                  "references/runtime-operations.md", "references/retrieval-budget.md",
