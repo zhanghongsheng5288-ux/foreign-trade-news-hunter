@@ -1,0 +1,18 @@
+[
+  {
+    "market": "eg",
+    "name": "埃及苏伊士运河管理局通航公告",
+    "index": "https://www.suezcanal.gov.eg/English/MediaCenter/News/pages/default.aspx",
+    "hosts": [
+      "suezcanal.gov.eg"
+    ],
+    "href": "/English/MediaCenter/News/Pages/[^/?]+\\.aspx$",
+    "terms": "(?i)\\b(?:canal|towed transit|shipping|vessel|containership|secretary.general of the ICS)\\b",
+    "index_rows": "(?s)<Row\\b[^>]*?\\bTitle=\"(?P<title>[^\"]+)\"(?:(?!</Row>).)*?\\bPublishingStartDate=\"(?P<date>[^\"]+)\"[^>]*\\bServerUrl=\"(?P<url>[^\"]+)\"",
+    "date_regex": "(?s)<span[^>]*\\bid=\"spnDate\"[^>]*>\\s*(?P<date>\\d{1,2}\\s+[A-Za-z]+\\s+\\d{4})\\s*</span>",
+    "formats": [
+      "%d %b. %Y",
+      "%d %B %Y"
+    ]
+  }
+]

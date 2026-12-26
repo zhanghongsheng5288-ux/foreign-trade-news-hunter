@@ -1,0 +1,65 @@
+[
+  {
+    "market": "tw",
+    "name": "中国台湾外贸协会·主办方展会及货物贸易新闻",
+    "index": [
+      "https://www.taitra.org.tw/News.aspx?n=109&sms=10591",
+      "https://www.taitra.org.tw/News.aspx?n=109&sms=10591&page=2&PageSize=20"
+    ],
+    "hosts": [
+      "www.taitra.org.tw",
+      "taitra.org.tw"
+    ],
+    "href": "^/News_Content\\.aspx\\?n=109&s=\\d+$",
+    "terms": "國際自行車展|全球.{0,12}採購.{0,12}展|外銷|貨物貿易|進出口|跨國商機|貿易展|國際機械展|零組件展|臺{0,1}灣.{0,14}海外.{0,14}(?:展|商機)",
+    "strict_terms": true,
+    "index_rows": "(?s)<td[^>]*data-title=\"主題\"[^>]*>\\s*<span>\\s*<a href=\"(?P<url>[^\"]+)\"[^>]*>(?P<title>.*?)</a>\\s*</span>\\s*</td>\\s*<td[^>]*data-title=\"上版日期\"[^>]*>\\s*<span>(?P<date>\\d{4}/\\d{2}/\\d{2})",
+    "date_regex": "(?:上版日期|發布日期)\\s*[：:]\\s*(?P<date>\\d{4}/\\d{2}/\\d{2})",
+    "formats": [
+      "%Y/%m/%d"
+    ],
+    "timeout": 16
+  },
+  {
+    "market": "mm",
+    "name": "缅甸国家贸易门户·商务部门跨境口岸及货物流通",
+    "index": [
+      "https://www.myanmartradeportal.gov.mm/en/news",
+      "https://www.myanmartradeportal.gov.mm/en/news?page=2"
+    ],
+    "hosts": [
+      "www.myanmartradeportal.gov.mm",
+      "myanmartradeportal.gov.mm"
+    ],
+    "href": "^/en/news/\\d+$",
+    "terms": "နယ်စပ်ကုန်သွယ်မှု|ကုန်စည်စီးဆင်းမှု|တာချီလိတ်မြို့ရှိ\\s*ကုန်သွယ်မှု|သွင်းကုန်လိုင်စင်|ပို့ကုန်လိုင်စင်|သီလဝါထူးစီးပွားရေးဇုန်|import license|export license|border trade",
+    "strict_terms": true,
+    "index_rows": "(?s)<li class=\"collection-item avatar\">\\s*<a href=\"(?P<url>[^\"]+/news/\\d+)\"[^>]*>(?:(?!</a>).)*?<span class=\"title\">(?P<title>.*?)</span>\\s*</a>\\s*<p>Posted On:\\s*(?P<date>\\d{4}-\\d\\d-\\d\\d)(?:\\s+[^<]*)?</p>",
+    "date_regex": "itemprop=\"datePublished\"[^>]*>\\s*Posted On:\\s*(?P<date>\\d{4}-\\d\\d-\\d\\d)",
+    "title_regex": "(?is)<h4[^>]*>(?P<title>[^<]+)</h4>",
+    "timeout": 12
+  },
+  {
+    "market": "ph",
+    "name": "菲律宾国家通讯社·按发布日期读取分类归档",
+    "index": [
+      "https://www.pna.gov.ph/news/business",
+      "https://www.pna.gov.ph/news/business?page=2",
+      "https://www.pna.gov.ph/news/national",
+      "https://www.pna.gov.ph/news/national?page=2",
+      "https://www.pna.gov.ph/news/national?page=3"
+    ],
+    "hosts": [
+      "www.pna.gov.ph",
+      "pna.gov.ph"
+    ],
+    "href": "^/article/[a-z0-9-]+/?$",
+    "terms": "customs|tariffs?|trade agreement|merchandise trade|port authority|cargo|freight|logistics|\\bexports?\\b|\\bimports?\\b|\\bBOC['’]s .{1,25} collection",
+    "strict_terms": true,
+    "index_rows": "(?is)<a href=\"(?P<url>/article/[a-z\\d-]+)\"[^>]*>\\s*<h[234][^>]*>\\s*(?P<title>[^<]{7,210})</h[234]>\\s*</a>(?:(?!<a href=\"/article/).){0,1800}?<p>(?P<date>[A-Za-z]{3} \\d{1,2}, \\d{4})\\s*·\\s*\\d{1,2}:\\d\\d [AP]M</p>",
+    "formats": [
+      "%b %d, %Y"
+    ],
+    "timeout": 12
+  }
+]

@@ -1,0 +1,450 @@
+[
+  {
+    "market": "au",
+    "name": "澳大利亚统计局·国际货物贸易历史发布",
+    "index": "https://www.abs.gov.au/statistics/economy/international-trade/international-trade-goods",
+    "hosts": [
+      "www.abs.gov.au",
+      "abs.gov.au"
+    ],
+    "href": "^/statistics/economy/international-trade/international-trade-goods/[a-z]{3}-\\d{4}$",
+    "terms": "international trade in goods",
+    "date_regex": "Release date and time</div>\\s*<div class=\"field__item\">\\s*(?P<date>\\d{1,2}/\\d{1,2}/\\d{4}\\s+\\d{1,2}:\\d{2}(?:am|pm))",
+    "zone": "Australia/Sydney",
+    "formats": [
+      "%d/%m/%Y %I:%M%p"
+    ]
+  },
+  {
+    "market": "au",
+    "name": "澳大利亚农业部·生物安全进口公告",
+    "index": [
+      "https://www.agriculture.gov.au/biosecurity-trade/import/industry-advice/{year}",
+      "https://www.agriculture.gov.au/biosecurity-trade/import/industry-advice"
+    ],
+    "hosts": [
+      "www.agriculture.gov.au",
+      "agriculture.gov.au"
+    ],
+    "href": "^/biosecurity-trade/import/industry-advice/\\d{4}/\\d+-\\d{4}$",
+    "terms": "exports?|imports?|customs|cross.border|ports?|container|cargo|shipping|freight|trade|tariff|border|logistics|quarantine|certification|biosecurity|BICON|processing delays|permit|suspend"
+  },
+  {
+    "market": "bn",
+    "name": "文莱新闻局《Pelita Brunei》·港口、出口及物流",
+    "index": [
+      "https://www.pelitabrunei.gov.bn/berita/nasional",
+      "https://www.pelitabrunei.gov.bn/berita/nasional?page=1",
+      "https://www.pelitabrunei.gov.bn/berita/nasional?page=2",
+      "https://www.pelitabrunei.gov.bn/search?keywords=logistik",
+      "https://www.pelitabrunei.gov.bn/search?keywords=pelabuhan"
+    ],
+    "hosts": [
+      "www.pelitabrunei.gov.bn",
+      "pelitabrunei.gov.bn"
+    ],
+    "href": "^/berita/nasional/[a-z\\d-]+/?$",
+    "terms": "\\b(?:eksport|import|kastam|pelabuhan|logistik|perkapalan|kargo|perdagangan antarabangsa|rantaian bekalan|kontena|tarif|operasi terminal|perkongsian perdagangan|kerjasama perdagangan)\\b",
+    "date_regex": "(?s)<div class=\"node-meta[^\"]*\">\\s*(?P<date>\\d{1,2}\\s+\\w+\\s+\\d{4}\\s+-\\s+\\d{1,2}:\\d{2}(?:am|pm))",
+    "zone": "Asia/Brunei",
+    "formats": [
+      "%d %m %Y - %I:%M%p"
+    ],
+    "months": {
+      "Jan": 1,
+      "Feb": 2,
+      "Mac": 3,
+      "Apr": 4,
+      "Mei": 5,
+      "Jun": 6,
+      "Jul": 7,
+      "Ogo": 8,
+      "Sep": 9,
+      "Okt": 10,
+      "Nov": 11,
+      "Dis": 12
+    },
+    "index_rows": "(?s)<div class=\"views-field views-field-title[^\"]*\">\\s*<span[^>]*>\\s*<a\\b[^>]*href=\"(?P<url>/berita/nasional/[^\"]+)\"[^>]*>(?P<title>.*?)</a>(?:(?!<div class=\"views-field views-field-title[^\"]*\">).){0,950}?<time datetime=\"(?P<date>\\d{4}-\\d{2}-\\d{2}T[^\"]+)\"",
+    "strict_terms": true
+  },
+  {
+    "market": "id",
+    "name": "印度尼西亚贸易部·新闻稿",
+    "index": [
+      "https://www.kemendag.go.id/berita/siaran-pers",
+      "https://www.kemendag.go.id/berita/siaran-pers?page=2",
+      "https://kemendag.go.id/berita/siaran-pers"
+    ],
+    "hosts": [
+      "www.kemendag.go.id",
+      "kemendag.go.id"
+    ],
+    "href": "^/berita/siaran-pers/[a-z\\d-]+/?$",
+    "terms": "\\b(?:ekspor|impor|cukai|bea masuk|perdagangan (?:internasional|saling menguntungkan)|perdagangan luar negeri|defisit perdagangan|surplus perdagangan|logistik|pelabuhan|tarif|komoditas ekspor|pasar global|rantai pasok)\\b",
+    "date_regex": "(?s)<span class=\"mr-10\">\\s*[^,<>]+,\\s*(?P<date>\\d{1,2}\\s+[a-z]+\\s+\\d{4}\\s*</span>\\s*<span class=\"has-dot mr-10\">Pukul \\d{1,2}:\\d{2})\\s+WIB",
+    "formats": [
+      "%d %m %Y Pukul %H:%M"
+    ],
+    "months": {
+      "Januari": 1,
+      "Februari": 2,
+      "Maret": 3,
+      "April": 4,
+      "Mei": 5,
+      "Juni": 6,
+      "Juli": 7,
+      "Agustus": 8,
+      "September": 9,
+      "Oktober": 10,
+      "November": 11,
+      "Desember": 12
+    },
+    "zone": "Asia/Jakarta",
+    "index_rows": "(?s)<h5\\b[^>]*>\\s*<a\\s+href=\"(?P<url>https://www\\.kemendag\\.go\\.id/berita/siaran-pers/[^\"]+)\"[^>]*>(?P<title>.*?)</a>(?:(?!</article>).){0,4500}?<time class=\"timeago text-primary post-on\"\\s+datetime=\"(?P<date>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})\">"
+  },
+  {
+    "market": "kg",
+    "name": "吉尔吉斯斯坦海关·原始公告",
+    "index": [
+      "https://customs.gov.kg/site/ru/master/customskg/"
+    ],
+    "hosts": [
+      "customs.gov.kg"
+    ],
+    "href": "^/site/(?:ru|ky)/master/customskg/news/[a-z\\d-]+/?$",
+    "terms": "декларирован|\\bввоз|\\bвывоз|\\bимпорт|\\bэкспорт|пункт.{0,20}пропуска|пошлин|тариф|торгов[ле]|\\bгруз|обмен информацией|цифровизация тамож",
+    "date_regex": "(?s)\"_path\":\"/customskg/news/[^\"]+\"(?:(?!\"_path\":).){0,1600}?\"type\":\"customskg:article\"(?:(?!\"_path\":).){0,40000}?\"publish\":\\{\"from\":\"[^\"]+\",\"first\":\"(?P<date>[^\"]+)\"",
+    "title_regex": "\"type\":\"customskg:article\",\"displayName\":\"(?P<title>[^\"]+)\"",
+    "index_rows": "(?s)\"_path\":\"/customskg/news/(?P<url>[a-z\\d-]+)\"(?:(?!\"_path\":).){0,1600}?\"type\":\"customskg:article\",\"displayName\":\"(?P<title>[^\"]+)\"(?:(?!\"_path\":).){0,40000}?\"publish\":\\{\"from\":\"[^\"]+\",\"first\":\"(?P<date>[^\"]+)\"",
+    "url_template": "/site/ru/master/customskg/news/{url}",
+    "strict_terms": true
+  },
+  {
+    "market": "kh",
+    "name": "柬埔寨国家电台·经济、边贸与海关公告",
+    "index": [
+      "https://rnk.gov.kh/",
+      "https://rnk.gov.kh/category/national"
+    ],
+    "hosts": [
+      "rnk.gov.kh"
+    ],
+    "href": "^/article/\\d+$",
+    "terms": "exports?|imports?|customs|cross.border|ports?|container|cargo|shipping|freight|trade|tariff|border|logistics|quarantine|certification|គយ|ពាណិជ្ជកម្ម|នាំចេញ|នាំចូល|កំពង់ផែ|ទំនិញ",
+    "title_regex": "<meta property=\"og:title\" content=\"(?P<title>[^\"]+)",
+    "date_regex": "&quot;meta_keywords&quot;:(?:null|&quot;[^&]*&quot;),&quot;created_at&quot;:&quot;(?P<date>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})&quot;",
+    "index_rows": "(?s)\\{\"id\":(?P<url>\\d+),\"status\":\"published\",\"blog\":\"[^\"]+\",\"by\":\\d+,\"title\":\"(?P<title>[^\"]+)\"(?:(?!\\{\"id\":\\d+,\"status\").){0,60000}?\"created_at\":\"(?P<date>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})\"",
+    "url_template": "/article/{url}",
+    "zone": "Asia/Phnom_Penh",
+    "index_decode": "escaped_json",
+    "strict_terms": true
+  },
+  {
+    "market": "kh",
+    "name": "柬埔寨国家通讯社 AKP·经济与边贸",
+    "index": [
+      "https://www.akp.gov.kh/post/category/9",
+      "https://www.akp.gov.kh/post/category/9?page=2",
+      "https://www.akp.gov.kh/post/category/9?page=3"
+    ],
+    "hosts": [
+      "www.akp.gov.kh",
+      "akp.gov.kh"
+    ],
+    "href": "^/(?:index\\.php/)?post/detail/\\d+$",
+    "terms": "customs|exports?|imports?|trade turnover|international trade|bilateral trade|trade agreement|tariffs?|logistics|cargo|freight|seaports?|border traffic|trade cooperation|import substitution|port of",
+    "date_regex": "<p[^>]*>\\s*AKP\\s+(?:[A-Za-z]+\\s+){1,5},?\\s*(?P<date>[A-Za-z]{3,9}\\s+\\d{1,2},\\s+\\d{4})\\s*[-–]",
+    "title_regex": "<h1 class=\"article-title\">\\s*(?P<title>[^<]+)",
+    "formats": [
+      "%B %d, %Y",
+      "%b %d, %Y"
+    ],
+    "strict_terms": true
+  },
+  {
+    "market": "la",
+    "name": "老挝国家通讯社 KPL·经济及口岸公告",
+    "index": [
+      "https://kpl.gov.la/en/news.aspx?cat=10",
+      "https://kpl.gov.la/en/",
+      "https://kpl.gov.la/EN/search.aspx?cat=0&page=1&search=export",
+      "https://kpl.gov.la/EN/Search.aspx?cat=0&page=1&search=Tin",
+      "https://kpl.gov.la/EN/search.aspx?cat=0&page=1&search=customs"
+    ],
+    "hosts": [
+      "kpl.gov.la"
+    ],
+    "href": "^/(?:en/|fr/)?detail\\.aspx\\?id=\\d+$",
+    "terms": "\\btin ore\\b|(?=.*\\b(?:laos|lao|vientiane|than[a-z]+ng|boten|savannakhet)\\b)(?=.*\\b(?:export\\w*|import\\w*|customs|freight|cargo|tariffs?|logistics|shipping|cross.border trade)\\b)",
+    "date_regex": "<span class=\"post-time[^\"]*\">\\s*(?P<date>\\d{1,2}/\\d{1,2}/\\d{4}(?: \\d{1,2}:\\d{2})?)",
+    "zone": "Asia/Vientiane",
+    "formats": [
+      "%d/%m/%Y %H:%M",
+      "%d/%m/%Y"
+    ],
+    "rewrite": [
+      "(?i)^(/?en/)?detail\\.aspx\\?",
+      "/en/detail.aspx?"
+    ],
+    "strict_terms": true
+  },
+  {
+    "market": "mm",
+    "name": "缅甸官媒《缅甸环球新光报》·港务和海关公告",
+    "index": [
+      "https://www.gnlm.com.mm/{year}/{month}/{day}/",
+      "https://www.gnlm.com.mm/{year}/{month}/{day}/page/2/",
+      "https://www.gnlm.com.mm/category/business/feed/"
+    ],
+    "hosts": [
+      "www.gnlm.com.mm",
+      "gnlm.com.mm"
+    ],
+    "href": "^/[a-z][\\da-z-]+/?$",
+    "terms": "container vessels?|customs|cargo|exports?|imports?|cross.border trade|port[ -]authority|seaports?|major ports?|freight|logistics|tariffs?|border trade",
+    "strict_terms": true
+  },
+  {
+    "market": "mm",
+    "name": "缅甸港务局·集装箱班轮与泊位公告",
+    "index": [
+      "https://www.mpa.gov.mm/announcements_category/container-vessel-schedule-list/",
+      "https://www.mpa.gov.mm/announcements_category/berthing-list/"
+    ],
+    "hosts": [
+      "www.mpa.gov.mm",
+      "mpa.gov.mm"
+    ],
+    "href": "^/announcements/[a-z\\d-]+/+$",
+    "terms": "vessel|berthing|port operations|terminal|cargo",
+    "index_rows": "(?s)<td class=\"text-center\">\\s*(?P<date>\\d{1,2}/\\d{1,2}/\\d{4})\\s*</td>\\s*<td[^>]*>\\s*<a href=\"(?P<url>[^\"]+)\"[^>]*>(?P<title>.*?)</a>",
+    "title_regex": "<h3 class=\"mb-4\">\\s*(?P<title>[^<]+)",
+    "formats": [
+      "%d/%m/%Y"
+    ],
+    "date_from_index": true,
+    "metadata_date": false,
+    "rewrite": [
+      "/+#announcements$",
+      "/"
+    ],
+    "strict_terms": true
+  },
+  {
+    "market": "ph",
+    "name": "菲律宾国家通讯社·海关及货物贸易公告",
+    "index": [
+      "https://www.pna.gov.ph/news/business",
+      "https://www.pna.gov.ph/news/business?page=2",
+      "https://www.pna.gov.ph/news/national"
+    ],
+    "hosts": [
+      "www.pna.gov.ph",
+      "pna.gov.ph"
+    ],
+    "href": "^/article(?:s)?/[a-z\\d-]+/?$",
+    "terms": "\\b(?:cargo|freight|customs|exports?|imports?|cross.border|merchandise trade|trade deal|trade agreement|trade deficit|trade surpluses?|tariffs?|logistics|port authorit\\w*|boc)\\b",
+    "strict_terms": true
+  },
+  {
+    "market": "ph",
+    "name": "菲律宾统计局·货物贸易统计发布",
+    "index": "https://psa.gov.ph/statistics/export-import/monthly/stat-tables",
+    "hosts": [
+      "psa.gov.ph"
+    ],
+    "href": "^/system/files/[^?]+Textual[^?]+IMTS\\.pdf$",
+    "terms": "merchandise trade|press release|IMTS",
+    "title_regex": "(?s)(?P<title>International Merchandise Trade Statistics of the Philippines\\s*(?:,\\s*|[\\r\\n]+)\\s*[^\\r\\n]+)",
+    "date_regex": "Date of Release:\\s*(?P<date>\\d{1,2}\\s+[A-Za-z]+\\s+\\d{4})",
+    "formats": [
+      "%d %B %Y"
+    ],
+    "pdf": true,
+    "strict_terms": true
+  },
+  {
+    "market": "th",
+    "name": "泰国贸易政策与战略办公室·进出口发布",
+    "index": [
+      "https://www.tpso.go.th/press_intertrade",
+      "https://tpso.go.th/en/international-trade"
+    ],
+    "hosts": [
+      "www.tpso.go.th",
+      "tpso.go.th"
+    ],
+    "href": "^/(?:en/)?document/\\d{4}-\\d{10}$",
+    "terms": "การค้าระหว่างประเทศ|นำเข้า|ส่งออก|international trade|exports?|imports?",
+    "date_regex": "\"PublishStartTime\"\\s*:\\s*\"(?P<date>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?)",
+    "title_regex": "\"Detail\":\"\\\\u003cp\\\\u003e(?P<title>[^\\\\]+)",
+    "zone": "Asia/Bangkok",
+    "index_rows": "(?s)\"DocumentCode\":\"(?P<url>\\d{4}-\\d{10})\",\"DocumentName\":\"[^\"]*\",\"DocumentNameEn\":\"[^\"]*\",\"Detail\":\"\\\\u003cp\\\\u003e(?P<title>[^\\\\]+)(?:(?!\"DocumentCode\").){0,18000}?\"PublishStartTime\":\"(?P<date>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?)",
+    "url_template": "/document/{url}"
+  },
+  {
+    "market": "tj",
+    "name": "塔吉克斯坦国家通讯社·经济与海关公告",
+    "index": [
+      "https://khovar.tj/rus/{year}/{month}/{day}/",
+      "https://khovar.tj/rus/category/economic/feed/"
+    ],
+    "hosts": [
+      "khovar.tj"
+    ],
+    "timeout": 16,
+    "href": "^/rus/\\d{4}/\\d{2}/[a-z\\d-]+/?$",
+    "terms": "тамож|(?:таджикистан|таджикск|душанбе).{0,100}(?:товарооборот|экспорт|импорт|груз(?:[аоы][а-я]*)?\\b|транзит|логистик|торговый коридор)|(?:товарооборот|экспорт|импорт|груз(?:[аоы][а-я]*)?\\b|транзит|логистик|торговый коридор).{0,100}(?:таджикистан|таджикск|душанбе)",
+    "date_regex": "<(?:strong|b)>\\s*[^</,]{3,35},?\\s*(?P<date>\\d{1,2}\\.\\d{1,2}\\.\\d{4})\\s*/(?:НИАТ|АМИТ)",
+    "formats": [
+      "%d.%m.%Y"
+    ],
+    "strict_terms": true
+  },
+  {
+    "market": "tl",
+    "name": "东帝汶政府·贸易及交通公开发布",
+    "index": [
+      "https://timor-leste.gov.tl/?cat=10&lang=en",
+      "https://timor-leste.gov.tl/?s=customs&lang=en",
+      "https://timor-leste.gov.tl/?s=port&lang=en",
+      "https://timor-leste.gov.tl/?s=import&lang=en"
+    ],
+    "hosts": [
+      "timor-leste.gov.tl"
+    ],
+    "href": "^/\\?(?=[^#]*\\bp=\\d+(?:&|$))(?=[^#]*\\blang=en(?:&|$))[^#]+$",
+    "terms": "\\b(?:customs|cross.border|tibar|ports?|tariffs?|freight|cargo|exports?|imports?|trade facilitation|logistics|trade agreement)\\b",
+    "title_regex": "<div class=\"imagens\">\\s*<h2>(?P<title>[^<]+)",
+    "formats": [
+      "%d of %m of %Y"
+    ],
+    "date_from_index": true,
+    "index_rows": "(?s)<div class=\"docs_details\">\\s*<span class=\"date\">\\s*(?P<date>\\d{1,2}\\s+of\\s+[^<]+?\\s+of\\s+\\d{4})\\s*</span>\\s*<a class=\"title\"\\s+href=\"(?P<url>[^\"]+)\">(?P<title>.*?)</a>",
+    "months": {
+      "January": 1,
+      "Janeiro": 1,
+      "February": 2,
+      "Fevereiro": 2,
+      "March": 3,
+      "Março": 3,
+      "April": 4,
+      "Abril": 4,
+      "May": 5,
+      "Maio": 5,
+      "June": 6,
+      "Junho": 6,
+      "July": 7,
+      "Julho": 7,
+      "August": 8,
+      "Agosto": 8,
+      "September": 9,
+      "Setembro": 9,
+      "October": 10,
+      "Outubro": 10,
+      "November": 11,
+      "Novembro": 11,
+      "December": 12,
+      "Dezembro": 12
+    }
+  },
+  {
+    "market": "tl",
+    "name": "东帝汶国家通讯社 Tatoli·经贸",
+    "index": [
+      "https://id.tatoli.tl/{year}/{month}/{day}/",
+      "https://id.tatoli.tl/category/ekonomi/feed/",
+      "https://en.tatoli.tl/category/economy/feed/"
+    ],
+    "hosts": [
+      "id.tatoli.tl",
+      "en.tatoli.tl"
+    ],
+    "href": "^/\\d{4}/\\d{2}/\\d{2}/[a-z\\d-]+/?$",
+    "terms": "exports?|imports?|customs|cross.border|ports?|container|cargo|shipping|freight|trade|tariff|border|logistics|quarantine|certification|kepabeanan|ekspor|impor|pelabuhan|perdagangan|bea cukai|Tibar"
+  },
+  {
+    "market": "tl",
+    "name": "东帝汶国家统计局 INETL·外贸统计发布",
+    "index": [
+      "https://inetl-ip.gov.tl/",
+      "https://inetl-ip.gov.tl/category/documents-publication/surveys-indicators-documents/surveys-indicators-external-trade-documents/"
+    ],
+    "hosts": [
+      "inetl-ip.gov.tl"
+    ],
+    "href": "^/\\d{4}/\\d{2}/\\d{2}/external-trade-statistics-[a-z\\d-]+/?$",
+    "terms": "external trade statistics|merchandise trade",
+    "title_regex": "<h1 class=\"post-entry-title\">\\s*(?P<title>[^<]+)"
+  },
+  {
+    "market": "tm",
+    "name": "土库曼斯坦国家海关·公告",
+    "index": [
+      "https://www.customs.gov.tm/en/news/customs",
+      "https://www.customs.gov.tm/en/news",
+      "https://www.customs.gov.tm/en/news/customs?page=2"
+    ],
+    "hosts": [
+      "www.customs.gov.tm",
+      "customs.gov.tm"
+    ],
+    "href": "^/(?:index\\.php/)?en/news/\\d+$",
+    "terms": "exports?|imports?|customs|cross.border|ports?|container|cargo|shipping|freight|trade|tariff|border|logistics|quarantine|certification",
+    "date_regex": "(?s)<p class=\"card-text mb-2 qs-regular text-capitalize\">\\s*(?P<date>\\d{1,2}\\.\\d{1,2}\\.\\d{4})",
+    "title_regex": "(?s)<p class=\"card-text main-card-text[^\"]*\">\\s*(?P<title>[^<]+)",
+    "formats": [
+      "%d.%m.%Y"
+    ],
+    "index_rows": "(?s)<p style=\"font-size: 16px\"[^>]*>\\s*(?P<date>\\d{1,2}\\.\\d{1,2}\\.\\d{4})\\s*</p>(?:(?!</div>).){0,1400}?href=\"(?P<url>[^\"]+)\"[^>]*>\\s*<p class=\"card-title[^\"]*\">\\s*(?P<title>.*?)</p>"
+  },
+  {
+    "market": "tw",
+    "name": "财政部关务署·新闻稿",
+    "index": [
+      "https://web.customs.gov.tw/multiplehtml/2222",
+      "https://web.customs.gov.tw/multiplehtml/2222?page=2"
+    ],
+    "hosts": [
+      "web.customs.gov.tw"
+    ],
+    "href": "^/(?:[a-z]+/)?singlehtml/\\d+\\?cntId=[a-f\\d]{32}$",
+    "terms": "貨物|進口|出口|貨櫃|報關|驗證措施|通關|關稅|稅率|貿易|禁止攜帶|關務法規|原產地",
+    "date_regex": "發布日期[：:]\\s*(?P<date>\\d{3,4}-\\d{2}-\\d{2})",
+    "title_regex": "<span class=\"span-page-title\">\\s*(?P<title>[^<]+)",
+    "index_rows": "(?s)<td data-title=\"標題：\">\\s*<span>\\s*<a href=\"(?P<url>[^\"]+)\"[^>]*>(?P<title>.*?)</a>(?:(?!</tr>).){0,500}?<td data-title=\"發布日期：\">\\s*<span>(?P<date>\\d{4}-\\d{2}-\\d{2})"
+  },
+  {
+    "market": "tw",
+    "name": "财政部·关务与贸易新闻",
+    "index": [
+      "https://www.mof.gov.tw/?lang=1&modify=1&thisitem=47",
+      "https://www.mof.gov.tw/eng/multiplehtml/f48d641f159a4866b1d31c0916fbcc71?categorycode=fat"
+    ],
+    "hosts": [
+      "www.mof.gov.tw"
+    ],
+    "href": "^/(?:eng/)?singlehtml/[a-f\\d]+\\?cntId=[a-f\\d]+$",
+    "terms": "exports?|imports?|customs|cross.border|ports?|container|cargo|shipping|freight|trade|tariff|border|logistics|quarantine|certification|關務|通關|貨物|進口|出口|報關|關稅|貿易|EZ WAY|貨櫃",
+    "date_regex": "(?:發布日期|Publish time)\\s*[：:]\\s*(?P<date>\\d{4}-\\d{2}-\\d{2})"
+  },
+  {
+    "market": "uz",
+    "name": "乌兹别克斯坦税务委员会·进出口税务公告",
+    "index": [
+      "https://gov.uz/oz/soliq/news/news",
+      "https://gov.uz/oz/soliq/news/news?page=2",
+      "https://gov.uz/oz/soliq/news/news?page=3"
+    ],
+    "hosts": [
+      "gov.uz"
+    ],
+    "href": "^/oz/soliq/news/view/\\d+$",
+    "terms": "eksport|import|bojxona|markirovka|transchegaraviy|logistika|boj tarifi",
+    "date_regex": "<h3 class=\"view_date__[^\"]+\">(?P<date>\\d{4}-\\d{2}-\\d{2} \\d{1,2}:\\d{2}(?::\\d{2})?)",
+    "index_rows": "\\{\"id\":(?P<url>\\d+),\"category_id\":\\d+,\"date\":\"(?P<date>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})\",\"title\":\"(?P<title>[^\"]+)",
+    "url_template": "/oz/soliq/news/view/{url}",
+    "zone": "Asia/Tashkent",
+    "index_decode": "escaped_json"
+  }
+]

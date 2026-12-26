@@ -1,0 +1,18 @@
+[
+  {
+    "market": "id",
+    "name": "印度尼西亚反倾销委员会·贸易救济公告",
+    "index": [
+      "https://kadi.kemendag.go.id/",
+      "https://kadi.kemendag.go.id/berita"
+    ],
+    "hosts": [
+      "kadi.kemendag.go.id"
+    ],
+    "href": "^/berita/[a-z0-9-]+/?$",
+    "terms": "antidumping|anti.damping|anti.dumping|BMAD|bea masuk|impor|sunset review|penyelidikan",
+    "date_regex": "(?s)<ul class=\"news-detail-facts\">\\s*<li>\\s*<time datetime=\"(?P<date>[^\"]+)",
+    "title_regex": "(?s)<h1>\\s*(?P<title>[^<]+)",
+    "strict_terms": true
+  }
+]

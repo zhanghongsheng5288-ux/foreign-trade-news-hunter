@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+.env
+.env.*
+*.log
+*.tmp
+*.zip
+*.pem
+*.key
+04_每日新闻/
+06_运行状态/
+market-checks/

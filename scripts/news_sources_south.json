@@ -1,0 +1,353 @@
+[
+  {
+    "market": "in",
+    "name": "印度新闻信息局",
+    "index": "https://www.pib.gov.in/allrelease.aspx?lang=1&reg=3",
+    "hosts": [
+      "pib.gov.in"
+    ],
+    "href": "/PressReleasePage\\.aspx\\?PRID=\\d+(?:&.*)?$",
+    "index_rows": "<a\\b[^>]*href=['\"](?P<url>/PressReleseDetail\\.aspx\\?PRID=\\d+)['\"][^>]*>(?P<title>[^<]+)</a>\\s*<span class=['\"]publishdatesmall['\"]>Posted on:\\s*(?P<date>\\d{2}\\s+[A-Za-z]{3}\\s+\\d{4})",
+    "date_regex": "id=\"PrDateTime\"[^>]*>\\s*Posted On:\\s*(?P<date>\\d{2}\\s+[A-Za-z]{3}\\s+\\d{4}\\s+\\d{1,2}:\\d{2}\\s*(?:AM|PM))",
+    "formats": [
+      "%d %b %Y %I:%M%p",
+      "%d %b %Y %I:%M %p",
+      "%d %b %Y"
+    ],
+    "zone": "Asia/Kolkata",
+    "terms": "\\b(?:foreign|bilateral|regional|international|free) trade\\b|trade agreement|\\b(?:exporters|exports?|imports?|customs|tariffs?|freight|shipments?)\\b",
+    "rewrite": [
+      "/PressReleseDetail\\.aspx\\?PRID=(\\d+)",
+      "/PressReleasePage.aspx?PRID=\\1&lang=1&reg=3"
+    ]
+  },
+  {
+    "market": "pk",
+    "name": "巴基斯坦税务局新闻归档",
+    "index": "https://www.fbr.gov.pk/pr/{year}",
+    "hosts": [
+      "fbr.gov.pk"
+    ],
+    "href": "/pr/[^/]+/\\d+/\\d{4}(?:\\?.*)?$",
+    "index_rows": "(?s)<a href=\"(?P<url>/pr/[^\"/]+/\\d+/\\d{4})\">\\s*(?P<title>[^<]+)</a>\\s*<br\\s*/?>\\s*<span class=\"btn btn-success\">(?P<date>[A-Za-z]{3}\\s+\\d{1,2},\\s+\\d{4})</span>",
+    "date_regex": "<strong>\\s*(?:Islamabad|Karachi|Lahore|Rawalpindi),\\s*(?P<date>\\d{1,2}\\s+[A-Za-z]+\\s+\\d{4})\\s*:",
+    "formats": [
+      "%b %d, %Y",
+      "%d %B %Y"
+    ],
+    "terms": "\\b(?:customs (?:assessment|clearance|regulations?|rules?|duties|valua\\w+)|exports?|imports?|tariffs?|cargo|freight|clearance|faceless assessment|free trade)\\b",
+    "date_from_index": true
+  },
+  {
+    "market": "bd",
+    "name": "孟加拉国税务委员会海关法令",
+    "index": "https://nbr.gov.bd/regulations/sros/customs-sros/eng",
+    "hosts": [
+      "nbr.gov.bd"
+    ],
+    "href": "/uploads/sros/[^?#]+\\.pdf$",
+    "pdf": true,
+    "formats": [
+      "%d/%m/%Y"
+    ],
+    "terms": "\\b(?:customs|containers?|dut(y|ies)|tariffs?|imports?|exports?|freight|[a-z]+ rules)\\b|আমদানি|রপ্তানি|শুল্ক|entitlement|নিয়মাবলী|বিধিমালা|কাস্টমস",
+    "index_rows": "(?s)<tr[^>]*>\\s*<td[^>]*>\\s*\\d+\\s*</td>\\s*<td[^>]*><a href=\"(?P<url>https://nbr\\.gov\\.bd/uploads/sros/[^\"]+\\.pdf)\"[^>]*>[^<]*</a></td>\\s*<td>\\s*(?P<date>\\d{2}/\\d{2}/\\d{4})\\s*</td>\\s*<td[^>]*>\\s*(?P<title>[^<]+)</td>",
+    "date_from_index": true,
+    "title_regex": "(?m)^\\s*(?P<title>এস\\.আর\\.ও\\.\\s*[^\\n]{0,150}কাস্টমস[^\\n]{0,80})$"
+  },
+  {
+    "market": "lk",
+    "name": "斯里兰卡港务局新闻",
+    "index": [
+      "https://news.slpa.lk/index.php/feed/",
+      "https://news.slpa.lk/"
+    ],
+    "hosts": [
+      "news.slpa.lk"
+    ],
+    "href": "/index\\.php/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+    "terms": "\\b(?:port|cargo|shipping|freight|container|transshipment|terminal|maritime|logistics)\\b",
+    "date_regex": "<time class=\"entry-date published\" datetime=\"(?P<date>[^\"]+)\"",
+    "date_from_index": true,
+    "timeout": 12
+  },
+  {
+    "market": "ae",
+    "name": "迪拜海关新闻",
+    "index": "https://www.dubaicustoms.gov.ae/en/mobile/pages/news.aspx",
+    "hosts": [
+      "dubaicustoms.gov.ae"
+    ],
+    "href": "/en/mobile/pages/newsdetails\\.aspx\\?itemid=\\d+$",
+    "formats": [
+      "%B %d, %Y"
+    ],
+    "terms": "\\b(?:customs|cargo|imports?|exports?|trade|tariffs?|duties|logistics|shipments?)\\b",
+    "date_regex": "<div class=['\"]Date['\"]>\\s*(?:<i[^>]*>\\s*</i>)?\\s*(?P<date>[A-Za-z]+\\s+\\d{1,2},\\s+\\d{4})\\s*</div>",
+    "index_rows": "(?s)<h2><a href=['\"](?P<url>newsdetails\\.aspx\\?itemid=\\d+)['\"]>(?P<title>[^<]+)</a></h2></div><div class=['\"]Date['\"]><i[^>]*></i>\\s*(?P<date>[A-Za-z]+\\s+\\d{1,2},\\s+\\d{4})\\s*</div>"
+  },
+  {
+    "market": "sa",
+    "name": "沙特外贸总局贸易救济公报",
+    "index": "https://gaft.gov.sa/en/trade-remedies/notices-and-circulars-for-trade-remedies-investigations",
+    "hosts": [
+      "gaft.gov.sa"
+    ],
+    "href": "/media/[^?#]+\\.pdf$",
+    "pdf": true,
+    "formats": [
+      "%d %B %Y"
+    ],
+    "terms": "\\b(?:anti-dumping|anti dumping|safeguard|imports?|trade remed|dumping)\\b",
+    "index_rows": "(?s)<h3 class=\"font18\">\\s*(?P<title>[^<]+)</h3>(?:(?!<h3 class=\"font18\">).)*?<div class=\"dateCard\">\\s*<img[^>]+>\\s*<span class=\"p16\">\\s*(?P<date>\\d{1,2}\\s+[A-Za-z]+\\s+\\d{4})\\s*</span>(?:(?!<h3 class=\"font18\">).)*?<a href=\"(?P<url>/media/[^\"]+\\.pdf)\"",
+    "date_from_index": true
+  },
+  {
+    "market": "ng",
+    "name": "尼日利亚联邦新闻部海关专题",
+    "index": [
+      "https://fmino.gov.ng/?s=customs&feed=rss2&year={year}&monthnum={month}",
+      "https://fmino.gov.ng/?s=customs&feed=rss2"
+    ],
+    "hosts": [
+      "fmino.gov.ng"
+    ],
+    "href": "/[^/]+/?$",
+    "terms": "\\b(?:customs|cargo|imports?|exports?|tariffs?|duties|freight|shipment|border trade)\\b|clearance|smuggling|border control"
+  },
+  {
+    "market": "eg",
+    "name": "埃及海关进出口通告",
+    "index": [
+      "https://www.customs.gov.eg/Legislations/Manshorat?classificationId=26&search=1&searchYear={year}&searchText=&manshorNumber=&categoryId=4",
+      "https://www.customs.gov.eg/Legislations/Manshorat?classificationId=27&search=1&searchYear={year}&searchText=&manshorNumber=&categoryId=4",
+      "https://www.customs.gov.eg/Legislations/Manshorat?classificationId=48&search=1&searchYear={year}&searchText=&manshorNumber=&categoryId=4"
+    ],
+    "hosts": [
+      "customs.gov.eg"
+    ],
+    "href": "/Upload/[^?#]+\\.pdf$",
+    "pdf": true,
+    "formats": [
+      "%d/%m/%Y"
+    ],
+    "terms": "جمارك|استيراد|تصدير|منشأ|المستوردة|التجاري|التجارى|رسوم|الإغراق|الاغراق|ترانزيت|شحن|اتفاق|الحاويات|تدابير وقائية",
+    "index_rows": "(?s)<tr>\\s*<td>\\s*(?P<title>[^<]+)</td>\\s*<td>\\s*[^<]*</td>\\s*<td>\\s*(?P<date>\\d{2}/\\d{2}/\\d{4})\\s*</td>\\s*<td>\\s*<a href=\"(?P<url>/Upload/[^\"]+\\.pdf)\"",
+    "date_from_index": true,
+    "title_regex": "(?m)^\\s*(?P<title>(?:بش[أا]ن\\s+|الموضوع\\s*[:：]?)?[^\\n]{0,80}(?:جمارك|استيراد|تصدير|شحن|حاويات|تجاري|تدابير|منشأ)[^\\n]{0,100})$",
+    "timeout": 12
+  },
+  {
+    "market": "dz",
+    "name": "阿尔及利亚官方通讯社消贸频道",
+    "index": "https://www.aps.dz/fr/economie/commerce-et-service",
+    "hosts": [
+      "aps.dz"
+    ],
+    "href": "/fr/economie/commerce-et-service/[^/]+/?$",
+    "terms": "\\b(?:import\\w*|export\\w*|douan\\w*|commerce extérieur|fret|logistique|marchandises|portuaire)\\b|programmes? pr[ée]visionnels?|ouverture de la plateforme|produits? alg[ée]riens|produits? et services alg[ée]riens",
+    "date_regex": "<span class=\"text-xs\">\\s*(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)\\s+(?P<date>\\d{1,2}\\s+[A-Za-zÀ-ÿ]+\\s+\\d{4}\\s+\\d{2}:\\d{2})\\s*</span>",
+    "title_regex": "(?s)<h1\\b[^>]*>(?P<title>.*?)</h1>",
+    "formats": [
+      "%d %m %Y %H:%M"
+    ],
+    "months": {
+      "janvier": 1,
+      "février": 2,
+      "mars": 3,
+      "avril": 4,
+      "mai": 5,
+      "juin": 6,
+      "juillet": 7,
+      "août": 8,
+      "septembre": 9,
+      "octobre": 10,
+      "novembre": 11,
+      "décembre": 12
+    },
+    "zone": "Africa/Algiers",
+    "index_rows": "(?s)<a class=\"block w-full h-full\" href=\"(?P<url>/fr/economie/commerce-et-service/[^\"]+)\"><div(?:(?!</a>).)*?<h[1-5][^>]*>(?P<title>[^<]+)</h[1-5]>(?:(?!</a>).)*?<span[^>]*>\\s*(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)\\s+(?P<date>\\d{1,2}\\s+[A-Za-zÀ-ÿ]+\\s+\\d{4}\\s+\\d{2}:\\d{2})\\s*</span>",
+    "timeout": 24
+  },
+  {
+    "market": "gh",
+    "name": "加纳议会法案与公告",
+    "index": "https://www.parliament.gh/docs?OT=&filter=T&mon=&type=Bills&yr=",
+    "hosts": [
+      "parliament.gh"
+    ],
+    "href": "/epanel/docs/bills/[^?#]+\\.pdf$",
+    "pdf": true,
+    "formats": [
+      "%d-%m-%Y"
+    ],
+    "terms": "\\b(?:customs|exports?|imports?|excise|shipping|tariffs?|ports?)\\b",
+    "index_rows": "(?s)onclick=\"showPDF\\('(?P<url>bills/[^']+\\.pdf)','(?P<title>[^']+)'\\);\"\\s*>\\s*<td>[^<]*<i[^>]*></i>[^<]*</td><td>[^<]*</td><td>[^<]*</td><td>(?P<date>\\d{2}-\\d{2}-\\d{4})</td>",
+    "rewrite": [
+      "^bills/",
+      "/epanel/docs/bills/"
+    ],
+    "date_from_index": true,
+    "title_regex": "(?im)^\\s*(?P<title>(?:THE\\s+)?(?:CUSTOMS|EXCISE)[^\\n]{3,110}(?:BILL|ACT)[^\\n]{0,24})$",
+    "timeout": 12
+  },
+  {
+    "market": "ke",
+    "name": "肯尼亚税务局公开通告",
+    "index": "https://www.kra.go.ke/news-center/public-notices",
+    "hosts": [
+      "kra.go.ke"
+    ],
+    "href": "/news-center/public-notices/\\d+-[^/]+/?$",
+    "formats": [
+      "%d/%m/%Y"
+    ],
+    "terms": "\\b(?:customs|exports?|imports?|cargo|shipping|freight|tariffs?|duties|bonded warehous\\w+|transit|border)\\b",
+    "date_regex": "class=\"col-wrap leftcont\">\\s*<p>\\s*PUBLIC NOTICES\\s+(?P<date>\\d{2}/\\d{2}/\\d{4})\\s*</p>",
+    "index_rows": "(?s)<a href=\"(?P<url>/news-center/public-notices/\\d+-[^\"]+)\"[^>]*>(?:(?!</a>).)*?<p>PUBLIC NOTICES\\s+(?P<date>\\d{2}/\\d{2}/\\d{4})</p>\\s*<p class=\"title\">(?P<title>[^<]+)</p>"
+  },
+  {
+    "market": "tz",
+    "name": "坦桑尼亚港务局动态",
+    "index": "https://ports.go.tz/index.php/en/media1/news",
+    "hosts": [
+      "ports.go.tz"
+    ],
+    "href": "/index\\.php/en/(?:media1/news|news2)/[^/]+/?$",
+    "formats": [
+      "%m/%d/%Y",
+      "%Y-%m-%d",
+      "%d %B %Y"
+    ],
+    "terms": "\\b(?:mizigo|forodha|kurasini|shehena|biashara|shipping|cargo|logistics|terminal|miundombinu|mradi)\\b",
+    "index_rows": "(?s)<h3[^>]*>\\s*<a href=\"(?P<url>/index\\.php/en/(?:media1/news|news2)/[^\"]+)\"[^>]*>\\s*(?P<title>[^<]+)</a>\\s*</h3>\\s*<small[^>]*>\\s*(?P<date>\\d{2}/\\d{2}/\\d{4})\\s*</small>",
+    "date_regex": "(?s)(?:<time[^>]*datetime=\"|<small[^>]*>\\s*)(?P<date>\\d{4}-\\d{2}-\\d{2}(?:T[^\"]+)?|\\d{2}/\\d{2}/\\d{4})",
+    "title_regex": "(?s)<h1[^>]*>(?P<title>.+?)</h1>",
+    "date_from_index": true
+  },
+  {
+    "market": "ma",
+    "name": "摩洛哥财政部动态",
+    "index": "https://www.finances.gov.ma/fr/Pages/index.aspx?id=1419",
+    "hosts": [
+      "finances.gov.ma"
+    ],
+    "href": "/fr/Pages/detail-actualite\\.aspx\\?fiche=\\d+$",
+    "formats": [
+      "%d/%m/%Y"
+    ],
+    "terms": "\\b(?:export\\w*|import\\w*|douan\\w*|commercial\\w*|commerce extérieur|loi de finances|taxation|marchandises)\\b|\\bPLF\\b",
+    "title_regex": "(?s)<div class=['\"]DetailNews['\"]>\\s*<h4>\\s*(?P<title>.*?)</h4>",
+    "date_regex": "(?s)<div class=['\"]DetailNews['\"]>\\s*<h4>[^<]+</h4>\\s*(?P<date>\\d{2}/\\d{2}/\\d{4})",
+    "index_rows": "<h4 class=['\"][^'\"]*['\"]><a href=['\"](?P<url>detail-actualite\\.aspx\\?fiche=\\d+)['\"]>(?P<title>[^<]+)</a></h4>\\s*<p class=['\"]date['\"]>\\s*(?P<date>\\d{2}/\\d{2}/\\d{4})\\s*</p>",
+    "timeout": 12
+  },
+  {
+    "market": "dj",
+    "name": "吉布提港口与自由区管理局",
+    "index": [
+      "https://dpfza.gov.dj/news-events",
+      "https://dpfza.gov.dj/news-events?page=1",
+      "https://dpfza.gov.dj/news-events?page=2"
+    ],
+    "hosts": [
+      "dpfza.gov.dj"
+    ],
+    "href": "/(?:node/\\d+|[a-z0-9-]{8,})/?$",
+    "terms": "\\b(?:ports?|container|free trade|shipping|maritime|logistics|cargo|terminal|vessel|international delegation|investment delegation)\\b|high[- ]?level Somali delegation",
+    "date_regex": "property=\"schema:dateCreated\"\\s+content=\"(?P<date>[^\"]+)\"",
+    "index_rows": "(?s)<div class=\"post-title\">\\s*<a href=\"(?P<url>[^\"]+)\"[^>]*>\\s*(?P<title>[^<]+)</a>\\s*</div>(?:(?!<div class=\"post-title\">).)*?<span class=\"post-created\">\\s*(?P<date>\\d{1,2}\\s+[A-Za-z]{3},\\s+\\d{4})\\s*</span>",
+    "formats": [
+      "%d %b, %Y"
+    ],
+    "zone": "Africa/Djibouti"
+  },
+  {
+    "market": "sa",
+    "name": "沙特官方公报贸易救济公告",
+    "index": [
+      "https://www.uqn.gov.sa/advertisements",
+      "https://www.uqn.gov.sa/advertisements?page=2",
+      "https://www.uqn.gov.sa/advertisements?page=3"
+    ],
+    "hosts": [
+      "uqn.gov.sa"
+    ],
+    "href": "/advertisements/\\d+/?$",
+    "terms": "الإغراق|الاغراق|الواردات|صادرات|الجمرك|المعالجة التجارية|التجارة الخارجية|رسوم",
+    "index_rows": "(?s)<h2 class=\"article-title\">\\s*<a href=\"(?P<url>https://www.uqn.gov.sa/advertisements/\\d+)\"[^>]*>\\s*(?P<title>[^<]+)</a>\\s*</h2>\\s*<div class=\"article-date\">\\s*<span>[^<]*?الموافق\\s+(?P<date>\\d{2}-\\d{2}-\\d{4})\\s*</span>",
+    "date_regex": "<meta name=\"datePublished\" content=\"(?P<date>[^\"]+)\"",
+    "formats": [
+      "%d-%m-%Y"
+    ],
+    "title_regex": "(?s)<h1 class=\"article-title\">(?P<title>.*?)</h1>",
+    "timeout": 12
+  },
+  {
+    "market": "lk",
+    "name": "斯里兰卡财政部贸易投资公报",
+    "index": "https://treasury.gov.lk/web/trade-and-investment-policy-department-gazette/section/{year}",
+    "hosts": [
+      "treasury.gov.lk"
+    ],
+    "href": "/api/file/[0-9a-f-]{36}$",
+    "pdf": true,
+    "date_from_index": true,
+    "timeout": 10,
+    "terms": "\\b(?:special commodity levy|customs|imports?|exports?|tariffs?|duties|trade)\\b",
+    "index_rows": "<tr[^>]*><td[^>]*>\\s*(?P<date>\\d{2}-\\d{2}-\\d{4})\\s*</td><td[^>]*>[^<]+</td><td[^>]*>(?P<title>[^<]+)</td><td[^>]*><a href=\"(?P<url>/api/file/[0-9a-f-]{36})\"",
+    "title_regex": "(?im)^\\s*(?P<title>[^\\n]{0,55}(?:Special\\s+Commodity\\s+Levy|Customs\\s+Ordinance|Export\\s+Development)[^\\n]{0,80})$",
+    "formats": [
+      "%d-%m-%Y"
+    ]
+  },
+  {
+    "market": "ma",
+    "name": "摩洛哥国家港口局新闻公报",
+    "index": "https://www.anp.org.ma/fra/lists/actualites/allitems.aspx",
+    "hosts": [
+      "anp.org.ma"
+    ],
+    "href": "/fra/CommuniquesPress/[^?#]+\\.pdf$",
+    "pdf": true,
+    "timeout": 10,
+    "date_from_index": true,
+    "terms": "\\b(?:ports?|portuaire|trafic|indicateurs? (?:financiers?|trimestriels?))\\b",
+    "url_template": "/fra/CommuniquesPress/{url}",
+    "index_rows": "(?s)\"Title\":\\s*\"(?P<title>[^\"]+)\"(?:(?!\"PermMask\").)*?\"ActualiteCorps\":\\s*\"(?:(?!\"PermMask\").)*?href=\\\\\"\\\\u002ffra\\\\u002fCommuniquesPress\\\\u002f(?P<url>[^\"\\\\]+\\.pdf)\\\\\"(?:(?!\"PermMask\").)*?\"AcualiteDate\":\\s*\"(?P<date>\\d{2}\\\\u002f\\d{2}\\\\u002f\\d{4})\"",
+    "title_regex": "(?im)^\\s*(?P<title>[^\\n]{0,100}(?:(?:trafic|activit[ée])\\s+portuaire|agence nationale des ports|indicateurs?\\s+(?:trimestriels?|financiers?))[^\\n]{0,100})$",
+    "formats": [
+      "%d\\u002f%m\\u002f%Y"
+    ]
+  },
+  {
+    "market": "lk",
+    "name": "斯里兰卡出口发展局新闻",
+    "index": "https://www.srilankabusiness.com/news/{year}/{month}",
+    "hosts": [
+      "srilankabusiness.com"
+    ],
+    "href": "/news/[^/?]+\\.html$",
+    "date_from_index": true,
+    "terms": "\\b(?:exports?|exporters?|trade|port|shipping|freight|logistics|marine and offshore)\\b",
+    "index_rows": "(?s)<p class=\"blog-xbox-date\">\\s*(?P<date>\\d{4}-\\d{2}-\\d{2})\\s*</p>\\s*<a class=\"img-link\"[^>]+></a>(?:(?!blog-xbox-date).)*?<h3 class=\"option-3\"><a href=\"(?P<url>/news/[^\"/]+\\.html)\"[^>]*>\\s*(?P<title>[^<]+)</a>"
+  },
+  {
+    "market": "gh",
+    "name": "加纳国家通讯社经贸报道",
+    "index": [
+      "https://gna.org.gh/?s=trade+barriers",
+      "https://gna.org.gh/?s=customs",
+      "https://gna.org.gh/economy/page/2/"
+    ],
+    "hosts": [
+      "gna.org.gh"
+    ],
+    "href": "/\\d{4}/\\d{2}/[^/]+/?$",
+    "terms": "\\b(?:trade barriers?|port inspection|(?:cargo|container) clearance|import(?:s|ers?|ed)|export(?:s|ers?|ed)|customs (?:agents?|warns|duties|bills?|laws?|tariffs?|levy|division))\\b",
+    "index_rows": "(?s)<h2 class=\"entry-title\"><a href=\"(?P<url>https://gna\\.org\\.gh/\\d{4}/\\d{2}/[^\"]+)\"[^>]*>(?P<title>[^<]+)</a></h2>(?:(?!<h2 class=\"entry-title\">).)*?<div class=\"date\">\\s*<a [^>]*>(?P<date>[A-Za-z]+\\s+\\d{1,2},\\s+\\d{4})</a>",
+    "formats": [
+      "%B %d, %Y"
+    ]
+  }
+]

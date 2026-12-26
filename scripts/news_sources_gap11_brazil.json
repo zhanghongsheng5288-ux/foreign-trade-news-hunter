@@ -1,0 +1,42 @@
+[
+  {
+    "market": "br",
+    "hosts": [
+      "gov.br"
+    ],
+    "index_rows": "(?is)<h2 class=\"titulo\">\\s*<a href=\"(?P<url>https://www\\.gov\\.br/[^\"]+)\">(?P<title>[^<]+)</a>\\s*</h2>(?:(?!</li>).){0,2500}?<span class=\"data\">\\s*(?P<date>\\d{2}/\\d{2}/\\d{4})",
+    "date_regex": "(?s)<span class=\"documentPublished\">.{0,450}?(?P<date>\\d{2}/\\d{2}/\\d{4}\\s+\\d{2}h\\d{2})",
+    "formats": [
+      "%d/%m/%Y",
+      "%d/%m/%Y %Hh%M"
+    ],
+    "zone": "America/Sao_Paulo",
+    "strict_terms": true,
+    "timeout": 16,
+    "limit": 4,
+    "name": "巴西联邦税务局·跨境海关通告",
+    "index": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/{year}",
+    "href": "^/receitafederal/pt-br/assuntos/noticias/\\d{4}/[a-zç]+/[^/?]+$",
+    "terms": "aduana da ponte internacional|(?:controle|fiscaliza[cç][aã]o|procedimentos)\\s+aduaneir|projetos?\\s+(?:de |para )?facilita[cç][aã]o\\s+do\\s+com[eé]rcio|regimes?\\s+aduaneir|consulta p[úu]blica sobre produtos da zona franca"
+  },
+  {
+    "market": "br",
+    "hosts": [
+      "gov.br"
+    ],
+    "index_rows": "(?is)<h2 class=\"titulo\">\\s*<a href=\"(?P<url>https://www\\.gov\\.br/[^\"]+)\">(?P<title>[^<]+)</a>\\s*</h2>(?:(?!</li>).){0,2500}?<span class=\"data\">\\s*(?P<date>\\d{2}/\\d{2}/\\d{4})",
+    "date_regex": "(?s)<span class=\"documentPublished\">.{0,450}?(?P<date>\\d{2}/\\d{2}/\\d{4}\\s+\\d{2}h\\d{2})",
+    "formats": [
+      "%d/%m/%Y",
+      "%d/%m/%Y %Hh%M"
+    ],
+    "zone": "America/Sao_Paulo",
+    "strict_terms": true,
+    "timeout": 16,
+    "limit": 4,
+    "name": "巴西单一外贸窗口·进口业务正式通告",
+    "index": "https://www.gov.br/siscomex/pt-br/noticias/noticias-siscomex-importacao/Comunicados",
+    "href": "^/siscomex/pt-br/noticias/noticias-siscomex-importacao/Comunicados/importa[cç][aã]o[^/?]+/?$",
+    "terms": "^importa[cç][aã]o\\s*n[º°o.]?\\s*\\d{1,3}/20\\d{2}$"
+  }
+]

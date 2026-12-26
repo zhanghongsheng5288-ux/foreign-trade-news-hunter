@@ -1,0 +1,15 @@
+[
+  {
+    "market": "mx",
+    "name": "墨西哥阿尔塔米拉国家港务局新闻",
+    "index": "https://www.puertoaltamira.com.mx/category/noticias/feed/",
+    "hosts": ["puertoaltamira.com.mx"],
+    "href": "^/[a-z0-9-]+/$",
+    "terms": "\\bcarga\\b|movimiento de mercancías|muelle|buques|contenedores|calado|operaciones aduaneras|terminal portuaria|\\bternium\\b",
+    "strict_terms": true,
+    "title_regex": "(?s)<h1[^>]*>(?P<title>.*?)</h1>",
+    "date_from_index": true,
+    "metadata_date": false,
+    "limit": 3
+  }
+]

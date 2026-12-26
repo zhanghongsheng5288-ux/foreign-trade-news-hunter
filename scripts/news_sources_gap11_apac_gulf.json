@@ -1,0 +1,75 @@
+[
+  {
+    "market": "tl",
+    "name": "东帝汶《Timor Post》·进口货运及燃料供应",
+    "index": [
+      "https://timorpost.com/?s=kombustivel&feed=rss2",
+      "https://timorpost.com/?s=importasaun&feed=rss2",
+      "https://timorpost.com/feed/"
+    ],
+    "hosts": [
+      "timorpost.com"
+    ],
+    "href": "^/[a-z0-9-]+/tp-\\d+/[a-z0-9-]+/?$",
+    "terms": "\\b(?:importasaun|eksportasaun|alfândega|atrazu konbustivel|stock gasolina sufisiente|stoke gazolina|krize kombustivel|kargu.{0,45}(?:kombust[ií]vel|mina)|rota transitu)\\b",
+    "strict_terms": true,
+    "timeout": 10,
+    "limit": 5,
+    "date_regex": "<meta\\s+property=\"article:published_time\"\\s+content=\"(?P<date>[^\"]+)\"",
+    "metadata_date": false
+  },
+  {
+    "market": "bn",
+    "name": "文莱 Biz Brunei·港航及出口产业",
+    "index": "https://www.bizbrunei.com/feed/",
+    "hosts": [
+      "bizbrunei.com"
+    ],
+    "href": "^/\\d{4}/\\d{2}/[^/?]+/?$",
+    "terms": "\\b(?:maritime future|piper aircraft expands|biggest chilli producer.{0,75}seafood plant|begins industrial shipbuilding|ships? to|exports?|customs clearance|shipping lines?|cargo port)\\b",
+    "strict_terms": true,
+    "timeout": 12,
+    "limit": 3,
+    "date_regex": "<meta\\s+property=\"article:published_time\"\\s+content=\"(?P<date>[^\"]+)\"",
+    "metadata_date": false
+  },
+  {
+    "market": "th",
+    "name": "泰国公共电视台 Thai PBS·进口税及出口新闻",
+    "index": [
+      "https://www.thaipbs.or.th/news/categories/economy",
+      "https://www.thaipbs.or.th/news/categories/politics"
+    ],
+    "hosts": [
+      "thaipbs.or.th"
+    ],
+    "href": "^/news/content/\\d{5,8}/?$",
+    "index_rows": "<a href=\"(?P<url>/news/content/\\d{5,8})\" class=\"AnchorCSS[^\"]*\" title=\"(?P<title>[^\"]+)\"[^>]*>(?:(?!<a href=\"/news/content/).){0,1400}?<time\\s+class=\"DateContainer[^\"]*\"\\s+datetime=\"(?P<date>[^\"]+)\"",
+    "terms": "DFQF|ภาษี(?:สินค้า)?นำเข้า|ภาษีศุลกากร|(?:นำเข้า|ส่งออก).{0,25}(?:ไทย|สินค้า|ข้าว|ทุเรียน|สหรัฐ|จีน)|(?:คาด|ชี้|ยอด|ดัน|ลดต้นทุน|อัตราค่าระวาง|ค่าระวางเรือ).{0,25}ส่งออก|ควบคุมการนำเข้า|ศุลกากร.{0,22}(?:ท่าเรือ|ตรวจยึด|นำเข้า|ปล่อยตู้)|คอนเทนเนอร์|ส่งออกปี|นำเข้า\\s*[\\d๐-๙]|ภาษีสหรัฐ",
+    "strict_terms": true,
+    "date_regex": "<meta\\s+property=\"article:published_time\"\\s+content=\"(?P<date>[^\"]+)\"",
+    "metadata_date": false,
+    "timeout": 13,
+    "limit": 5
+  },
+  {
+    "market": "ae",
+    "name": "阿联酋 Aldar·物流仓储及食品冷链公告",
+    "index": "https://www.aldar.com/en/news-and-media",
+    "hosts": [
+      "aldar.com"
+    ],
+    "href": "^/en/news-and-media/[^/?]+/?$",
+    "index_decode": "escaped_json",
+    "index_rows": "\"Title\":\"(?P<title>[^\"]+)\",\"ContentArea\":\\[\\](?:(?!\"ArticleDate\":).){0,3000}?\"ArticleDate\":\"(?P<date>[^\"]+)\"(?:(?!\"_metadata\":).){0,2400}?\"_metadata\":\\{\"url\":\\{\"base\":(?:null|\"[^\"]*\"),\"default\":\"(?P<url>/en/news-and-media/[^\"]+)\"",
+    "date_regex": "<p class=\"body-16-regular text-xs md:text-sm text-body\">(?P<date>[A-Za-z]+ \\d{1,2}, \\d{4})</p>",
+    "formats": [
+      "%B %d, %Y"
+    ],
+    "terms": "cold store|warehouse|(?:acqui|hand)[^/]{0,65}logistics (?:assets|facilit|centre)|distribution facility",
+    "strict_terms": true,
+    "metadata_date": false,
+    "timeout": 12,
+    "limit": 5
+  }
+]

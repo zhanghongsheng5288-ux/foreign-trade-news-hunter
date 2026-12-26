@@ -1,0 +1,26 @@
+[
+  {
+    "market": "tw",
+    "name": "中国台湾外贸协会·北美贸易与供应链报道",
+    "index": [
+      "https://taiwan-usa.taiwantrade.com/mknews",
+      "https://taiwan-usa.taiwantrade.com/mknewsold"
+    ],
+    "hosts": [
+      "taiwan-usa.taiwantrade.com"
+    ],
+    "href": "^/mknewsMain(?:@|%40)[a-f0-9-]{36}$",
+    "terms": "(?=.*(?:臺灣|台灣|臺美|台美|臺廠|台廠|臺商|台商|輸美業者|臺系|台系))(?=.*(?:供應鏈|零組件|關稅|進口|出口|物流|海關|清關|製造|貿易))",
+    "date_regex": "property=\"article:published_time\"\\s+content=\"(?P<date>\\d{1,2} [A-Za-z]{3}, \\d{4})\"",
+    "title_regex": "<meta name=\"title\" content=\"(?P<title>[^\"]+)\"",
+    "formats": [
+      "%d %b, %Y"
+    ],
+    "index_rows": "(?s)<strong>(?P<date>\\d{1,2} [A-Za-z]{3}, \\d{4})</strong>\\s*<h6>\\s*<a href=\"(?P<url>/mknews(?:Main|oldDetail)(?:@|%40)[0-9a-f-]{36})\"[^>]*>(?P<title>[^<]+)",
+    "strict_terms": true,
+    "rewrite": [
+      "/mknews(?:Main|oldDetail)(?:@|%40)",
+      "/mknewsMain%40"
+    ]
+  }
+]

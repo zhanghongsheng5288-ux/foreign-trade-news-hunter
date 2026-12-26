@@ -1,0 +1,26 @@
+[
+  {
+    "market": "ph",
+    "name": "菲律宾农业部·农食产品进口边境规章原件",
+    "index": [
+      "https://www.da.gov.ph/laws-and-issuances/department-circulars/",
+      "https://www.da.gov.ph/laws-and-issuances/department-orders/"
+    ],
+    "hosts": [
+      "www.da.gov.ph"
+    ],
+    "href": "^/wp-content/uploads/20\\d\\d/\\d{2}/(?:dc|do)\\d+_s20\\d\\d\\.pdf$",
+    "index_rows": "(?is)<tr\\b[^>]*>\\s*<td class=\"column-1\">\\s*<a href=\"(?P<url>https://www\\.da\\.gov\\.ph/wp-content/uploads/20\\d\\d/\\d{2}/(?:dc|do)\\d+_s20\\d\\d\\.pdf)\"[^>]*>[^<]+</a>\\s*</td>\\s*<td class=\"column-2\">(?P<title>(?:(?!</td>).){8,550})</td>\\s*<td class=\"column-3\">\\s*(?P<date>\\d{1,2} [A-Za-z]+ 20\\d\\d)\\s*</td>",
+    "formats": [
+      "%d %B %Y"
+    ],
+    "pdf": true,
+    "ocr_pdf": true,
+    "title_regex": "(?is)\\bSUBJECT\\s*:\\s*(?P<title>(?:(?!\\bWHEREAS\\b|\\bPursuant to\\b|\\n\\s*\\n).){12,350})",
+    "terms": "\\b(?:import(?:ation|ed|s|ers?)?|export(?:ation|ed|s|ers?)?|anti.dumping duty|safeguard measures?)\\b",
+    "strict_terms": true,
+    "date_from_index": true,
+    "limit": 2,
+    "timeout": 14
+  }
+]

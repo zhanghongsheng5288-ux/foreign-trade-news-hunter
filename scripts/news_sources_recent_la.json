@@ -1,0 +1,54 @@
+[
+  {
+    "market": "la",
+    "name": "老挝国家通讯社 KPL·近期出口与跨境货运",
+    "index": [
+      "https://kpl.gov.la/EN/search.aspx?search=railway",
+      "https://kpl.gov.la/EN/Search.aspx?cat=0&page=1&search=coffee"
+    ],
+    "hosts": [
+      "kpl.gov.la"
+    ],
+    "href": "^/en/detail\\.aspx\\?id=\\d+$",
+    "index_rows": "(?is)<h3>\\s*<a\\s+href=['\"](?P<url>detail\\.aspx\\?id=\\d+)['\"][^>]*>\\s*(?P<title>.*?)</a>\\s*</h3>(?:(?!</li>).){0,260}?(?P<date>\\d{1,2}/\\d{1,2}/\\d{4}\\s+\\d{1,2}:\\d{2})",
+    "terms": "(?=.*\\b(?:laos|lao|vientiane|boten|savannakhet)\\b)(?=.*\\b(?:exports?|imports?|customs|freight|cargo|tariffs?|logistics|shipping|trade|transport connectivity)\\b)",
+    "strict_terms": true,
+    "date_regex": "<span class=\"post-time[^\"]*\">\\s*(?P<date>\\d{1,2}/\\d{1,2}/\\d{4}\\s+\\d{1,2}:\\d{2})",
+    "formats": [
+      "%d/%m/%Y %H:%M"
+    ],
+    "zone": "Asia/Vientiane",
+    "rewrite": [
+      "(?i)^detail\\.aspx\\?",
+      "/en/detail.aspx?"
+    ],
+    "limit": 4,
+    "timeout": 13
+  },
+  {
+    "market": "la",
+    "name": "老挝国家通讯社 KPL·老挝语铁路货运原文",
+    "index": [
+      "https://kpl.gov.la/search.aspx?search=%E0%BA%82%E0%BA%BB%E0%BA%99%E0%BA%AA%E0%BA%BB%E0%BB%88%E0%BA%87",
+      "https://kpl.gov.la/search.aspx?search=%E0%BA%A5%E0%BA%BB%E0%BA%94%E0%BB%84%E0%BA%9F"
+    ],
+    "hosts": [
+      "kpl.gov.la"
+    ],
+    "href": "^/detail\\.aspx\\?id=\\d+$",
+    "index_rows": "(?is)<h3>\\s*<a\\s+href=['\"](?P<url>detail\\.aspx\\?id=\\d+)['\"][^>]*>\\s*(?P<title>.*?)</a>\\s*</h3>(?:(?!</li>).){0,260}?(?P<date>\\d{1,2}/\\d{1,2}/\\d{4}\\s+\\d{1,2}:\\d{2})",
+    "terms": "(?=.*ລາວ)(?=.*(?:ຂົນສົ່ງ|ສິນຄ້າ|ສົ່ງອອກ|ດ່ານພາສີ|ພືດຜັກ))",
+    "strict_terms": true,
+    "date_regex": "<span class=\"post-time[^\"]*\">\\s*(?P<date>\\d{1,2}/\\d{1,2}/\\d{4}\\s+\\d{1,2}:\\d{2})",
+    "formats": [
+      "%d/%m/%Y %H:%M"
+    ],
+    "zone": "Asia/Vientiane",
+    "rewrite": [
+      "(?i)^detail\\.aspx\\?",
+      "/detail.aspx?"
+    ],
+    "limit": 3,
+    "timeout": 13
+  }
+]

@@ -1,0 +1,19 @@
+[
+  {
+    "market": "in",
+    "name": "印度贸易救济总局·反倾销和保障措施",
+    "index": "https://dgtr.gov.in/en",
+    "hosts": [
+      "dgtr.gov.in"
+    ],
+    "href": "^/sites/default/files/[^?#]+\\.pdf$",
+    "index_rows": "(?s)<div class=\"notifi_list_inner\">\\s*<span>\\s*(?P<date>\\d{1,2} [A-Za-z]{3} \\d{4})\\s*</span>\\s*<span>\\s*<a\\b[^>]*>\\s*(?P<title>[^<]+?)\\s*</a>(?=\\s*<strong>\\s*(?:</?br\\s*/?>\\s*)?(?:Final Findings?|Initiation Notification))(?:(?!notifi_list_inner).){0,5000}?<a href=\"(?P<url>https://(?:www\\.)?dgtr\\.gov\\.in/sites/default/files/[^\"]+\\.pdf)\">\\s*Download",
+    "title_regex": "(?is)\\bSubject\\s*[:–-]\\s*(?P<title>[^\\n]+(?:\\n\\s{3,}[^\\n]+){0,3}?)(?=\\n\\s*\\n|\\.\\s*\\n)",
+    "terms": "\\b(?:anti[ -]?dumping|countervailing|anti[ -]?subsidy|safeguard|export\\s+policy)\\b",
+    "strict_terms": true,
+    "date_from_index": true,
+    "pdf": true,
+    "timeout": 18,
+    "limit": 3
+  }
+]

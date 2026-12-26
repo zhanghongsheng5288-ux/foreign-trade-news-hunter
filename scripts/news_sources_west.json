@@ -1,0 +1,446 @@
+[
+  {
+    "market": "de",
+    "name": "德国联邦统计局外贸发布",
+    "index": "https://www.destatis.de/DE/Themen/Wirtschaft/Aussenhandel/_inhalt.html",
+    "hosts": [
+      "destatis.de"
+    ],
+    "href": "^/DE/Presse/Pressemitteilungen/(?:Zahl-der-Woche/)?\\d{4}/(?:\\d{2}/)?PD[^/]+\\.html$",
+    "terms": "export|import|einfuhr|ausfuhr|außenhandel|außenhandels",
+    "index_rows": "(?s)<h3 class=\"h4\">\\s*<small>(?P<date>\\d{1,2}\\.\\s+[^<]+\\s+\\d{4})</small>\\s*(?P<title>.*?)</h3>\\s*<p>\\s*<a href=\"(?P<url>[^\"]+)\"",
+    "date_regex": "(?s)<h2 class=\"h-no-margin-top\">.{0,250}?\\bvom\\s+(?P<date>\\d{1,2}\\.\\s+[^<]+?\\s+\\d{4})",
+    "months": {
+      "januar": 1,
+      "februar": 2,
+      "märz": 3,
+      "april": 4,
+      "mai": 5,
+      "juni": 6,
+      "juli": 7,
+      "august": 8,
+      "september": 9,
+      "oktober": 10,
+      "november": 11,
+      "dezember": 12
+    },
+    "formats": [
+      "%d. %m %Y"
+    ]
+  },
+  {
+    "market": "de",
+    "name": "德国联邦统计局每日公告RSS",
+    "index": "https://www.destatis.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/Aktuell.xml?nn=241288",
+    "hosts": [
+      "destatis.de"
+    ],
+    "href": "^/DE/Presse/Pressemitteilungen/(?:Zahl-der-Woche/)?\\d{4}/(?:\\d{2}/)?PD[^/]+\\.html$",
+    "terms": "export|import|einfuhr|ausfuhr|außenhandel|außenhandels",
+    "index_rows": "(?s)<item[^>]*>\\s*<title>(?P<title>.*?)</title>\\s*<link>(?P<url>.*?)</link>(?:(?!</item>).){0,1800}?<pubDate>(?P<date>.*?)</pubDate>",
+    "date_regex": "(?s)<h2 class=\"h-no-margin-top\">.{0,250}?\\bvom\\s+(?P<date>\\d{1,2}\\.\\s+[^<]+?\\s+\\d{4})",
+    "months": {
+      "januar": 1,
+      "februar": 2,
+      "märz": 3,
+      "april": 4,
+      "mai": 5,
+      "juni": 6,
+      "juli": 7,
+      "august": 8,
+      "september": 9,
+      "oktober": 10,
+      "november": 11,
+      "dezember": 12
+    },
+    "formats": [
+      "%d. %m %Y",
+      "%a, %d %b %Y %H:%M:%S %z"
+    ]
+  },
+  {
+    "market": "nl",
+    "name": "鹿特丹港务局新闻档案",
+    "index": [
+      "https://www.portofrotterdam.com/nl/nieuws-en-persberichten",
+      "https://www.portofrotterdam.com/nl/nieuws-en-persberichten?page=1"
+    ],
+    "hosts": [
+      "portofrotterdam.com"
+    ],
+    "href": "^/nl/nieuws-en-persberichten/[^/?]+$",
+    "terms": "terminal|haven.*(?:storing|capaciteit)|overslag|container|douane|uitvoer|invoer|vracht|goederen|scheepvaart|toegang",
+    "index_rows": "(?s)<a class=\"news-item__link[^\"]*\" href=\"(?P<url>/nl/nieuws-en-persberichten/[^\"]+)\" title=\"(?P<title>[^\"]+)\"[^>]*>(?:(?!</a>).){0,5000}?<time datetime=\"(?P<date>[^\"]+)\"",
+    "date_regex": "<div class=\"date-small\\s+hero__date[^\"]*\">\\s*(?P<date>\\d{1,2}\\s+[^<\\d]+?\\s+\\d{4})\\s*</div>",
+    "months": {
+      "januari": 1,
+      "februari": 2,
+      "maart": 3,
+      "april": 4,
+      "mei": 5,
+      "juni": 6,
+      "juli": 7,
+      "augustus": 8,
+      "september": 9,
+      "oktober": 10,
+      "november": 11,
+      "december": 12
+    },
+    "formats": [
+      "%d %m %Y"
+    ],
+    "strict_terms": true
+  },
+  {
+    "market": "fr",
+    "name": "法国海关外贸与清关公告",
+    "index": [
+      "https://www.douane.gouv.fr/actualites/etiquette/refonte-de-limport-export",
+      "https://www.douane.gouv.fr/actualites"
+    ],
+    "hosts": [
+      "douane.gouv.fr"
+    ],
+    "href": "^/actualites/(?!etiquette/)[^/?]+$",
+    "terms": "import|export|marchandise|contingent|tarifaire|dédouan|portuaire|petits colis|déclaration en douane|nomenclature combin|MACF|métiers.*douane|droits de douane|déclaration.*(DELTA|douane)",
+    "date_regex": "(?s)Publi[ée]\\s+le(?:\\s|<[^>]+>)+(?:(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)\\s+)?(?P<date>\\d{1,2}\\s+[^<\\d]+?\\s+\\d{4})",
+    "months": {
+      "janvier": 1,
+      "février": 2,
+      "mars": 3,
+      "avril": 4,
+      "mai": 5,
+      "juin": 6,
+      "juillet": 7,
+      "août": 8,
+      "septembre": 9,
+      "octobre": 10,
+      "novembre": 11,
+      "décembre": 12
+    },
+    "formats": [
+      "%d %m %Y",
+      "%d/%m/%Y"
+    ],
+    "index_rows": "(?s)<p class=\"fr-card__detail[^\"]*\">\\s*(?P<date>\\d{2}/\\d{2}/\\d{4})\\s*</p>\\s*</div>\\s*<h2 class=\"fr-card__title\"[^>]*>\\s*<a href=\"(?P<url>/actualites/[^\"]+)\"[^>]*>(?P<title>[^<]+)</a>",
+    "strict_terms": true,
+    "title_regex": "(?s)<h1[^>]*>(?P<title>.*?)</h1>"
+  },
+  {
+    "market": "it",
+    "name": "意大利统计局对外贸易公报",
+    "index": "https://www.istat.it/statistiche-per-temi/economia/commercio-estero/",
+    "hosts": [
+      "istat.it"
+    ],
+    "href": "^/comunicato-stampa/[^?#]+/?$",
+    "terms": "commercio.*ester|esport|import",
+    "date_regex": "<meta property=\"datePublished\" content=\"(?P<date>\\d{4}-\\d{2}-\\d{2})\"",
+    "months": {
+      "gennaio": 1,
+      "febbraio": 2,
+      "marzo": 3,
+      "aprile": 4,
+      "maggio": 5,
+      "giugno": 6,
+      "luglio": 7,
+      "agosto": 8,
+      "settembre": 9,
+      "ottobre": 10,
+      "novembre": 11,
+      "dicembre": 12
+    },
+    "formats": [
+      "%d %m %Y",
+      "%a, %d %b %Y %H:%M:%S %z"
+    ],
+    "index_rows": "(?s)<span class=\"me-2 mb-2 data\">\\s*(?P<date>\\d{1,2}\\s+[^<\\d]+?\\s+\\d{4})\\s*</span>.{0,550}?<a\\s+href=\"(?P<url>[^\"]+/comunicato-stampa/[^\"]+)\"[^>]*>(?P<title>[^<]+)</a>"
+  },
+  {
+    "market": "es",
+    "name": "西班牙税务局海关最新公告",
+    "index": "https://sede.agenciatributaria.gob.es/Sede/aduanas/novedades.html",
+    "hosts": [
+      "agenciatributaria.gob.es"
+    ],
+    "href": "^/Sede/aduanas/novedades/\\d{4}/[a-zñ]+/\\d+/[^/?]+\\.html$",
+    "terms": "import|aduana|export|arancel|aduaner|deforestaci[oó]n|contingente|Sistema AES|gu[ií]a AES",
+    "index_rows": "(?s)<a href=\"(?P<url>/Sede/aduanas/novedades/\\d{4}/[^\"]+\\.html)\"[^>]*>(?P<title>[^<]+)</a></h2><time itemprop=\"dateCreated\" datetime=\"(?P<date>\\d{4}-\\d{2}-\\d{2})\"",
+    "date_regex": "<time itemprop=\"dateCreated\" datetime=\"(?P<date>\\d{4}-\\d{2}-\\d{2})\""
+  },
+  {
+    "market": "pl",
+    "name": "波兰财政部关务平台公告",
+    "index": [
+      "https://puesc.gov.pl/aktualnosci",
+      "https://puesc.gov.pl/web/guest/aktualnosci?p_r_p_categoryId=0&delta=50"
+    ],
+    "hosts": [
+      "puesc.gov.pl"
+    ],
+    "href": "^/(?:pl/)?aktualnosci\\?.*(?:action=showArticle|articleId=\\d+)",
+    "terms": "celn|cło|import|eksport|granica|taryf|ISZTAR4|uproszcze|Intrastat",
+    "index_rows": "(?s)<a href=\"(?P<url>[^\"]+showArticle[^\"]+)\"[^>]*>\\s*<h2[^>]*>(?P<title>[^<]+)</h2>\\s*</a>\\s*<strong class=\"publish-date\">\\s*(?P<date>\\d{1,2}\\s+[^<\\d]+?\\s+\\d{4})\\s*</strong>",
+    "date_regex": "<strong class=\"publish-date\">\\s*(?P<date>\\d{1,2}\\s+[^<\\d]+?\\s+\\d{4})\\s*</strong>",
+    "title_regex": "(?s)<div class=\"newsletter\"[^>]*>\\s*<h2 class=\"mt-0\">(?P<title>[^<]+)</h2>",
+    "months": {
+      "styczeń": 1,
+      "luty": 2,
+      "marzec": 3,
+      "kwiecień": 4,
+      "maj": 5,
+      "czerwiec": 6,
+      "lipiec": 7,
+      "sierpień": 8,
+      "wrzesień": 9,
+      "październik": 10,
+      "listopad": 11,
+      "grudzień": 12
+    },
+    "formats": [
+      "%d %m %Y"
+    ]
+  },
+  {
+    "market": "ru",
+    "name": "俄罗斯边境基础设施署新闻",
+    "index": [
+      "https://www.rosgranstroy.ru/press-center/news",
+      "https://www.rosgranstroy.ru/press-center/news?page=2",
+      "https://www.rosgranstroy.ru/press-center/news?page=3"
+    ],
+    "hosts": [
+      "rosgranstroy.ru"
+    ],
+    "href": "^/press-center/news/[^/?]+$",
+    "terms": "пункт(?:а|у|ы|ов)? пропуска|погранич|товар|тамож|груз|импорт|экспорт|морск.+порт",
+    "date_regex": "<time class=\"news-date\" datetime=\"(?P<date>\\d{4}-\\d{2}-\\d{2})[^\"]*\"",
+    "months": {
+      "января": 1,
+      "февраля": 2,
+      "марта": 3,
+      "апреля": 4,
+      "мая": 5,
+      "июня": 6,
+      "июля": 7,
+      "августа": 8,
+      "сентября": 9,
+      "октября": 10,
+      "ноября": 11,
+      "декабря": 12
+    },
+    "formats": [
+      "%d %m %Y"
+    ],
+    "index_rows": "(?s)<a class=\"industry-news-list__link\" href=\"(?P<url>/press-center/news/[^\"]+)\">(?:(?!</a>).){0,2900}?<p class=\"industry-news-list__title\">(?P<title>[^<]+)</p>\\s*<time[^>]*datetime=\"(?P<date>\\d{4}-\\d{2}-\\d{2})[^\"]*\""
+  },
+  {
+    "market": "mx",
+    "name": "墨西哥经济部外贸公报索引",
+    "index": "https://www.snice.gob.mx/cs/avi/snice/historicos.dof.html",
+    "hosts": [
+      "snice.gob.mx",
+      "segob.gob.mx",
+      "dof.gob.mx",
+      "diariooficial.gob.mx"
+    ],
+    "href": "^/(?:notas/\\d+|nota_detalle\\.php\\?[^#]+)$",
+    "terms": "comercio exterior|import|export|arancel|antidumping|cuota compensatoria|adua",
+    "index_rows": "(?s)<tr[^>]*>\\s*<td[^>]*>\\s*<a href=\"(?P<url>[^\"]*nota_detalle\\.php[^\"]+)\"[^>]*>(?:<span[^>]*>)*\\s*(?P<date>\\d{2}\\.\\d{2}\\.\\d{4})(?:</span>)*\\s*</a>\\s*</td>\\s*<td[^>]*>(?P<title>(?:(?!</td>).)+)</td>",
+    "date_regex": "Publicado\\s+el(?:\\s|<[^>]+>)+(?P<date>\\d{2}-\\d{2}-\\d{4})",
+    "formats": [
+      "%d.%m.%Y",
+      "%d-%m-%Y"
+    ],
+    "date_from_index": true
+  },
+  {
+    "market": "mx",
+    "name": "墨西哥经济部外贸通知档案",
+    "index": "https://www.snice.gob.mx/cs/avi/snice/historicos.actualidad.html",
+    "hosts": [
+      "snice.gob.mx"
+    ],
+    "href": "^/~oracle/snice_docs/[^?#]+\\.pdf$",
+    "terms": "comercio exterior|import|export|arancel|antidumping|cuota compensatoria|adua|pr[oó]rroga.*(?:aplicabilidad|reforma)|permiso previo|programas de fomento|aplicabilidad.*acuerdo|alicita|licitaci[oó]n|acta",
+    "pdf": true,
+    "months": {
+      "enero": 1,
+      "febrero": 2,
+      "marzo": 3,
+      "abril": 4,
+      "mayo": 5,
+      "junio": 6,
+      "julio": 7,
+      "agosto": 8,
+      "septiembre": 9,
+      "octubre": 10,
+      "noviembre": 11,
+      "diciembre": 12
+    },
+    "formats": [
+      "%d de %m de %Y",
+      "%d.%m.%Y"
+    ],
+    "date_regex": "(?:Ciudad de México|México)\\s*,?\\s+a?\\s*(?P<date>\\d{1,2}\\s+de\\s+[^\\s]+\\s+de\\s+\\d{4})",
+    "index_rows": "(?s)<tr[^>]*>\\s*<td[^>]*>\\s*<a href=\"(?P<url>[^\"]+\\.pdf)\"[^>]*>(?:<span[^>]*>)*\\s*(?P<date>\\d{2}\\.\\d{2}\\.\\d{4})(?:</span>)*\\s*</a>\\s*</td>\\s*<td[^>]*>(?P<title>(?:(?!</td>).)+)</td>",
+    "date_from_index": true,
+    "title_regex": "(?im)^\\s*(?:Asunto\\s*:\\s*)?(?P<title>[^\\n]{0,120}(?:PR[ÓO]RROGA|AVISO|REGLAS|ACUERDO)[^\\n]{10,170})\\s*$",
+    "strict_terms": true
+  },
+  {
+    "market": "br",
+    "name": "巴西工贸部外贸新闻",
+    "index": "https://www.gov.br/mdic/pt-br/assuntos/comercio-exterior/noticias/ultimas-noticias/RSS",
+    "hosts": [
+      "gov.br"
+    ],
+    "href": "^/mdic/pt-br/assuntos/noticias/\\d{4}/[a-zç]+/[^/?]+$",
+    "terms": "com[eé]rcio exterior|export|import|tarif|antidumping|defesa comercial|aduan|porto|salvaguarda",
+    "date_regex": "(?s)<span class=\"documentPublished\">.{0,450}?(?P<date>\\d{2}/\\d{2}/\\d{4}\\s+\\d{2}h\\d{2})",
+    "zone": "America/Sao_Paulo",
+    "formats": [
+      "%d/%m/%Y %Hh%M"
+    ]
+  },
+  {
+    "market": "cl",
+    "name": "智利国际经济关系副部新闻",
+    "index": "https://www.subrei.gob.cl/sala-de-prensa/noticias",
+    "hosts": [
+      "subrei.gob.cl"
+    ],
+    "href": "^/sala-de-prensa/noticias/detalle-noticias/\\d{4}/\\d{2}/\\d{2}/[^/?]+$",
+    "terms": "CPTPP|tratado|acuerdo.*(?:comercial|comercio)|comercio|export|import|arancel|aduan",
+    "date_regex": "(?:Publicado el|Fecha de publicaci[oó]n)(?:\\s|<[^>]+>)+(?P<date>\\d{2}/\\d{2}/\\d{4})",
+    "formats": [
+      "%d/%m/%Y"
+    ]
+  },
+  {
+    "market": "co",
+    "name": "哥伦比亚税务与海关局新闻公告",
+    "index": "https://www.dian.gov.co/Prensa/_api/web/lists/getbytitle%28%27P%C3%A1ginas%27%29/items?$select=FileRef,Title&$top=45&$orderby=Created%20desc",
+    "hosts": [
+      "dian.gov.co"
+    ],
+    "href": "^/Prensa/Paginas/NG-Comunicado-de-Prensa-[0-9]+-[0-9]{4}\\.aspx$",
+    "terms": "contrabando|aduan|import|export|arancel|mercanc[ií]as|comercio exterior|Comunicado de Prensa",
+    "date_regex": "<h5[^>]*>\\s*(?P<date>\\d{2}/\\d{2}/\\d{4})\\s*<span id=\"author\">",
+    "title_regex": "(?s)<div class=\"col-contentNews-Dian\">.{0,4500}?<h3[^>]*>\\s*(?P<title>[^<]+)</h3>",
+    "formats": [
+      "%d/%m/%Y"
+    ],
+    "index_rows": "(?s)(?:<d:FileRef\\b[^>]*>|\"FileRef\"\\s*:\\s*\")(?P<url>/Prensa/Paginas/NG-Comunicado-de-Prensa-\\d+-\\d{4}\\.aspx)",
+    "index_decode": "escaped_json"
+  },
+  {
+    "market": "pe",
+    "name": "秘鲁国家税务海关署海关通告",
+    "index": "https://www.sunat.gob.pe/mensajes/mensajes-SUNAT-AD.html",
+    "hosts": [
+      "sunat.gob.pe"
+    ],
+    "href": "^/operatividadaduanera/novedades/aduanas/comunicados/\\d{4}/[^/]+/[^/?]+\\.pdf$",
+    "terms": "aduana|import|export|cabotaje|carga|mercanc|arancel|despacho|rectificaci",
+    "index_rows": "(?is)<td[^>]*><a\\s+href=\"(?P<url>[^\"]+\\.pdf)\"[^>]*>\\s*(?P<date>\\d{2}/\\d{2}/\\d{4})\\s*</a></td>\\s*<td[^>]*>(?P<title>[^<]+)</td>",
+    "pdf": true,
+    "months": {
+      "enero": 1,
+      "febrero": 2,
+      "marzo": 3,
+      "abril": 4,
+      "mayo": 5,
+      "junio": 6,
+      "julio": 7,
+      "agosto": 8,
+      "septiembre": 9,
+      "octubre": 10,
+      "noviembre": 11,
+      "diciembre": 12
+    },
+    "formats": [
+      "%d/%m/%Y",
+      "%d de %m de %Y"
+    ],
+    "date_from_index": true,
+    "metadata_date": false,
+    "title_regex": "(?is)\\A\\s*(?P<title>[^\\n]+(?:\\n[^\\n]+){0,3})\\n\\s*\\n\\s*A los operadores"
+  },
+  {
+    "market": "pa",
+    "name": "巴拿马运河管理局新闻稿",
+    "index": "https://pancanal.com/en/news/?date=0&tags=",
+    "hosts": [
+      "pancanal.com"
+    ],
+    "href": "^/en/(?!news/|tag/|category/)[a-z0-9-]+/?$",
+    "terms": "draft|transit|tonnage|vessel|locks|booking|shipping|freight|cargo|tariff",
+    "date_regex": "\"datePublished\"\\s*:\\s*\"(?P<date>\\d{4}-\\d{2}-\\d{2}T[0-9:.]+(?:Z|[+-][0-9:]+))\"",
+    "strict_terms": true
+  },
+  {
+    "market": "pa",
+    "name": "巴拿马运河管理局航运通告",
+    "index": "https://pancanal.com/en/maritime-services/advisory-to-shipping/",
+    "hosts": [
+      "pancanal.com"
+    ],
+    "href": "^/wp-content/uploads/\\d{4}/\\d{2}/[^/?]+\\.pdf$",
+    "terms": "canal|panamax|locks|auction|draft|booking|transit|reservation|vessel|shipping|tariff",
+    "index_rows": "(?s)<a href=\"(?P<url>[^\"]+\\.pdf)\"[^>]*>\\s*<img[^>]*>\\s*<h3>\\s*A-\\d+-\\d{4}\\s*</h3><div class=\"d_des\">(?P<title>[^<]+)</div>",
+    "pdf": true,
+    "date_regex": "(?m)^\\s*(?P<date>(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2},\\s+\\d{4})\\s*$",
+    "formats": [
+      "%B %d, %Y"
+    ],
+    "title_regex": "(?im)^\\s*(?:Subject|Asunto)\\s*:\\s*(?P<title>[^\\n]+(?:\\n[^\\n]+){0,2})",
+    "limit": 5
+  },
+  {
+    "market": "tr",
+    "name": "土耳其总统府战略预算署对外贸易新闻",
+    "index": [
+      "https://www.sbb.gov.tr/",
+      "https://www.sbb.gov.tr/tum-haberler/"
+    ],
+    "hosts": [
+      "sbb.gov.tr"
+    ],
+    "href": "^/\\d{4}-yili-[^/?]*-dis-ticaret-verileri-aciklandi/?$",
+    "terms": "D[ıi]ş Ticaret Verileri",
+    "date_regex": "\"datePublished\"\\s*:\\s*\"(?P<date>\\d{4}-\\d{2}-\\d{2}T[0-9:.]+(?:Z|[+-][0-9:]+))\""
+  },
+  {
+    "market": "cl",
+    "name": "智利贸易推广局官网新闻",
+    "index": "https://www.prochile.gob.cl/api/news/newsitems?$filter=dominio/any%28x:x%20eq%2054dec674-75df-4bca-841a-6e92192928c4%29&$select=Title,ItemDefaultUrl,PublicationDate&$orderby=PublicationDate%20desc&$top=36",
+    "hosts": [
+      "prochile.gob.cl"
+    ],
+    "href": "^/noticias/detalle-noticia/\\d{4}/\\d{2}/\\d{2}/[^/?]+$",
+    "terms": "export|mercanc|carga|aduan|arancel|sector agroalimentario|comercio exterior",
+    "index_rows": "\"PublicationDate\":\"(?P<date>\\d{4}-\\d{2}-\\d{2}T[0-9:.]+(?:Z|[+-][0-9:]+))\",\"Title\":\"(?P<title>[^\"]+)\",\"ItemDefaultUrl\":\"(?P<url>[^\"]+)\"",
+    "index_decode": "escaped_json",
+    "url_template": "/noticias/detalle-noticia{url}",
+    "date_regex": "Publicado el(?:\\s|<[^>]*>)+(?P<date>\\d{2}/\\d{2}/\\d{4})",
+    "formats": [
+      "%d/%m/%Y"
+    ]
+  },
+  {
+    "market": "cl",
+    "name": "智利瓦尔帕莱索港务局新闻",
+    "index": "https://www.puertovalparaiso.cl/noticias",
+    "hosts": [
+      "puertovalparaiso.cl"
+    ],
+    "href": "^/noticias/[^/?]+$",
+    "terms": "carga|contenedor|terminal|log[ií]stic|mercanc|muelle(?!.*crucero)|aduan|arancel",
+    "index_rows": "(?s)<span class=\"img-card-date\">(?P<date>\\d{2}/\\d{2}/\\d{4})</span>\\s*<h4[^>]*>\\s*<a href=\"(?P<url>/noticias/[^\"]+)\"[^>]*>\\s*(?P<title>[^<]+)</a>",
+    "formats": [
+      "%d/%m/%Y"
+    ],
+    "date_from_index": true
+  }
+]

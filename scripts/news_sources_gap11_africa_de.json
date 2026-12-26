@@ -1,0 +1,74 @@
+[
+  {
+    "market": "ke",
+    "name": "肯尼亚国家广播公司·港口清关和石油运输",
+    "index": [
+      "https://www.kbc.co.ke/?s=cargo+clearance&feed=rss2",
+      "https://www.kbc.co.ke/?s=commercial+oil+production&feed=rss2",
+      "https://www.kbc.co.ke/?s=port+of+mombasa&feed=rss2"
+    ],
+    "hosts": [
+      "kbc.co.ke"
+    ],
+    "href": "^/[a-z0-9-]{15,}/$",
+    "date_regex": "<meta\\b[^>]*property=[\"\\']article:published_time[\"\\'][^>]*content=[\"\\'](?P<date>[^\"\\']+)[\"\\']",
+    "metadata_date": false,
+    "strict_terms": true,
+    "timeout": 19,
+    "limit": 5,
+    "terms": "\\b(?:cargo clearance|cargo at (?:the )?(?:port of mombasa|mombasa port)|port of mombasa|mombasa port|port of lamu|kenya[’']s first commercial (?:crude )?oil (?:production|consignment)|shippers call for efficiency at kenya|removal of trade barriers|advance cargo declaration)\\b"
+  },
+  {
+    "market": "ma",
+    "name": "摩洛哥本地媒体 The Morocco Post·进出口和制造业",
+    "index": "https://themoroccopost.com/feed/",
+    "hosts": [
+      "themoroccopost.com"
+    ],
+    "href": "^/[a-z0-9-]{20,}/$",
+    "date_regex": "<meta\\b[^>]*property=[\"\\']article:published_time[\"\\'][^>]*content=[\"\\'](?P<date>[^\"\\']+)[\"\\']",
+    "metadata_date": false,
+    "strict_terms": true,
+    "timeout": 21,
+    "limit": 5,
+    "terms": "\\b(?:morocco[’']s (?:energy import|automotive exports?|trade deficit|[a-z-]+ exports?)|morocco strengthens its position in the european seafood market|finance bill.{0,105}imported products|euwen textile complex|figeac aéro expands its moroccan operations)\\b"
+  },
+  {
+    "market": "dj",
+    "name": "吉布提当地报纸 La Nation·港口和跨境货运",
+    "index": [
+      "https://www.lanation.dj/?s=trafic+portuaire&feed=rss2",
+      "https://www.lanation.dj/?s=transport+ferroviaire&feed=rss2",
+      "https://www.lanation.dj/?s=port+de+djibouti&feed=rss2"
+    ],
+    "hosts": [
+      "lanation.dj"
+    ],
+    "href": "^/[a-z0-9-]{15,}/$",
+    "date_regex": "<time\\s+class=\"entry-date updated td-module-date\"\\s+datetime=\"(?P<date>[^\"]+)\"",
+    "metadata_date": false,
+    "strict_terms": true,
+    "timeout": 16,
+    "limit": 4,
+    "terms": "\\b(?:trafic portuaire|corridor pétrolier|port(?:s)? de djibouti|terminaux? (?:maritimes?|portuaires?)|fret ferroviaire|corridor logistique|commerce extérieur|(?:le|du) chemin de fer (?:djibouto|éthio)-?éthiopien)\\b"
+  },
+  {
+    "market": "de",
+    "name": "德国汉堡港务局·港航作业和航道公告",
+    "index": "https://www.hamburg-port-authority.de/de/aktuelles-presse",
+    "hosts": [
+      "hamburg-port-authority.de"
+    ],
+    "href": "^/de/aktuelles-presse/[a-z0-9-]{12,}/?$",
+    "index_rows": "<li class=\"press-release\">\\s*<a href=\"(?P<url>[^\"]+)\">\\s*<div class=\"press-release__content\">\\s*<span class=\"press-release__date\">\\s*(?P<date>\\d{1,2}\\.\\d{1,2}\\.\\d{4})\\s*</span>\\s*<div class=\"press-release__headline\">\\s*(?P<title>[^<]+?)\\s*</div>",
+    "date_regex": "<span class=\"press-release__date\">\\s*(?P<date>\\d{1,2}\\.\\d{1,2}\\.\\d{4})\\s*</span>",
+    "formats": [
+      "%d.%m.%Y"
+    ],
+    "metadata_date": false,
+    "strict_terms": true,
+    "timeout": 17,
+    "limit": 5,
+    "terms": "\\b(?:lotsenversetzdienst|vollsperrung.{0,80}(?:hafen|köhlbrandbrücke)|(?:tiefen und begegnungsbreiten|begegnungsbreiten).{0,70}tideelbe|cranzer rollbrücke|leistungsfähige häfen.{0,70}deutschland|vermarktungsstart für portone)\\b"
+  }
+]

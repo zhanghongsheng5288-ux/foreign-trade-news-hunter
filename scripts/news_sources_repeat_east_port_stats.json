@@ -1,0 +1,53 @@
+[
+  {
+    "market": "bn",
+    "name": "文莱经济规划与统计局·货物贸易正式新闻稿附件",
+    "index": "https://www.deps.gov.bn/wp-json/wp/v2/media?search=IMTS&per_page=30&_fields=source_url,slug,date,title",
+    "hosts": [
+      "www.deps.gov.bn",
+      "deps.gov.bn"
+    ],
+    "href": "^/wp-content/uploads/\\d{4}/\\d{2}/IMTS_[A-Z]{3}\\d{4}_PR\\.pdf$",
+    "terms": "\\b(?:IMTS_[A-Z]{3}\\d{4}_PR|INTERNATIONAL MERCHANDISE TRADE STATISTICS)\\b",
+    "index_rows": "(?is)\\{\\s*\"date\":\"(?P<date>\\d{4}-\\d\\d-\\d\\d)T[^\"]+\",\"slug\":\"[^\"]+\",\"title\":\\{\"rendered\":\"(?P<title>IMTS_[A-Z]{3}\\d{4}_PR)\"\\},\"source_url\":\"(?P<url>[^\"]+_PR\\.pdf)\"\\}",
+    "title_regex": "(?im)^\\s*(?P<title>INTERNATIONAL MERCHANDISE TRADE STATISTICS \\(IMTS\\))\\s*$",
+    "strict_terms": true,
+    "index_decode": "escaped_json",
+    "pdf": true,
+    "date_from_index": true,
+    "metadata_date": false,
+    "timeout": 12
+  },
+  {
+    "market": "ph",
+    "name": "菲律宾港务局·港口与集装箱运营公告",
+    "index": "https://ppa.com.ph/",
+    "hosts": [
+      "ppa.com.ph"
+    ],
+    "href": "^/node/\\d+$",
+    "terms": "import containers?|port tarif|offshore wind port|container terminals?|port development|port operations.{0,45}cargo|cargo handling|customs clearance|port congestion|freight|shipping services",
+    "strict_terms": true,
+    "index_rows": "(?is)<strong>\\s*<a href=\"(?P<url>/node/\\d+)\"[^>]*>(?P<title>.*?)</a>\\s*</strong>(?:(?!<strong>\\s*<a href=\"/node/).){0,1300}?<p(?:\\s[^>]*)?>\\s*(?P<date>\\d{1,2}\\s+[A-Z]+\\s+\\d{4})\\s+[—–-]",
+    "date_regex": "(?is)<p(?:\\s[^>]*)?>\\s*(?:<strong>)?\\s*(?P<date>\\d{1,2}\\s+[A-Z]+\\s+\\d{4})\\s+[—–-]",
+    "formats": [
+      "%d %m %Y",
+      "%d %B %Y"
+    ],
+    "months": {
+      "Enero": 1,
+      "Pebrero": 2,
+      "Marso": 3,
+      "Abril": 4,
+      "Mayo": 5,
+      "Hunyo": 6,
+      "Hulyo": 7,
+      "Agosto": 8,
+      "Setyembre": 9,
+      "Oktubre": 10,
+      "Nobyembre": 11,
+      "Disyembre": 12
+    },
+    "timeout": 18
+  }
+]

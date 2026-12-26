@@ -1,0 +1,26 @@
+[
+  {
+    "market": "tw",
+    "name": "中国台湾行政院公报·关务署及财政部通关原文",
+    "index": [
+      "https://gazette.nat.gov.tw/egFront/advancedSearchResult.do?action=doQuery&keywords=%E9%97%9C%E5%8B%99%E7%BD%B2&fields=text&logics=AND&keywords=&fields=text&logics=AND&keywords=&fields=text",
+      "https://gazette.nat.gov.tw/egFront/advancedSearchResult.do?action=doQuery&keywords=%E5%8F%8D%E5%82%BE%E9%8A%B7&fields=text&logics=AND&keywords=&fields=text&logics=AND&keywords=&fields=text"
+    ],
+    "hosts": [
+      "gazette.nat.gov.tw"
+    ],
+    "href": "^/EG_FileManager/eguploadpub/eg[0-9]+/ch04/type[0-9]+/gov30/num[0-9]+/Eg\\.pdf$",
+    "index_rows": "(?si)<a title=\"[^\"]*\" href=\"detail\\.do\\?metaid=[0-9]+&amp;log=detailLog\">(?P<title>財政部(?:關務署)?(?:令|公告|函)[：:][^<]+)</a>\\s*<button[^>]+?onclick=\"window\\.open\\(&quot;(?P<url>https://gazette\\.nat\\.gov\\.tw/EG_FileManager/eguploadpub/eg[0-9]+/ch04/type[0-9]+/gov30/num[0-9]+/Eg\\.pdf)&quot;\\)\"[^>]*>[\\s\\S]{0,220}?</p>\\s*<h4>(?P<date>20[0-9]{2}-[0-9]{2}-[0-9]{2})",
+    "title_regex": "(?m)^[ \\t\\u3000]*(?:主[ \\t\\u3000]*旨[：:]\\s*)?(?P<title>(?:(?:(?<=[:：])|(?<=[:：] ))[^\\f]{4,410}?(?=\\n[ \\t\\u3000]*(?:依[ \\t\\u3000]*據|說[ \\t\\u3000]*明|公告事項)[：:])|(?:修正|訂定|廢止|預告|公告|釋示)[^\\n\\f]{4,170}))(?:[ \\t\\u3000]*$)",
+    "date_regex": "(?m)^\\s*行\\s*政\\s*院\\s*公\\s*報[^\\n\\f]*?\\b(?P<date>20[0-9]{6})\\b",
+    "formats": [
+      "%Y%m%d"
+    ],
+    "terms": "關務|海關|關稅|通關|報關|報單|關港貿|貨物驗放|申請驗放|保稅|退稅|完稅|反傾銷|稅則",
+    "strict_terms": true,
+    "date_from_index": true,
+    "pdf": true,
+    "timeout": 18,
+    "limit": 4
+  }
+]

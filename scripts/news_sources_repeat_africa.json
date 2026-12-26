@@ -1,0 +1,114 @@
+[
+  {
+    "market": "gh",
+    "name": "加纳托运人管理局·跨境货运通告",
+    "index": "https://shippers.org.gh/index.php/feed/",
+    "hosts": [
+      "shippers.org.gh"
+    ],
+    "href": "/index\\.php/[a-z0-9-]+/?$",
+    "strict_terms": true,
+    "terms": "non.tariff barriers?|transit trade|commercial shipping|import declaration|cargo documents?|shipping charges?|trade and regional integration|port challenges|logistics terminal",
+    "index_rows": "(?s)<item>\\s*<title>(?P<title>[^<]+)</title>\\s*<link>(?P<url>https://shippers\\.org\\.gh/index\\.php/[^<?]+?)(?:\\?[^<]+)?</link>(?:(?!</item>).)*?<pubDate>(?P<date>[^<]+)</pubDate>",
+    "timeout": 12
+  },
+  {
+    "market": "ng",
+    "name": "尼日利亚出口促进委员会·官方出口新闻",
+    "index": [
+      "https://nepc.gov.ng/market-information/news/"
+    ],
+    "hosts": [
+      "nepc.gov.ng"
+    ],
+    "href": "/blog/20\\d{2}/\\d{2}/\\d{2}/[a-z0-9-]+/?$",
+    "strict_terms": true,
+    "terms": "certification opportunities|non.oil export performance|export procedure|export registration|trade promotion|trade port|export processing",
+    "index_rows": "<a class=\"eg-standard-nepc-skin-with-date-element-0 eg-post-\\d+\" href=\"(?P<url>https://nepc\\.gov\\.ng/blog/20\\d{2}/\\d{2}/\\d{2}/[a-z0-9-]+/)\"[^>]*>(?P<title>[^<]+)</a></div>\\s*<div class=\"esg-content eg-post-\\d+ eg-standard-nepc-skin-with-date-element-3\">(?P<date>[A-Za-z]+ \\d{1,2}, 20\\d{2})</div>",
+    "timeout": 10,
+    "formats": [
+      "%B %d, %Y"
+    ]
+  },
+  {
+    "market": "ma",
+    "name": "摩洛哥外汇管理局·货物贸易发布",
+    "index": "https://www.oc.gov.ma/fr/actualites?page=0",
+    "hosts": [
+      "oc.gov.ma"
+    ],
+    "href": "/(?:index(?:\\.php|%2Ephp)/)?fr/actualites/[a-z0-9-]+/?$",
+    "strict_terms": true,
+    "terms": "indicateurs? des [ée]changes ext[ée]rieurs|rapports? statistiques? annuels? sur les [ée]changes ext[ée]rieurs|rapport annuel du commerce ext[ée]rieur",
+    "index_rows": "(?s)<span class=\"grey-light f14\">\\s*(?P<date>\\d{1,2}\\s+[a-zéû.]+\\s+20\\d{2})\\s*</span>\\s*</div>\\s*<a href=\"(?P<url>/(?:index(?:\\.php|%2Ephp)/)?fr/actualites/[a-z0-9-]+)\"[^>]*>(?P<title>[^<]+)</a>",
+    "rewrite": [
+      "^/index(?:\\.php|%2Ephp)/",
+      "/"
+    ],
+    "months": {
+      "jan": 1,
+      "janvier": 1,
+      "fév": 2,
+      "février": 2,
+      "mar": 3,
+      "mars": 3,
+      "avr": 4,
+      "avril": 4,
+      "mai": 5,
+      "juin": 6,
+      "juil": 7,
+      "juillet": 7,
+      "aoû": 8,
+      "août": 8,
+      "sep": 9,
+      "septembre": 9,
+      "oct": 10,
+      "octobre": 10,
+      "nov": 11,
+      "novembre": 11,
+      "déc": 12,
+      "décembre": 12
+    },
+    "formats": [
+      "%d %m %Y"
+    ],
+    "date_from_index": true,
+    "timeout": 12
+  },
+  {
+    "market": "dz",
+    "name": "阿尔及利亚通讯社·出口专栏与工业频道",
+    "index": [
+      "https://www.aps.dz/fr/tags/exportation",
+      "https://www.aps.dz/fr/economie/industrieenergie-et-mines"
+    ],
+    "hosts": [
+      "aps.dz"
+    ],
+    "href": "/fr/economie/(?:commerce-et-service|industrieenergie-et-mines|banque-et-finances)/[^/]+/?$",
+    "terms": "\\b(?:import\\w*|export\\w*|douan\\w*|commerce extérieur|fret|logistique|marchandises|portuaire)\\b|programmes? pr[ée]visionnels?|ouverture de la plateforme|produits? alg[ée]riens|produits? et services alg[ée]riens|ciment|clinker|sid[ée]rurgiques",
+    "date_regex": "<span class=\"text-xs\">\\s*(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)\\s+(?P<date>\\d{1,2}\\s+[A-Za-zÀ-ÿ]+\\s+\\d{4}\\s+\\d{2}:\\d{2})\\s*</span>",
+    "title_regex": "(?s)<h1\\b[^>]*>(?P<title>.*?)</h1>",
+    "formats": [
+      "%d %m %Y %H:%M"
+    ],
+    "months": {
+      "janvier": 1,
+      "février": 2,
+      "mars": 3,
+      "avril": 4,
+      "mai": 5,
+      "juin": 6,
+      "juillet": 7,
+      "août": 8,
+      "septembre": 9,
+      "octobre": 10,
+      "novembre": 11,
+      "décembre": 12
+    },
+    "zone": "Africa/Algiers",
+    "index_rows": "(?s)<a class=\"block w-full h-full\" href=\"(?P<url>/fr/economie/(?:commerce-et-service|industrieenergie-et-mines|banque-et-finances)/[^\"]+)\"><div(?:(?!</a>).)*?<h[1-5][^>]*>(?P<title>[^<]+)</h[1-5]>(?:(?!</a>).)*?<span[^>]*>\\s*(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)\\s+(?P<date>\\d{1,2}\\s+[A-Za-zÀ-ÿ]+\\s+\\d{4}\\s+\\d{2}:\\d{2})\\s*</span>",
+    "timeout": 14,
+    "strict_terms": true
+  }
+]

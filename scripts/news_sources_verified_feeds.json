@@ -1,0 +1,173 @@
+[
+  {
+    "market": "za",
+    "name": "南非税务局·清关和关税公告",
+    "index": "https://www.sars.gov.za/feed/?post_type=latest_news",
+    "hosts": [
+      "www.sars.gov.za"
+    ],
+    "href": "^/latest-news/",
+    "terms": "customs|tariff|import|export|unentered goods|excise",
+    "date_from_index": true,
+    "formats": [
+      "%B %d, %Y"
+    ],
+    "limit": 5
+  },
+  {
+    "market": "za",
+    "name": "南非政府新闻处·货物贸易及管制",
+    "index": "https://www.gov.za/rss.xml",
+    "hosts": [
+      "www.gov.za"
+    ],
+    "href": "^/(?:documents|newsroom|speeches)/",
+    "terms": "trade administration|customs|tariff|imports?|exports?|cargo|trade polic",
+    "date_from_index": true,
+    "formats": [
+      "%B %d, %Y"
+    ],
+    "limit": 5
+  },
+  {
+    "market": "nz",
+    "name": "新西兰政府·贸易部长及出口动态",
+    "index": "https://www.beehive.govt.nz/rss.xml",
+    "hosts": [
+      "www.beehive.govt.nz"
+    ],
+    "href": "^/release/",
+    "terms": "tariff|exports?|imports?|customs|inland port",
+    "date_from_index": true,
+    "formats": [
+      "%B %d, %Y"
+    ],
+    "limit": 5
+  },
+  {
+    "market": "us",
+    "name": "美国消费品安全委员会·产品召回原文",
+    "index": "https://www.cpsc.gov/Newsroom/CPSC-RSS-Feed/Recalls-RSS",
+    "hosts": [
+      "www.cpsc.gov"
+    ],
+    "href": "^/Recalls/",
+    "terms": "recalls?|hazard",
+    "date_from_index": true,
+    "formats": [
+      "%B %d, %Y"
+    ],
+    "limit": 5
+  },
+  {
+    "market": "au",
+    "name": "澳大利亚航运媒体 DCN·港区及班轮",
+    "index": "https://www.thedcn.com.au/news/rss.xml",
+    "hosts": [
+      "www.thedcn.com.au"
+    ],
+    "href": "^/news/[\\w-]+/?$",
+    "terms": "\\b(?:port|terminal|container|freight|cargo|liner|shipping|ANZEX)\\b",
+    "date_from_index": true,
+    "limit": 5
+  },
+  {
+    "market": "au",
+    "name": "澳大利亚墨尔本港·贸易月报",
+    "index": "https://www.portofmelbourne.com/feed/",
+    "hosts": [
+      "www.portofmelbourne.com"
+    ],
+    "href": "^/port-of-melbourne-trade-update-",
+    "terms": "port of melbourne trade update",
+    "date_from_index": true,
+    "limit": 5
+  },
+  {
+    "market": "eg",
+    "name": "埃及 Egypt Independent·经贸与苏伊士运河经济区",
+    "index": "https://www.egyptindependent.com/category/business/feed/",
+    "hosts": [
+      "www.egyptindependent.com"
+    ],
+    "href": "^/[\\w-]+/?$",
+    "terms": "\\b(?:imports?|exports?|customs|port|shipping|trade volume|SCZone|suez canal)\\b",
+    "date_from_index": true,
+    "limit": 5
+  },
+  {
+    "market": "eg",
+    "name": "埃及 Daily News Egypt·货物贸易",
+    "index": [
+      "https://dailynewsegypt.com/category/business/feed/",
+      "https://dailynewsegypt.com/tag/ports/feed/",
+      "https://dailynewsegypt.com/tag/exports/feed/",
+      "https://dailynewsegypt.com/tag/suez-canal/feed/"
+    ],
+    "hosts": [
+      "dailynewsegypt.com"
+    ],
+    "href": "^/\\d{4}/\\d{2}/\\d{2}/",
+    "terms": "\\b(?:imports?|exports?|customs|ports?|shipping|trade volume|suez canal|cargo|freight|tariffs?|SCZONE)\\b",
+    "date_from_index": true,
+    "limit": 5
+  },
+  {
+    "market": "bd",
+    "name": "孟加拉国 The Business Standard·经济与港口",
+    "index": "https://www.tbsnews.net/economy",
+    "hosts": [
+      "www.tbsnews.net"
+    ],
+    "href": "^/economy/[\\w/-]+-\\d+/?$",
+    "terms": "\\b(?:imports?|exports?|customs|port|container|shipping|trade deficit|Benapole)\\b",
+    "date_from_index": true,
+    "limit": 5,
+    "date_regex": "\"datePublished\"\\s*:\\s*\"(?P<date>[^\"]{8,45})\""
+  },
+  {
+    "market": "bd",
+    "name": "孟加拉国 Dhaka Tribune·商品进出口",
+    "index": "https://www.dhakatribune.com/feed/",
+    "hosts": [
+      "www.dhakatribune.com"
+    ],
+    "href": "^/(?:business|bangladesh|economy)/",
+    "terms": "\\b(?:imports?|exports?|customs|port|shipping|trade deficit|Benapole)\\b",
+    "date_from_index": true,
+    "limit": 5
+  },
+  {
+    "market": "jp",
+    "name": "日本 The Japan Times·经济贸易与运输",
+    "index": [
+      "https://www.japantimes.co.jp/feed/",
+      "https://www.japantimes.co.jp/business/feed/"
+    ],
+    "hosts": [
+      "www.japantimes.co.jp"
+    ],
+    "href": "^/(?:business|news)/\\d{4}/",
+    "terms": "\\b(?:imports?|exports?|customs|cargo|shipping|tariffs?|trade deficit|trade surplus)\\b",
+    "date_from_index": true,
+    "limit": 5
+  },
+  {
+    "market": "la",
+    "name": "老挝 The Laotian Times·出口与跨境运输",
+    "hosts": [
+      "laotiantimes.com"
+    ],
+    "index": [
+      "https://laotiantimes.com/?s=exports&feed=rss2",
+      "https://laotiantimes.com/?s=freight&feed=rss2",
+      "https://laotiantimes.com/category/business/feed/"
+    ],
+    "href": "^/\\d{4}/\\d{2}/\\d{2}/",
+    "terms": "\\b(?:imports?|exports?|customs|railway|trade target|border checks|logistics|freight|cargo)\\b",
+    "date_from_index": false,
+    "limit": 5,
+    "date_regex": "<meta\\s+property=[\"\\x27]article:published_time[\"\\x27]\\s+content=[\"\\x27](?P<date>[^\"\\x27]+)",
+    "metadata_date": false
+  }
+]

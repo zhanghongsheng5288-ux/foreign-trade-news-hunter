@@ -1,0 +1,122 @@
+[
+  {
+    "market": "gh",
+    "name": "加纳国家通讯社·进口、海关及贸易重点消息",
+    "index": [
+      "https://gna.org.gh/top-story/",
+      "https://gna.org.gh/top-story/page/2/"
+    ],
+    "hosts": [
+      "gna.org.gh"
+    ],
+    "href": "^/\\d{4}/\\d{2}/[^?#]+/$",
+    "index_rows": "(?is)<h2 class=\"entry-title\"><a href=\"(?P<url>https://gna\\.org\\.gh/[^\"]+)\" rel=\"bookmark\">(?P<title>[^<]+)</a></h2><div class=\"entry-meta\"><div class=\"date\"><a[^>]+>(?P<date>[A-Za-z]+ \\d{1,2}, \\d{4})</a>",
+    "terms": "\\b(?:customs|importers?|exports?|exporters?|transit trade|shipper|port tariffs?)\\b|gra directs taxpayers to use designated banks amid payment disruptions",
+    "formats": [
+      "%B %d, %Y"
+    ],
+    "strict_terms": true,
+    "limit": 4
+  },
+  {
+    "market": "dj",
+    "name": "吉布提国家通讯社·港口、铁路与清关报道",
+    "index": [
+      "https://www.adi.dj/archive?year={year}&month={month}&q=port",
+      "https://www.adi.dj/archive?year={year}&month={month}&q=commerce"
+    ],
+    "hosts": [
+      "adi.dj"
+    ],
+    "href": "^/(?:public/index\\.php/)?article/\\d+/?$",
+    "index_rows": "(?is)<h2 class=\"text-lg[^\"]*\">\\s*<a href=\"(?P<url>https://(?:www\\.)?adi\\.dj/article/\\d+)\">\\s*(?P<title>[^<]+)</a>\\s*</h2>\\s*<div class=\"text-gray-600[^\"]*\">\\s*[^,<]{2,35},\\s*(?P<date>\\d{1,2}(?:er)?\\s+[^\\s<]+\\s+\\d{4})",
+    "date_regex": "<span class=\"mr-4\">(?P<date>\\d{1,2}\\s+[^\\s<]+\\s+\\d{4})</span>",
+    "terms": "\\b(?:port(?:s)?|portuaire(?:s)?|douane(?:s)?|exportations?|importations?|corridor\\s+djibouti|accord\\s+commercial|fret\\s+ferroviaire)\\b",
+    "months": {
+      "janvier": 1,
+      "février": 2,
+      "mars": 3,
+      "avril": 4,
+      "mai": 5,
+      "juin": 6,
+      "juillet": 7,
+      "août": 8,
+      "septembre": 9,
+      "octobre": 10,
+      "novembre": 11,
+      "décembre": 12
+    },
+    "formats": [
+      "%d %m %Y",
+      "%der %m %Y"
+    ],
+    "strict_terms": true,
+    "timeout": 16,
+    "limit": 4
+  },
+  {
+    "market": "pe",
+    "name": "秘鲁农业卫生局·卡亚俄海港进出口查验安排",
+    "index": "https://www.senasa.gob.pe/senasa/puerto-del-callao-{year}/",
+    "hosts": [
+      "senasa.gob.pe"
+    ],
+    "href": "^/senasa/descargasarchivos/\\d{4}/\\d{2}/[^/?]+\\.pdf$",
+    "index_rows": "<a href=\"(?P<url>https://www\\.senasa\\.gob\\.pe/senasa/descargasarchivos/\\d{4}/\\d{2}/(?P<date>\\d{1,2}\\.\\d{1,2}\\.\\d{2,4})[^\"/]*\\.pdf)\"><span class=\"cal-day\">\\d{1,2}</span></a>",
+    "title_regex": "(?im)^\\s*(?P<title>PROGRAMACI[ÓO]N DE INSPECCIONES)\\s*$",
+    "date_regex": "(?im)\\bFECHA\\s*:\\s*[A-ZÁÉÍÓÚ]+\\s+(?P<date>\\d{1,2}\\s+DE\\s+\\w+\\s+DE\\s+\\d{4})\\b",
+    "months": {
+      "enero": 1,
+      "febrero": 2,
+      "marzo": 3,
+      "abril": 4,
+      "mayo": 5,
+      "junio": 6,
+      "julio": 7,
+      "agosto": 8,
+      "septiembre": 9,
+      "octubre": 10,
+      "noviembre": 11,
+      "diciembre": 12
+    },
+    "formats": [
+      "%d.%m.%y",
+      "%d.%m.%Y",
+      "%d DE %m DE %Y"
+    ],
+    "url_date": "/\\d{4}/\\d{2}/(?P<date>\\d{1,2}\\.\\d{1,2}\\.\\d{2,4})(?=[^\\d])",
+    "terms": "programaci[óo]n de inspecciones",
+    "strict_terms": true,
+    "metadata_date": false,
+    "pdf": true,
+    "timeout": 24,
+    "limit": 5
+  },
+  {
+    "market": "it",
+    "name": "意大利北亚得里亚海港务局·威尼斯与基奥贾港货运动态",
+    "index": "https://www.port.venice.it/category/in-evidenza/feed/",
+    "hosts": [
+      "port.venice.it"
+    ],
+    "href": "^/in-evidenza/[^/]+/$",
+    "terms": "\\b(?:porti di venezia e chioggia|porto marghera|merci|portuali?|logistica|terminal container|collegamenti ferroviari|dogan[ea]|cargo|trasporto mercantile)\\b",
+    "strict_terms": true,
+    "timeout": 16,
+    "limit": 4
+  },
+  {
+    "market": "ng",
+    "name": "尼日利亚BusinessDay·海关与海运报道",
+    "index": "https://businessday.ng/category/maritime/",
+    "hosts": [
+      "businessday.ng"
+    ],
+    "href": "^/maritime/article/[^/]+/$",
+    "index_rows": "<h3 class=\"bday-card__title\"><a href=\"(?P<url>https://businessday\\.ng/maritime/article/[^\\\"]+)\">(?P<title>[^<]+)</a></h3>",
+    "terms": "\\b(?:dry ports?|customs?|export costs?|cargo clearance|shipping costs?|bills? of lading|terminal tariffs?|freight rates?)\\b",
+    "strict_terms": true,
+    "timeout": 12,
+    "limit": 5
+  }
+]

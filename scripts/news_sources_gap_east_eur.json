@@ -1,0 +1,99 @@
+[
+  {
+    "market": "de",
+    "name": "德国汉堡港·货运量及港口投资原文",
+    "index": [
+      "https://www.hafen-hamburg.de/en/current/news/"
+    ],
+    "hosts": [
+      "hafen-hamburg.de"
+    ],
+    "href": "^/en/press/news/[a-z0-9-]+/?$",
+    "index_rows": "(?si)onclick=\"window\\.location\\.href='(?P<url>/en/press/news/[^']+)'\"[^>]*>(?:(?!onclick=).){0,1800}?<h3>(?P<date>\\d{1,2} [A-Za-z]+ 20\\d{2} \\d{2}:\\d{2})</h3>\\s*<h2>(?P<title>[^<]+)</h2>",
+    "date_regex": "(?is)<i class=\"far fa-calendar-alt icons_news\"></i>\\s*(?P<date>\\d{1,2} [A-Za-z]{3} 20\\d{2}\\s*<i class=\"far fa-clock icons_news\"></i>\\s*\\d{2}:\\d{2})",
+    "formats": [
+      "%d %B %Y %H:%M",
+      "%d %b %Y %H:%M"
+    ],
+    "zone": "Europe/Berlin",
+    "terms": "cargo handling|cargo throughput|container throughput|investments in the port|container terminal|rail freight|shipping routes|quay walls?|rail (handling|transport)|empty containers?|Port of Hamburg.*China|refurbishment.*quay",
+    "strict_terms": true,
+    "limit": 3,
+    "timeout": 12
+  },
+  {
+    "market": "kh",
+    "name": "柬埔寨西哈努克港·集装箱建设及运输",
+    "index": [
+      "https://web.pasnet.app/en/news-category/news-events"
+    ],
+    "hosts": [
+      "web.pasnet.app"
+    ],
+    "href": "^/en/news/\\d+$",
+    "url_template": "/en/news/{url}",
+    "index_rows": "\"slug\":\"(?P<url>\\d+)\",\"title\":\"(?P<title>(?:\\\\.|[^\"\\\\])+?)\",\"summary\":\"(?:\\\\.|[^\"\\\\])*\",\"date\":\"(?P<date>[^\"]+)\"",
+    "date_regex": "<time datetime=\"(?P<date>20\\d{2}-[^\"]+)\">\\d{1,2} [A-Za-z]+ 20\\d{2}</time>",
+    "terms": "container terminal|implementation progress|Hansen Transport Cambodia|overseas ports cooperation|Cambodia-Japan Port Seminar|cargo throughput|cargo handling",
+    "strict_terms": true,
+    "limit": 3,
+    "timeout": 12
+  },
+  {
+    "market": "id",
+    "name": "印度尼西亚海关总署·货物进出口发布",
+    "index": [
+      "https://old.beacukai.go.id/websitenewV2/berita"
+    ],
+    "hosts": [
+      "old.beacukai.go.id"
+    ],
+    "href": "^/websitenewV2/berita/[a-z0-9-]+\\.html$",
+    "index_rows": "<h4><a href=\"(?P<url>berita/[a-z0-9-]+\\.html)\">(?P<title>[^<]+)</a></h4><p>[^<]{0,70}?(?P<date>\\d{2}-\\d{2}-20\\d{2})",
+    "date_regex": "(?i)<p>[^<]{0,50}?,\\s*(?P<date>\\d{2}-\\d{2}-20\\d{2})\\s*[—–-]",
+    "formats": [
+      "%d-%m-%Y"
+    ],
+    "date_from_index": true,
+    "terms": "\\bekspor\\b|\\bimpor\\b|\\blogistik\\b|arus barang|perdagangan (internasional|global)|forwarding|\\bkontainer\\b",
+    "strict_terms": true,
+    "limit": 3,
+    "timeout": 10
+  },
+  {
+    "market": "fr",
+    "name": "法国海关·进口商贸易救济正式通报",
+    "index": [
+      "https://www.douane.gouv.fr/la-douane/opendata?f%5B0%5D=categorie_opendata_facet%3A477&title="
+    ],
+    "hosts": [
+      "www.douane.gouv.fr"
+    ],
+    "href": "^/sites/default/files/20\\d{2}-\\d{2}/\\d{2}/[^?]+\\.pdf$",
+    "index_rows": "(?si)<h2 class=\"fr-card__title\">(?P<title>[^<]+)</h2>(?:(?!<h2 class=\"fr-card__title\").){0,5500}?Publié le&nbsp;:</dt>\\s*<dd class=\"fr-col\">[A-Za-zéû]+\\s+(?P<date>\\d{1,2} [^<]+? 20\\d{2})</dd>(?:(?!<h2 class=\"fr-card__title\").){0,3500}?<a class=\"fr-link fr-link--download\"\\s+href=\"(?P<url>/sites/default/files/[^\"]+\\.pdf)\"",
+    "title_regex": "(?im)^\\s*(?P<title>Avis aux importateurs[^\\n]*(?:\\n[ \\t]+[^\\n]+){0,2})",
+    "date_from_index": true,
+    "months": {
+      "janvier": 1,
+      "février": 2,
+      "mars": 3,
+      "avril": 4,
+      "mai": 5,
+      "juin": 6,
+      "juillet": 7,
+      "août": 8,
+      "septembre": 9,
+      "octobre": 10,
+      "novembre": 11,
+      "décembre": 12
+    },
+    "formats": [
+      "%d %m %Y"
+    ],
+    "terms": "avis aux importateurs|antidumping|droits? compensateurs?|droits? de douane|mesures? compensatoires?",
+    "strict_terms": true,
+    "pdf": true,
+    "limit": 3,
+    "timeout": 12
+  }
+]

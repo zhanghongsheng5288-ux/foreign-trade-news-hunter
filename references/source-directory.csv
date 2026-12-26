@@ -1,0 +1,179 @@
+﻿区域,国家,标准类别,机构名,官方URL,主要用途,语言,标准权威级别,监测角色,入口质量,RSS/API状态,关键词或栏目,处理建议,注意事项
+北美,美国,标准/认证/召回/产品安全,美国海关与边境保护局（CBP）,https://www.cbp.gov/,进口监管、通关规则、执法公告,英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Trade; Cargo Security; Rulings,补充精确新闻/公告/Feed入口,规则分散在专题页；留意发布日期和适用口岸
+北美,美国,关税/海关/贸易规则,美国国际贸易署（ITA）,https://www.trade.gov/,市场准入、贸易救济、国别商业指南,英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Market Intelligence; Trade Remedies; Country Commercial Guides,补充精确新闻/公告/Feed入口,商业指南含分析性内容，法规结论需回到主管机关核验
+北美,美国,制裁/出口管制/支付与汇率,美国商务部工业与安全局（BIS）,https://www.bis.gov/,出口管理条例、实体清单、管制更新,英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,EAR; Entity List; Export Controls,补充精确新闻/公告/Feed入口,对中国企业高度相关；须核对规则生效日和最终文本
+北美,美国,制裁/出口管制/支付与汇率,美国财政部外国资产控制办公室（OFAC）,https://ofac.treasury.gov/,制裁项目、名单与合规公告,英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Sanctions Programs; SDN List; Recent Actions,补充精确新闻/公告/Feed入口,名单和通用许可会更新，交易前应实时复核
+北美,美国,关税/海关/贸易规则,美国贸易代表办公室（USTR）,https://ustr.gov/,关税行动、贸易协定、政策公告,英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Tariff Actions; Section 301; Press Releases,补充精确新闻/公告/Feed入口,政策公告需结合《联邦公报》和海关执行文件
+北美,美国,关税/海关/贸易规则,美国联邦公报（Federal Register）,https://www.federalregister.gov/,拟议规则、最终规则、官方通知,英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,International Trade; Final Rules; Notices,补充精确新闻/公告/Feed入口,以正式文件中的生效日期、案号和适用范围为准
+北美,美国,关税/海关/贸易规则,美国人口普查局外贸统计,https://www.census.gov/foreign-trade/,美国进出口统计与商品贸易数据,英语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,Foreign Trade; Data; Trade Balance,,注意名义值、季调口径及数据修订
+北美,美国,标准/认证/召回/产品安全,美国国家标准与技术研究院（NIST）,https://www.nist.gov/,标准、技术规范、网络安全及制造业政策,英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Standards; Manufacturing; Cybersecurity,补充精确新闻/公告/Feed入口,NIST并非所有产品强制认证主管；需识别自愿或强制性质
+北美,美国,标准/认证/召回/产品安全,美国食品药品监督管理局（FDA）,https://www.fda.gov/,食品、药品、医疗器械监管及召回,英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Recalls; Import Alerts; Warning Letters,补充精确新闻/公告/Feed入口,不同产品中心规则不同；关注进口警示与企业警告信
+北美,美国,标准/认证/召回/产品安全,美国消费品安全委员会（CPSC）,https://www.cpsc.gov/,消费品标准、召回、伤害风险公告,英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Recalls; Safety Education; Regulations,补充精确新闻/公告/Feed入口,召回可能由企业自愿实施，需查看产品批次和销售范围
+北美,美国,制裁/出口管制/支付与汇率,美国联邦储备委员会（Federal Reserve）,https://www.federalreserve.gov/,利率、金融稳定、支付及宏观数据,英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Monetary Policy; Economic Research; Data,补充精确新闻/公告/Feed入口,汇率影响需与市场数据结合，不将政策声明等同即时汇率
+北美,美国,需求/消费/人口变化,美国劳工统计局（BLS）,https://www.bls.gov/,就业、通胀、生产者价格和消费价格数据,英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,CPI; PPI; Employment Situation,补充精确新闻/公告/Feed入口,月度数据会修订，比较时保持季调口径一致
+北美,美国,极端天气/灾害/疫情,美国国家海洋和大气管理局（NOAA）,https://www.noaa.gov/,极端天气、气候与海洋预警,英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Weather; Climate; Hurricanes,补充精确新闻/公告/Feed入口,短期预警应使用对应业务机构最新页面
+北美,美国,港口/运价/物流,美国海事管理局（MARAD）,https://www.maritime.dot.gov/,海运政策、港航项目与海事安全信息,英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Ports; Maritime Advisories; Grants,补充精确新闻/公告/Feed入口,港口实时运营仍需核对具体港口官网
+北美,美国,采购/基建,美国联邦采购门户SAM.gov,https://sam.gov/,联邦合同机会、实体登记及采购公告,英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Contract Opportunities; Entity Registration,补充精确新闻/公告/Feed入口,部分高级检索或下载功能可能要求账号
+欧亚,俄罗斯,关税/海关/贸易规则,俄罗斯联邦海关署,https://customs.gov.ru/,海关规则、通关公告、统计与执法信息,俄语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Новости; Таможенная статистика; Участникам ВЭД,补充精确新闻/公告/Feed入口,俄语信息最完整；访问可能受网络或地区限制
+欧亚,俄罗斯,标准/认证/召回/产品安全,俄罗斯经济发展部,https://economy.gov.ru/,宏观经济、外贸政策、投资与监管动态,俄语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Внешнеэкономическая деятельность; Новости,补充精确新闻/公告/Feed入口,英文内容可能滞后于俄文发布
+欧亚,俄罗斯,制裁/出口管制/支付与汇率,俄罗斯中央银行,https://www.cbr.ru/,汇率、利率、金融监管与宏观数据,俄语/英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Курсы валют; Денежно-кредитная политика; Статистика,补充精确新闻/公告/Feed入口,以俄文原始公告及官方日期为准
+欧亚,俄罗斯,关税/海关/贸易规则,俄罗斯联邦统计局（Rosstat）,https://rosstat.gov.ru/,贸易、工业、物价、零售与人口统计,俄语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Внешняя торговля; Промышленность; Цены; Розничная торговля,补充精确新闻/公告/Feed入口,部分数据有发布时滞或后续修订
+欧亚,俄罗斯,标准/认证/召回/产品安全,俄罗斯消费者权益保护和公益监督局（Rospotrebnadzor）,https://rospotrebnadzor.ru/,消费品、食品、卫生和消费者保护监管,俄语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Новости; Санитарный надзор; Защита прав потребителей,补充精确新闻/公告/Feed入口,具体禁限措施应核对正式法规与地区分支公告
+欧亚,俄罗斯,关税/海关/贸易规则,俄罗斯工业和贸易部,https://minpromtorg.gov.ru/,工业政策、进口替代、技术法规与行业动态,俄语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Новости; Техническое регулирование; Промышленность,补充精确新闻/公告/Feed入口,政策目标不等同实际采购需求，需另行验证
+欧亚,俄罗斯,采购/基建,俄罗斯联邦反垄断局（FAS）,https://fas.gov.ru/,竞争政策、公共采购监督、部分价格与关税监管,俄语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Госзаказ; Контроль; Новости,补充精确新闻/公告/Feed入口,执法公告需区分联邦与地方案件
+欧亚,俄罗斯,港口/运价/物流,俄罗斯交通部,https://mintrans.gov.ru/,公路、铁路、航空、水运政策与项目,俄语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Новости; Транспортная стратегия; Международное сотрудничество,补充精确新闻/公告/Feed入口,实时线路和口岸状态需核对运营机构
+欧亚,俄罗斯,港口/运价/物流,俄罗斯联邦海河运输署（Rosmorrechflot）,https://morflot.gov.ru/,海港、内河运输、航运管理与项目,俄语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Морские порты; Новости; Внутренний водный транспорт,补充精确新闻/公告/Feed入口,站点结构或证书可能影响自动抓取
+欧亚,俄罗斯,采购/基建,俄罗斯统一采购信息系统,https://zakupki.gov.ru/,政府采购公告、合同与采购计划,俄语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Закупки; Реестр контрактов; Планы-графики,补充精确新闻/公告/Feed入口,检索和下载可能受验证码、登录或地区网络影响
+欧亚,俄罗斯,关税/海关/贸易规则,俄罗斯官方法律信息门户,http://pravo.gov.ru/,法律、总统令、政府决议及正式公布文本,俄语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Официальное опубликование; Поиск документов,补充精确新闻/公告/Feed入口,使用HTTP官方入口；引用时记录文件编号和公布日期
+欧亚,俄罗斯,极端天气/灾害/疫情,俄罗斯紧急情况部（EMERCOM）,https://mchs.gov.ru/,灾害、事故、应急预警与救援信息,俄语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Оперативная информация; Предупреждения; Новости,补充精确新闻/公告/Feed入口,地区性事件需查看对应地区分局信息
+欧亚,俄罗斯,极端天气/灾害/疫情,俄罗斯水文气象中心,https://meteoinfo.ru/,天气预报、危险天气与气候信息,俄语/英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Предупреждения; Прогнозы; Климат,补充精确新闻/公告/Feed入口,短时预警具有时效性，抓取时保留时间戳
+欧亚,俄罗斯,关税/海关/贸易规则,欧亚经济委员会（EEC）,https://eec.eaeunion.org/,EAEU关税、技术法规、贸易救济与统计,俄语/英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Техническое регулирование; Таможенное сотрудничество; Торговля,补充精确新闻/公告/Feed入口,属区域机构但规则直接影响俄罗斯进口；确认成员范围与生效日
+欧亚,俄罗斯,港口/运价/物流,塔斯社（TASS）,https://tass.com/,政策、产业、物流与突发事件快速信号,英语/俄语,T3_权威媒体（仅发现/佐证）,发现/佐证,通用首页，需补新闻/公告入口,待确认,Economy & Business; Politics; World,补充精确新闻/公告/Feed入口；仅用于发现或第二来源,国有通讯社；重要商业结论须回溯政府或监管原文
+南亚,印度,关税/海关/贸易规则,印度中央间接税和海关委员会（CBIC）,https://www.cbic.gov.in/,海关、关税、GST及通关通知,英语/印地语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Customs; Notifications; Circulars; Tariff,补充精确新闻/公告/Feed入口,通知频繁更新；以编号、日期和附件原文为准
+南亚,印度,关税/海关/贸易规则,印度对外贸易总局（DGFT）,https://www.dgft.gov.in/,进出口政策、许可、限制及外贸通知,英语/印地语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Notifications; Public Notices; Foreign Trade Policy,补充精确新闻/公告/Feed入口,门户有动态内容；下载文件后核对签发日期和修订
+南亚,印度,标准/认证/召回/产品安全,印度标准局（BIS）,https://www.bis.gov.in/,印度标准、强制认证与质量控制令信息,英语/印地语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Product Certification; Standards; Quality Control Orders,补充精确新闻/公告/Feed入口,BIS认证与主管部门质量控制令需结合判断
+南亚,印度,制裁/出口管制/支付与汇率,印度储备银行（RBI）,https://www.rbi.org.in/,利率、汇率、外汇管理、支付与金融统计,英语/印地语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Monetary Policy; FEMA; Database on Indian Economy,补充精确新闻/公告/Feed入口,外汇管理要求需核对最新通告和适用主体
+南亚,印度,关税/海关/贸易规则,印度商业与工业部商务司,https://commerce.gov.in/,贸易政策、协定、贸易救济和出口促进,英语/印地语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Trade Policy; Trade Agreements; Press Releases,补充精确新闻/公告/Feed入口,部门新闻需与DGFT、税则或公报正式文件交叉核验
+南亚,印度,需求/消费/人口变化,印度统计和项目实施部（MoSPI）,https://www.mospi.gov.in/,GDP、工业、通胀、消费与统计发布,英语/印地语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,IIP; CPI; National Accounts; Publications,补充精确新闻/公告/Feed入口,调查和指数基期不同，跨期比较注意口径
+南亚,印度,采购/基建,印度政府电子市场（GeM）,https://gem.gov.in/,政府采购品类、招标与卖方规则,英语/印地语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Bids; Product Categories; Seller Services,补充精确新闻/公告/Feed入口,完整参与通常需注册；不将招标数量直接等同成交需求
+南亚,印度,采购/基建,印度中央公共采购门户（CPPP）,https://eprocure.gov.in/eprocure/app,中央政府招标、结果与采购文件,英语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,Active Tenders; Corrigendum; Bid Awards,,动态页面可能有验证码或会话限制
+南亚,印度,标准/认证/召回/产品安全,印度食品安全与标准局（FSSAI）,https://www.fssai.gov.in/,食品标准、进口要求、召回和监管公告,英语/印地语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Food Import Clearance; Regulations; Advisories,补充精确新闻/公告/Feed入口,食品进口还需结合口岸检验与标签要求
+南亚,印度,标准/认证/召回/产品安全,印度中央药品标准控制组织（CDSCO）,https://cdsco.gov.in/,药品、化妆品、医疗器械许可与安全公告,英语/印地语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Medical Devices; Drugs; Alerts; Notifications,补充精确新闻/公告/Feed入口,区分中央与邦级许可权限
+南亚,印度,标准/认证/召回/产品安全,印度消费者事务部,https://consumeraffairs.nic.in/,消费者保护、计量、价格监测与产品安全政策,英语/印地语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Consumer Protection; Legal Metrology; Price Monitoring,补充精确新闻/公告/Feed入口,召回和处罚可由下属机构发布，需追踪文件来源
+南亚,印度,极端天气/灾害/疫情,印度气象局（IMD）,https://mausam.imd.gov.in/,高温、季风、气旋、降雨和天气预警,英语/印地语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Warnings; Cyclone; Monsoon; Rainfall,补充精确新闻/公告/Feed入口,预警更新快，必须保留发布时间和适用地区
+南亚,印度,极端天气/灾害/疫情,印度国家灾害管理局（NDMA）,https://ndma.gov.in/,灾害管理政策、警报和应急指南,英语/印地语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Alerts; Guidelines; Disaster Management,补充精确新闻/公告/Feed入口,即时预警可同时核对IMD及地方政府
+南亚,印度,港口/运价/物流,印度港口协会（IPA）,https://www.ipa.nic.in/,主要港口数据、港航项目与物流动态,英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Port Performance; Statistics; Projects,补充精确新闻/公告/Feed入口,协会覆盖主要港口，非主要港口需查询邦级来源
+南亚,印度,关税/海关/贸易规则,印度新闻信息局（PIB）,https://pib.gov.in/,部委政策、基础设施、贸易及社会事件发布,英语/印地语及多语种,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Press Releases; Ministry-wise Releases; Fact Check,补充精确新闻/公告/Feed入口,属政府新闻发布平台；法规效力以正式公报和主管机关文件为准
+欧洲,欧盟整体,关税/海关/贸易规则,欧盟委员会贸易总司,https://policy.trade.ec.europa.eu/,监测欧盟贸易政策、协定、贸易救济与市场准入,英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,trade policy; trade defence; agreements,补充精确新闻/公告/Feed入口,
+欧洲,欧盟整体,关税/海关/贸易规则,欧盟委员会税务与关税同盟总司,https://taxation-customs.ec.europa.eu/,查询欧盟海关法规、关税、原产地和税务动态,英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,customs; TARIC; rules of origin; VAT,补充精确新闻/公告/Feed入口,
+欧洲,欧盟整体,关税/海关/贸易规则,欧盟统计局 Eurostat,https://ec.europa.eu/eurostat/,获取欧盟贸易、工业、零售、物价等统计,英语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,international trade; industry; retail trade,,
+欧洲,欧盟整体,制裁/出口管制/支付与汇率,欧洲中央银行 ECB,https://www.ecb.europa.eu/,监测欧元区利率、汇率、通胀与金融稳定,英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,exchange rates; monetary policy; inflation,补充精确新闻/公告/Feed入口,
+欧洲,欧盟整体,标准/认证/召回/产品安全,欧洲化学品管理局 ECHA,https://echa.europa.eu/,跟踪REACH、CLP、限制物质和化学品合规,英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,REACH; CLP; substances of concern,补充精确新闻/公告/Feed入口,
+欧洲,欧盟整体,标准/认证/召回/产品安全,欧盟 Safety Gate,https://ec.europa.eu/safety-gate-alerts/screen/webReport,监测非食品消费品安全警报与召回,英语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,Safety Gate; alerts; recalls,,
+欧洲,欧盟整体,采购/基建,欧盟 TED,https://ted.europa.eu/,检索欧盟公共采购公告和中标信息,多语种,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,procurement notices; contract award,补充精确新闻/公告/Feed入口,
+欧洲,欧盟整体,制裁/出口管制/支付与汇率,欧盟理事会制裁政策,https://www.consilium.europa.eu/en/policies/sanctions/,跟踪欧盟限制性措施及法律更新,英语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,sanctions; restrictive measures,,
+欧洲,欧盟整体,港口/运价/物流,欧洲海事安全局 EMSA,https://www.emsa.europa.eu/,监测欧盟海事安全、航运环保与事故信息,英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,shipping; maritime safety; ports,补充精确新闻/公告/Feed入口,
+欧洲,德国,关税/海关/贸易规则,德国海关 Zoll,https://www.zoll.de/EN/Home/home_node.html,查询德国海关、进口税、禁限运与通关规则,英语/德语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,customs; import; restrictions,,
+欧洲,德国,关税/海关/贸易规则,德国联邦统计局 Destatis,https://www.destatis.de/EN/Home/_node.html,获取德国外贸、工业、零售和价格统计,英语/德语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,foreign trade; production; retail,,
+欧洲,德国,制裁/出口管制/支付与汇率,德国联邦银行 Bundesbank,https://www.bundesbank.de/en,监测德国经济、支付、金融与汇率数据,英语/德语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,statistics; exchange rates; economy,,
+欧洲,德国,制裁/出口管制/支付与汇率,德国联邦经济与出口管制局 BAFA,https://www.bafa.de/EN/Foreign_Trade/foreign_trade_node.html,跟踪德国及欧盟出口管制和许可要求,英语/德语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,export control; sanctions; licensing,,
+欧洲,德国,标准/认证/召回/产品安全,德国联邦职业安全健康研究所 BAuA,https://www.baua.de/EN/Topics/Work-design/Hazardous-products/Product-safety/Product-safety_node.html,查询德国危险产品与产品安全监管信息,英语/德语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,product safety; dangerous products,,
+欧洲,德国,标准/认证/召回/产品安全,德国标准化学会 DIN,https://www.din.de/en,跟踪德国标准及欧洲标准采用情况,英语/德语,T2_行业或标准机构,原始或专业来源,专题或深层入口,待确认,standards; DIN; EN,,
+欧洲,德国,港口/运价/物流,德国气象局 DWD,https://www.dwd.de/EN/Home/home_node.html,监测极端天气、气候和物流扰动信号,英语/德语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,warnings; weather; climate,,
+欧洲,德国,港口/运价/物流,汉堡港务局 HPA,https://www.hamburg-port-authority.de/en/,监测汉堡港运营、基础设施与航运动态,英语/德语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,port; shipping; infrastructure,,
+欧洲,德国,采购/基建,德国联邦采购门户 e-Vergabe,https://www.evergabe-online.de/,检索德国联邦公共采购机会,德语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Ausschreibungen; Vergabe,补充精确新闻/公告/Feed入口,
+欧洲,法国,关税/海关/贸易规则,法国海关 Douane,https://www.douane.gouv.fr/,查询法国海关、关税、通关和贸易管制,法语/英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,importation; tarif; réglementation,补充精确新闻/公告/Feed入口,
+欧洲,法国,关税/海关/贸易规则,法国国家统计与经济研究所 INSEE,https://www.insee.fr/en/accueil,获取法国贸易、工业、消费和价格统计,英语/法语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,foreign trade; industry; consumption,,
+欧洲,法国,制裁/出口管制/支付与汇率,法兰西银行 Banque de France,https://www.banque-france.fr/en,监测法国经济、信贷、支付和金融风险,英语/法语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,economic surveys; payments; statistics,,
+欧洲,法国,标准/认证/召回/产品安全,法国消费者事务与反欺诈总局 DGCCRF,https://www.economie.gouv.fr/dgccrf,跟踪消费品监管、检查、召回和欺诈风险,法语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,sécurité; rappels; consommation,,
+欧洲,法国,标准/认证/召回/产品安全,法国官方召回平台 RappelConso,https://rappel.conso.gouv.fr/,检索法国消费品和食品召回公告,法语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,rappel; produits; risques,补充精确新闻/公告/Feed入口,
+欧洲,法国,标准/认证/召回/产品安全,法国标准化协会 AFNOR,https://www.afnor.org/en/,跟踪法国及欧洲标准化动态,英语/法语,T2_行业或标准机构,原始或专业来源,专题或深层入口,待确认,standards; normalization,,
+欧洲,法国,极端天气/灾害/疫情,法国气象局 Météo-France,https://meteofrance.com/,监测天气预警、洪水热浪等供应链风险,法语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,vigilance; météo; climat,补充精确新闻/公告/Feed入口,
+欧洲,法国,港口/运价/物流,马赛福斯港,https://www.marseille-port.fr/en,监测法国主要港口货运、项目及运营动态,英语/法语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,traffic; shipping; projects,,
+欧洲,法国,采购/基建,法国公共采购公告 BOAMP,https://www.boamp.fr/,检索法国公共采购和中标公告,法语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,marchés publics; avis,补充精确新闻/公告/Feed入口,
+欧洲,意大利,关税/海关/贸易规则,意大利海关与专卖局 ADM,https://www.adm.gov.it/portale/en/,查询意大利海关法规、关税和通关服务,英语/意大利语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,customs; tariffs; controls,,
+欧洲,意大利,关税/海关/贸易规则,意大利国家统计局 Istat,https://www.istat.it/en/,获取意大利贸易、工业、零售和价格统计,英语/意大利语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,foreign trade; industry; retail,,
+欧洲,意大利,制裁/出口管制/支付与汇率,意大利银行 Banca d’Italia,https://www.bancaditalia.it/?com.dotmarketing.htmlpage.language=1,监测意大利经济、金融、支付与统计,英语/意大利语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,statistics; economy; payments,补充精确新闻/公告/Feed入口,
+欧洲,意大利,标准/认证/召回/产品安全,意大利企业与制造部 MIMIT,https://www.mimit.gov.it/en/,跟踪市场监管、产品安全、产业与贸易政策,英语/意大利语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,market surveillance; product safety; industry,,
+欧洲,意大利,标准/认证/召回/产品安全,意大利标准化机构 UNI,https://www.uni.com/en/,跟踪意大利及欧洲标准发布与修订,英语/意大利语,T2_行业或标准机构,原始或专业来源,专题或深层入口,待确认,standards; UNI; EN,,
+欧洲,意大利,极端天气/灾害/疫情,意大利民防部 Protezione Civile,https://www.protezionecivile.gov.it/en/,监测灾害预警、应急和基础设施风险,英语/意大利语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,alerts; emergencies; weather,,
+欧洲,意大利,港口/运价/物流,意大利港口协会 Assoporti,https://www.assoporti.it/en/,汇总意大利港口体系、流量与政策信息,英语/意大利语,T2_行业或标准机构,原始或专业来源,专题或深层入口,待确认,ports; traffic; logistics,,
+欧洲,意大利,采购/基建,意大利公共采购平台 Acquisti in Rete,https://www.acquistinretepa.it/,检索意大利公共部门采购机会与规则,意大利语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,bandi; gare; acquisti,补充精确新闻/公告/Feed入口,
+欧洲,意大利,制裁/出口管制/支付与汇率,意大利外交与国际合作部 MAECI,https://www.esteri.it/en/,跟踪制裁、国际贸易外交及国别信息,英语/意大利语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,sanctions; trade; international affairs,,
+欧洲,荷兰,关税/海关/贸易规则,荷兰海关 Douane,https://www.douane.nl/en/,查询荷兰进口、申报、关税与禁限运规则,英语/荷兰语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,import; customs declaration; duties,,
+欧洲,荷兰,港口/运价/物流,荷兰统计局 CBS,https://www.cbs.nl/en-gb,获取荷兰贸易、产业、消费和物流统计,英语/荷兰语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,international trade; industry; retail,,
+欧洲,荷兰,制裁/出口管制/支付与汇率,荷兰中央银行 DNB,https://www.dnb.nl/en/,监测荷兰经济、金融稳定、支付与统计,英语/荷兰语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,economy; payments; statistics,,
+欧洲,荷兰,制裁/出口管制/支付与汇率,荷兰企业局 RVO 制裁指南,https://www.rvo.nl/onderwerpen/handelsbelemmeringen-en-sancties,跟踪荷兰制裁、出口管制和企业合规,英语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,sanctions; export controls,作为荷兰企业局制裁专题入口；具体法规回到欧盟原文,
+欧洲,荷兰,标准/认证/召回/产品安全,荷兰食品与消费品安全局 NVWA,https://english.nvwa.nl/,查询消费品安全、食品监管和召回信息,英语/荷兰语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,product safety; recalls; food,补充精确新闻/公告/Feed入口,
+欧洲,荷兰,港口/运价/物流,荷兰皇家气象研究所 KNMI,https://www.knmi.nl/home,监测天气预警、气候及运输风险,荷兰语/英语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,waarschuwingen; weather; climate,,
+欧洲,荷兰,港口/运价/物流,鹿特丹港务局,https://www.portofrotterdam.com/en,监测欧洲最大港口运营、吞吐和物流项目,英语/荷兰语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,port; throughput; logistics,,
+欧洲,荷兰,采购/基建,荷兰 TenderNed,https://www.tenderned.nl/cms/english,检索荷兰公共采购公告,英语/荷兰语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,tenders; public procurement,,
+欧洲,荷兰,标准/认证/召回/产品安全,荷兰标准化机构 NEN,https://www.nen.nl/en/,跟踪荷兰、欧洲及国际标准,英语/荷兰语,T2_行业或标准机构,原始或专业来源,专题或深层入口,待确认,standards; NEN; EN,,
+欧洲,西班牙,关税/海关/贸易规则,西班牙税务局海关部门 Agencia Tributaria,https://sede.agenciatributaria.gob.es/Sede/en_gb/aduanas.html,查询西班牙海关手续、关税与进出口规则,英语/西班牙语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,customs; import; TARIC,,
+欧洲,西班牙,关税/海关/贸易规则,西班牙国家统计局 INE,https://www.ine.es/en/,获取西班牙产业、消费、价格和贸易统计,英语/西班牙语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,industry; retail; CPI; trade,,
+欧洲,西班牙,制裁/出口管制/支付与汇率,西班牙银行 Banco de España,https://www.bde.es/wbe/en/,监测西班牙经济、金融、支付和统计,英语/西班牙语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,economic indicators; payments; statistics,,
+欧洲,西班牙,标准/认证/召回/产品安全,西班牙消费部,https://www.consumo.gob.es/en,跟踪消费者政策、产品安全和召回信息,英语/西班牙语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,product safety; consumer alerts,,
+欧洲,西班牙,标准/认证/召回/产品安全,西班牙标准化协会 UNE,https://www.une.org/,跟踪西班牙及欧洲标准化动态,西班牙语/英语,T2_行业或标准机构,原始或专业来源,通用首页，需补新闻/公告入口,待确认,normas; standards; UNE,补充精确新闻/公告/Feed入口,
+欧洲,西班牙,港口/运价/物流,西班牙国家气象局 AEMET,https://www.aemet.es/en/portada,监测极端天气和运输供应链风险,英语/西班牙语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,warnings; weather; climate,,
+欧洲,西班牙,港口/运价/物流,西班牙国家港务局 Puertos del Estado,https://www.puertos.es/en-us,监测全国港口吞吐、运营和基础设施,英语/西班牙语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,port traffic; infrastructure; statistics,,
+欧洲,西班牙,采购/基建,西班牙公共部门采购平台,https://contrataciondelestado.es/wps/portal/plataforma,检索西班牙公共采购和中标信息,西班牙语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,licitaciones; contratación,,
+欧洲,西班牙,制裁/出口管制/支付与汇率,西班牙外交、欧盟与合作部,https://www.exteriores.gob.es/en/,跟踪制裁、外交政策与国别风险,英语/西班牙语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,sanctions; foreign policy; country information,,
+欧洲,波兰,关税/海关/贸易规则,波兰国家税务管理局 KAS,https://www.podatki.gov.pl/en/,查询波兰海关、税务、进口申报与规则,英语/波兰语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,customs; tax; import,,
+欧洲,波兰,关税/海关/贸易规则,波兰中央统计局 Statistics Poland,https://stat.gov.pl/en/,获取波兰外贸、工业、零售和价格统计,英语/波兰语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,foreign trade; industry; retail,,
+欧洲,波兰,制裁/出口管制/支付与汇率,波兰国家银行 NBP,https://nbp.pl/en/,监测兹罗提汇率、利率、支付和宏观经济,英语/波兰语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,exchange rates; inflation; payments,,
+欧洲,波兰,标准/认证/召回/产品安全,波兰竞争与消费者保护局 UOKiK,https://uokik.gov.pl/en,跟踪产品安全、市场监管、召回与消费者执法,英语/波兰语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,product safety; recalls; market surveillance,,
+欧洲,波兰,标准/认证/召回/产品安全,波兰标准化委员会 PKN,https://www.pkn.pl/en,跟踪波兰及欧洲标准化动态,英语/波兰语,T2_行业或标准机构,原始或专业来源,专题或深层入口,待确认,standards; PN; EN,,
+欧洲,波兰,港口/运价/物流,波兰气象与水管理研究所 IMGW-PIB,https://meteo.imgw.pl/,监测气象水文预警和物流风险,波兰语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,warnings; weather; hydrology,补充精确新闻/公告/Feed入口,
+欧洲,波兰,港口/运价/物流,格但斯克港务局,https://www.portgdansk.pl/en/,监测波兰主要港口运营、吞吐和投资,英语/波兰语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,port; cargo; investments,,
+欧洲,波兰,采购/基建,波兰公共采购局 UZP,https://www.gov.pl/web/uzp-en,跟踪波兰公共采购法规、公告和电子采购,英语/波兰语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,public procurement; tenders,,
+欧洲,波兰,制裁/出口管制/支付与汇率,波兰外交部,https://www.gov.pl/web/diplomacy,跟踪波兰外交、制裁执行和国别政策,英语/波兰语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,sanctions; foreign policy; security,,
+中东,阿联酋,关税/海关/贸易规则,联邦竞争力与统计中心,https://fcsc.gov.ae/,宏观经济与贸易统计,阿拉伯语/英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,贸易统计；进出口；外贸,补充精确新闻/公告/Feed入口,部分数据需在数据门户内检索
+中东,阿联酋,标准/认证/召回/产品安全,工业与先进技术部,https://moiat.gov.ae/,产品合格评定、技术法规、工业政策,阿拉伯语/英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,ECAS；EQM；技术法规,补充精确新闻/公告/Feed入口,认证范围和适用产品需按法规核对
+中东,阿联酋,港口/运价/物流,迪拜海关,https://www.dubaicustoms.gov.ae/,关务公告、税则、通关与查验新闻,阿拉伯语/英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Customs News；Tariff；Clearance,补充精确新闻/公告/Feed入口,迪拜地方口岸规则不等于全阿联酋规则
+中东,沙特,关税/海关/贸易规则,天课税务与海关管理局 ZATCA,https://zatca.gov.sa/,进口税费、海关程序、增值税、合规公告,阿拉伯语/英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Customs；VAT；Import；SABER,补充精确新闻/公告/Feed入口,SABER产品合规需另查具体技术法规
+中东,沙特,标准/认证/召回/产品安全,SABER产品合格评定平台,https://saber.sa/,产品注册、合格证与装运证要求,阿拉伯语/英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,SABER；Product Certificate；Shipment Certificate,补充精确新闻/公告/Feed入口,平台登录和产品分类可能需要企业账户
+中东,沙特,制裁/出口管制/支付与汇率,沙特阿拉伯货币管理局 SAMA,https://www.sama.gov.sa/,汇率、支付、金融稳定与货币政策,阿拉伯语/英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Exchange Rates；Monetary Policy；Payments,补充精确新闻/公告/Feed入口,里亚尔联系汇率背景下仍需核对银行结算限制
+中东,土耳其,标准/认证/召回/产品安全,土耳其贸易部,https://www.trade.gov.tr/,进口制度、贸易政策、海关与监管公告,土耳其语/英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Customs；Import Regime；Communiqués,补充精确新闻/公告/Feed入口,英文页面更新可能滞后于土耳其文
+中东,土耳其,标准/认证/召回/产品安全,土耳其标准协会 TSE,https://www.tse.org.tr/,标准、检测、认证和合规信息,土耳其语/英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,CE；Standards；Conformity Assessment,补充精确新闻/公告/Feed入口,具体产品需确认是否适用强制标准
+中东,土耳其,制裁/出口管制/支付与汇率,土耳其共和国中央银行,https://www.tcmb.gov.tr/,汇率、利率、外汇与金融公告,土耳其语/英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Exchange Rates；Interest Rates；Announcements,补充精确新闻/公告/Feed入口,官方汇率发布时间和口径需核对
+中东,伊拉克,制裁/出口管制/支付与汇率,伊拉克中央银行,https://cbi.iq/,汇率、外汇管理、支付和金融公告,阿拉伯语/英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Exchange Rate；Foreign Exchange；Circulars,补充精确新闻/公告/Feed入口,外汇与进口支付规则可能频繁调整
+中东,伊拉克,标准/认证/召回/产品安全,伊拉克标准与质量控制中央组织 COSQC,https://cosqc.gov.iq/,产品标准、质量检验与合格评定,阿拉伯语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Standards；Inspection；Conformity,补充精确新闻/公告/Feed入口,网站语言和可访问性不稳定，需留存公告原文
+中东,伊拉克,极端天气/灾害/疫情,伊拉克新闻社 INA,https://ina.iq/,政策、社会事件、灾害和政府新闻线索,阿拉伯语,T3_权威媒体（仅发现/佐证）,发现/佐证,通用首页，需补新闻/公告入口,待确认,اقتصاد；تجارة；موانئ；كوارث,补充精确新闻/公告/Feed入口；仅用于发现或第二来源,媒体报道需回查政府原始公告
+中东,卡塔尔,关税/海关/贸易规则,卡塔尔综合海关管理局,https://www.customs.gov.qa/,海关法规、税则、申报和通关公告,阿拉伯语/英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Customs News；Tariff；Clearance,补充精确新闻/公告/Feed入口,税则和自由区规则需区分
+中东,卡塔尔,制裁/出口管制/支付与汇率,卡塔尔中央银行,https://www.qcb.gov.qa/,汇率、支付、银行和货币政策,阿拉伯语/英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Exchange Rate；Payments；Monetary Policy,补充精确新闻/公告/Feed入口,部分统计下载需要站内导航
+中东,卡塔尔,采购/基建,卡塔尔公共工程管理局 Ashghal,https://www.ashghal.gov.qa/,公共工程、道路、排水和招标项目,阿拉伯语/英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Tenders；Projects；Infrastructure,补充精确新闻/公告/Feed入口,招标资格和本地代理要求另行核验
+中东,科威特,关税/海关/贸易规则,科威特海关总局,https://www.customs.gov.kw/,海关新闻、通关规则、查验与税费,阿拉伯语/英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Customs；Import；Tariff,补充精确新闻/公告/Feed入口,部分页面可能依赖脚本或特定浏览器
+中东,科威特,制裁/出口管制/支付与汇率,科威特中央银行,https://www.cbk.gov.kw/,汇率、货币政策和银行统计,阿拉伯语/英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Exchange Rates；Monetary Policy；Statistics,补充精确新闻/公告/Feed入口,汇率下载日期和币种需记录
+中东,科威特,港口/运价/物流,Kuwait News Agency KUNA,https://www.kuna.net.kw/,政府新闻、能源、港口、灾害与社会消费线索,阿拉伯语/英语,T3_权威媒体（仅发现/佐证）,发现/佐证,通用首页，需补新闻/公告入口,待确认,Economy；Ports；Local News,补充精确新闻/公告/Feed入口；仅用于发现或第二来源,媒体稿件用于线索，重大事项需回查官方
+东南亚,东盟,关税/海关/贸易规则,ASEANstats,https://data.aseanstats.org/,东盟贸易、投资、宏观和社会统计,英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,IMTS；FDI；Key Indicators,补充精确新闻/公告/Feed入口,区域统计与成员国统计口径可能不同
+东南亚,东盟,关税/海关/贸易规则,东盟秘书处,https://asean.org/,区域贸易协定、经济共同体、政策与新闻,英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,ASEAN Economic Community；ATIGA；News,补充精确新闻/公告/Feed入口,公告是区域层面，成员国执行需查本国机关
+东南亚,东盟,港口/运价/物流,东盟互联互通协调委员会,https://asean.org/our-communities/economic-community/,区域互联互通、交通、物流和基础设施政策,英语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,Connectivity；Infrastructure；Transport,,项目机会通常要转查成员国招标机构
+东南亚,越南,关税/海关/贸易规则,越南海关总局,https://www.customs.gov.vn/,进出口统计、海关法规、通关与查验,越南语/英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Import Export；Customs News；Tariff,补充精确新闻/公告/Feed入口,越南语页面通常比英文更新完整
+东南亚,越南,标准/认证/召回/产品安全,越南标准计量质量局 STAMEQ,https://tcvn.gov.vn/,国家标准、技术法规、合格评定与质量监管,越南语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,TCVN；Technical Regulation；Quality,补充精确新闻/公告/Feed入口,产品标准编号和强制性需逐项核验
+东南亚,越南,制裁/出口管制/支付与汇率,越南国家银行,https://www.sbv.gov.vn/,汇率、外汇、支付与货币政策,越南语/英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Exchange Rate；FX；Monetary Policy,补充精确新闻/公告/Feed入口,官方英文内容可能不完整
+东南亚,泰国,关税/海关/贸易规则,泰国海关,https://www.customs.go.th/,关税、进出口程序、海关公告和统计入口,泰语/英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Tariff；Import Export；Customs News,补充精确新闻/公告/Feed入口,英文导航不一定覆盖全部通告
+东南亚,泰国,标准/认证/召回/产品安全,泰国工业标准协会 TISI,https://www.tisi.go.th/,强制标准、工业产品认证与公告,泰语/英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,TIS；Mandatory Standard；Certification,补充精确新闻/公告/Feed入口,强制认证清单需按产品和HS核对
+东南亚,泰国,港口/运价/物流,泰国港务局,https://www.port.co.th/,港口运营、费率、服务和港口新闻,泰语/英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Port News；Tariff；Services,补充精确新闻/公告/Feed入口,曼谷港与林查班港信息不能互相替代
+东南亚,印尼,关税/海关/贸易规则,印度尼西亚海关与消费税总局,https://www.beacukai.go.id/,海关法规、进口程序、税费和执法新闻,印尼语/英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Import；Customs Regulation；Excise,补充精确新闻/公告/Feed入口,进口许可常涉及其他部委系统
+东南亚,印尼,制裁/出口管制/支付与汇率,印度尼西亚银行,https://www.bi.go.id/,汇率、支付、外汇和货币政策,印尼语/英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Exchange Rate；Payment System；BI Rate,补充精确新闻/公告/Feed入口,汇率口径和发布日期需保留
+东南亚,印尼,标准/认证/召回/产品安全,印尼食品药品监督局 BPOM,https://www.pom.go.id/,食品、药品、化妆品召回与监管公告,印尼语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Recall；Public Warning；Cosmetics,补充精确新闻/公告/Feed入口,仅适用于BPOM监管范围，不覆盖全部消费品
+东南亚,马来西亚,关税/海关/贸易规则,马来西亚皇家海关局,https://www.customs.gov.my/,关税、销售税、进口程序与执法公告,马来语/英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Customs；SST；Tariff,补充精确新闻/公告/Feed入口,销售税和进口许可需结合产品代码
+东南亚,马来西亚,关税/海关/贸易规则,马来西亚投资贸易与工业部 MITI,https://www.miti.gov.my/,贸易政策、进口许可、原产地与产业公告,马来语/英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Import Licensing；FTA；Trade Notices,补充精确新闻/公告/Feed入口,许可证事项常由其他主管机构执行
+东南亚,马来西亚,制裁/出口管制/支付与汇率,马来西亚国家银行,https://www.bnm.gov.my/,汇率、外汇、支付与宏观金融,马来语/英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Exchange Rates；Foreign Exchange；Payments,补充精确新闻/公告/Feed入口,外汇行政规定需按交易类型核对
+东南亚,菲律宾,关税/海关/贸易规则,菲律宾海关局,https://customs.gov.ph/,海关公告、进口程序、税则与执法,英语/菲律宾语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Customs Memorandum；Import；Tariff,补充精确新闻/公告/Feed入口,不同港口执行细节可能不同
+东南亚,菲律宾,标准/认证/召回/产品安全,菲律宾食品药品管理局 FDA,https://www.fda.gov.ph/,产品注册、监管通告、召回和警示,英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Advisories；Recall；LTO；CPR,补充精确新闻/公告/Feed入口,食品药品化妆品等范围需先分类
+东南亚,菲律宾,采购/基建,菲律宾公共工程与公路部 DPWH,https://www.dpwh.gov.ph/,道路、桥梁、防洪工程和公共采购,英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Procurement；Projects；Infrastructure,补充精确新闻/公告/Feed入口,招标须查PhilGEPS和项目资格条件
+东南亚,新加坡,关税/海关/贸易规则,新加坡海关,https://www.customs.gov.sg/,进出口、关税、许可、战略物项与合规,英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,TradeNet；Customs Procedures；Strategic Goods,补充精确新闻/公告/Feed入口,TradeNet申报由授权主体操作
+东南亚,新加坡,制裁/出口管制/支付与汇率,新加坡金融管理局 MAS,https://www.mas.gov.sg/,汇率相关金融信息、支付、监管与制裁公告,英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Monetary Policy；Payments；Sanctions,补充精确新闻/公告/Feed入口,新加坡汇率政策以汇率区间为核心，勿套用利率逻辑
+东南亚,新加坡,港口/运价/物流,新加坡海事及港务管理局 MPA,https://www.mpa.gov.sg/,港口、船运、航运安全和海事公告,英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Port Operations；Shipping；Maritime Safety,补充精确新闻/公告/Feed入口,港口通告需结合船期和承运人确认
+东南亚,柬埔寨,关税/海关/贸易规则,柬埔寨海关与消费税总局,https://www.customs.gov.kh/,海关法规、进出口、税费与通关,高棉语/英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Customs News；Import Export；Tariff,补充精确新闻/公告/Feed入口,英文资料覆盖有限，法规应以高棉文原文为准
+东南亚,柬埔寨,标准/认证/召回/产品安全,柬埔寨工业科学技术与创新部,https://www.misti.gov.kh/,工业标准、计量、技术法规与产业政策,高棉语/英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Standards；Technical Regulation；Industry,补充精确新闻/公告/Feed入口,具体认证机构和产品清单需进一步核对
+东南亚,柬埔寨,制裁/出口管制/支付与汇率,柬埔寨国家银行,https://www.nbc.gov.kh/,汇率、支付、金融统计和货币政策,高棉语/英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Exchange Rate；Payments；Statistics,补充精确新闻/公告/Feed入口,美元广泛流通，报价和结算仍需明确币种
+东南亚,缅甸,关税/海关/贸易规则,缅甸海关部门,https://www.myanmarcustoms.gov.mm/,海关法规、进口许可、税费和通关公告,缅甸语/英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Customs；Import Licence；Tariff,补充精确新闻/公告/Feed入口,网站可用性和政策连续性较弱，需交叉核对
+东南亚,缅甸,制裁/出口管制/支付与汇率,缅甸中央银行,https://www.cbm.gov.mm/,汇率、外汇、支付和金融公告,缅甸语/英语,T1_官方原始来源,原始或专业来源,通用首页，需补新闻/公告入口,待确认,Exchange Rate；Foreign Exchange；CBM Notification,补充精确新闻/公告/Feed入口,官方域名或页面可能变更，使用前应再次核验
+东南亚,缅甸,极端天气/灾害/疫情,缅甸环球新光报 Global New Light of Myanmar,https://www.gnlm.com.mm/,政策、社会、灾害和当地经济新闻线索,英语/缅甸语,T3_权威媒体（仅发现/佐证）,发现/佐证,通用首页，需补新闻/公告入口,待确认,Trade；Business；Disaster；Local News,补充精确新闻/公告/Feed入口；仅用于发现或第二来源,媒体报道需结合主管部门公告和制裁合规审查
+欧洲,英国,关税/海关/贸易规则,英国税务海关总署 HMRC 新闻与通讯,https://www.gov.uk/search/news-and-communications?organisations%5B%5D=hm-revenue-customs&parent=hm-revenue-customs,监测英国海关税务和边境贸易政策更新,英语,T1_官方原始来源,原始或专业来源,专题或深层入口,页面提供Feed订阅,Borders and trade; customs; VAT,按海关与跨境贸易关键词筛选,综合新闻流中含大量国内税务内容需过滤
+欧洲,英国,制裁/出口管制/支付与汇率,英国出口商通知合集,https://www.gov.uk/government/collections/notices-to-exporters,监测出口管制制裁许可和系统变化,英语,T1_官方原始来源,原始或专业来源,专题或深层入口,页面提供邮件订阅,notices to exporters; sanctions; licences,用于合规与竞争环境监测,英国出口规则不自动等于中国出口机会需做相关性判断
+欧洲,英国,标准/认证/召回/产品安全,英国产品安全与标准办公室 OPSS,https://www.gov.uk/product-safety-alerts-reports-recalls,监测消费品安全警报报告召回和进口拒绝,英语,T1_官方原始来源,原始或专业来源,专题或深层入口,页面提供Feed订阅,product recall; serious risk; import rejected,按品类和风险等级筛选,优先核对是否涉及中国制造或同类出口产品
+欧洲,英国,港口/运价/物流,英国海事与海岸警卫署 MCA,https://www.gov.uk/government/organisations/maritime-and-coastguard-agency,监测海事安全航运法规和紧急通知,英语,T1_官方原始来源,原始或专业来源,专题或深层入口,页面提供邮件订阅,marine notices; ships and cargoes; safety,优先读取最新文件和海事通知,机构主页但自带最新文件与订阅入口可保留
+欧洲,英国,采购/基建,英国 Find a Tender,https://www.find-tender.service.gov.uk/,监测英国公共采购和合同公告,英语,T1_官方原始来源,原始或专业来源,专题或深层入口,页面提供邮件通知,goods; works; procurement notices,按产品和交付地建立关键词,苏格兰部分低门槛项目使用独立平台需另补
+北美,加拿大,关税/海关/贸易规则,加拿大全球事务部进口商出口商与经纪人通知,https://www.international.gc.ca/controls-controles/notices_avis/exp/list_liste/index.aspx?lang=eng,监测配额许可贸易管制和中国相关进口措施,英语/法语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,notices to importers; exporters; brokers; permits,按发布日期和中国相关产品筛选,部分列表含历史通知需识别当前状态
+北美,加拿大,标准/认证/召回/产品安全,加拿大政府召回与安全警报,https://recalls-rappels.canada.ca/en,监测消费品食品药品医疗器械和车辆召回,英语/法语,T1_官方原始来源,原始或专业来源,专题或深层入口,已确认RSS和CSV/JSON数据源,consumer product recall; food; health; vehicle,优先使用结构化数据和RSS,需核对品牌生产地与中国出口相关性
+北美,加拿大,港口/运价/物流,加拿大交通部公共通知,https://tc.canada.ca/en/public-notices,监测交通航运标准和公共通知,英语/法语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,marine; port users; transport standards,按海运港口和安全关键词筛选,更新频率可能较低需与港口机构来源互补
+北美,加拿大,采购/基建,CanadaBuys 招标机会,https://canadabuys.canada.ca/en/tender-opportunities,监测加拿大政府货物服务和基建采购,英语/法语,T1_官方原始来源,原始或专业来源,专题或深层入口,页面提供通知和数据下载,tender notices; goods; construction,按货物类别和截止日期筛选,不是所有公告均适合境外供应商需核对资格
+大洋洲,澳大利亚,关税/海关/贸易规则,澳大利亚边防局 Australian Customs Notices,https://www.abf.gov.au/help-and-support/notices/australian-customs-notices,监测关税原产地报关和进口监管变化,英语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,customs notices; tariff; origin; cargo,按年份与中国相关关键词筛选,注意区分经纪人许可类低相关通知
+大洋洲,澳大利亚,标准/认证/召回/产品安全,澳大利亚竞争与消费者委员会产品安全门户,https://www.productsafety.gov.au/recalls,监测消费品召回强制标准和安全警报,英语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,product recalls; mandatory standards; bans,优先核对进口商品和生产地,需区分企业自愿召回与监管强制措施
+大洋洲,澳大利亚,港口/运价/物流,澳大利亚海事安全局 AMSA Marine Notices,https://www.amsa.gov.au/about/regulations-and-standards/index-marine-notices,监测航运安全海事法规和当前通知,英语,T1_官方原始来源,原始或专业来源,专题或深层入口,页面提供邮件通知,marine notices; maritime security; navigation,仅保留当前有效通知,Marine Notice本身可能无强制法律效力需查看对应法规
+大洋洲,澳大利亚,采购/基建,AusTender 澳大利亚政府招标机会,https://www.tenders.gov.au/Atm,监测联邦政府公开采购机会,英语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,Approach to Market; goods; services; construction,通过非UI可用接口或邮件方式优先,本轮返回403不得误判为失效
+东亚,日本,关税/海关/贸易规则,日本海关英文新着信息,https://www.customs.go.jp/english/news/index_e2.htm,监测关税贸易救济规则与统计更新,日语/英语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,customs notice; tariff; anti-dumping; trade statistics,规则类优先于普通统计,英文页可能晚于日文页需必要时交叉检查
+东亚,日本,标准/认证/召回/产品安全,日本经济产业省 METI 产品召回信息,https://www.meti.go.jp/product_safety/recall/,监测消费品安全召回和危害防止命令,日语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,recall; product safety; hazard prevention order,使用日语关键词并翻译结论,需核对进口商与生产地后判断中国相关性
+东亚,日本,港口/运价/物流,日本国土交通省 MLIT 英文新闻,https://www.mlit.go.jp/en/press.html,监测港口航运交通政策和基础设施动态,日语/英语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,ports; shipping; transport; logistics,优先海事与港湾专题,英文发布覆盖不完整需必要时查日文分类页
+东亚,日本,采购/基建,日本政府采购数据库 JETRO,https://www.jetro.go.jp/en/database/procurement/,监测中央和地方政府货物服务采购公告,日语/英语,T1_官方原始来源,原始或专业来源,专题或深层入口,数据库工作日更新,government procurement; goods; services; construction,优先有英文摘要且截止期未过的项目,数据库基于官报和采购机关公告详情以发标机关为准
+东亚,韩国,关税/海关/贸易规则,韩国关税厅 Korea Customs Service,https://www.customs.go.kr/english/,监测通关FTA原产地和进口监管变化,韩语/英语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,NEWS; NOTICE; IMPORT; FTA,英文页更新慢时查韩文新闻栏目,避免把旅客通关信息混入B2B日报
+东亚,韩国,标准/认证/召回/产品安全,Safety Korea 产品安全信息中心,https://www.safetykorea.kr/,监测认证标准不合格产品和召回,韩语,T1_官方原始来源,原始或专业来源,专题或深层入口,已确认Open API入口,product recall; certification; safety standards,优先使用召回搜索和Open API,需要韩语解析并核对产品制造地
+东亚,韩国,港口/运价/物流,韩国海洋水产部 MOF 英文新闻,https://www.mof.go.kr/en/index.do,监测港口航运海事安全和物流政策,韩语/英语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,What's News; port; shipping; logistics,优先What's News栏目,英文页存在发布时间滞后需必要时查韩文原文
+东亚,韩国,采购/基建,KONEPS 韩国国家综合电子采购系统,https://www.g2b.go.kr/,监测政府货物工程和服务采购,韩语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,bid notice; goods; construction; services,优先结构化检索或官方开放接口,本轮非UI读取失败不得误判为失效
+东亚,香港,关税/海关/贸易规则,香港海关新闻稿,https://www.customs.gov.hk/en/customs-announcement/press-release/index.html,监测进出口监管执法产品安全和贸易管制,中文/英语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,press release; import; export; unsafe products,区分本地执法与转口风险,不得把香港本地消费直接当内地出口需求
+东亚,香港,标准/认证/召回/产品安全,香港食物安全中心新闻稿,https://www.cfs.gov.hk/english/press/press.html,监测进口食品检验标签违规和暂停进口,中文/英语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,food safety; imported food; labelling; suspension,筛选影响中国食品出口的措施,单批次产品事件需核对产地和企业
+东亚,香港,港口/运价/物流,香港海事处 What's New,https://www.mardep.gov.hk/en/news/index.html,监测港口交通管制航运安全和海事法规,中文/英语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,marine traffic; port; safety; legislation,紧急航行通告需进一步核对专门通知栏目,香港是转口枢纽需区分本地港务与区域航线影响
+东亚,香港,采购/基建,香港财经事务及库务局招标公告入口,https://www.fstb.gov.hk/tb/en/business/gov_procurement/tender-notices.htm,监测香港政府招标与采购公告,中文/英语,T1_官方原始来源,原始或专业来源,专题或深层入口,待确认,tender notices; goods; works; services,进入电子投标系统后按产品筛选,需核对境外供应商资格和本地注册要求

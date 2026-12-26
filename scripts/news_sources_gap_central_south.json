@@ -1,0 +1,94 @@
+[
+  {
+    "market": "tj",
+    "name": "塔吉克斯坦国家通讯社·食品出口认证",
+    "index": [
+      "https://khovar.tj/rus/{year}/{month}/{day}/",
+      "https://khovar.tj/rus/category/promyshlennost/feed/"
+    ],
+    "hosts": [
+      "khovar.tj"
+    ],
+    "timeout": 16,
+    "href": "^/rus/\\d{4}/\\d{2}/[a-z\\d-]+/?$",
+    "terms": "\\bFSSC\\s*22000\\b|экспорт.{0,40}сертифик|сертифик.{0,60}экспорт",
+    "strict_terms": true,
+    "date_regex": "\\b(?P<date>[А-ЯЁа-яё]+\\s+\\d{1,2},\\s+\\d{4}\\s+\\d{1,2}:\\d{2})\\s*<!--\\?php if\\(function_exists\\(\\x27the_views\\x27",
+    "months": {
+      "Январь": 1,
+      "Февраль": 2,
+      "Март": 3,
+      "Апрель": 4,
+      "Май": 5,
+      "Июнь": 6,
+      "Июль": 7,
+      "Август": 8,
+      "Сентябрь": 9,
+      "Октябрь": 10,
+      "Ноябрь": 11,
+      "Декабрь": 12
+    },
+    "formats": [
+      "%m %d, %Y %H:%M"
+    ],
+    "zone": "Asia/Dushanbe",
+    "limit": 3
+  },
+  {
+    "market": "ae",
+    "name": "阿布扎比港务集团·货运及物流公告",
+    "index": "https://www.adportsgroup.com/news-and-media/?noredirect=en-US",
+    "hosts": [
+      "www.adportsgroup.com",
+      "adportsgroup.com"
+    ],
+    "href": "^/news-and-media/\\d{4}/\\d{2}/\\d{2}/[\\w-]+/?$",
+    "terms": "cargo|shipping service|logistics|container ports?\\s+ranking|record net profit",
+    "strict_terms": true,
+    "limit": 5
+  },
+  {
+    "market": "pk",
+    "name": "巴基斯坦 Profit·商品贸易报道",
+    "index": "https://profit.pakistantoday.com.pk/category/trade",
+    "hosts": [
+      "profit.pakistantoday.com.pk"
+    ],
+    "href": "^/\\d{4}/\\d{2}/\\d{2}/[a-z0-9-]+/?$",
+    "terms": "\\b(?:merchandise trade|trade deficit|trade surplus|import duties|customs duties|goods exports|goods imports|export shipments|import shipments)\\b",
+    "strict_terms": true,
+    "limit": 6
+  },
+  {
+    "market": "uz",
+    "name": "乌兹别克斯坦交通部·跨境货运走廊",
+    "index": "https://gov.uz/oz/mintrans/news/news",
+    "hosts": [
+      "gov.uz"
+    ],
+    "href": "^/oz/mintrans/news/view/\\d+/?$",
+    "terms": "\\bTRACECA\\b|(?:yuk|tranzit).{0,60}(?:chegar|eksport|xalqaro)|(?:chegar|eksport|xalqaro).{0,60}(?:yuk|tranzit)",
+    "strict_terms": true,
+    "index_rows": "\"id\":(?P<url>\\d+),\"category_id\":\\d+,\"date\":\"(?P<date>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})\",\"title\":\"(?P<title>[^\"]+)\"",
+    "url_template": "/oz/mintrans/news/view/{url}",
+    "index_decode": "escaped_json",
+    "date_from_index": true,
+    "zone": "Asia/Tashkent",
+    "limit": 5
+  },
+  {
+    "market": "bd",
+    "name": "孟加拉国《第一光报》·港口与商品贸易报道",
+    "index": "https://en.prothomalo.com/business/local",
+    "hosts": [
+      "en.prothomalo.com"
+    ],
+    "href": "^/business(?:/local)?/[a-z0-9]{8,}/?$",
+    "index_decode": "escaped_json",
+    "index_rows": "\"item\":\\{\"headline\":\\[\"(?P<title>[^\"]+)\"\\]\\},\"story\":\\{(?:(?!\"item\":\\{\"headline\":).){0,16000}?\"slug\":\"(?P<url>business(?:/local)?/[a-z0-9]{8,})\"",
+    "url_template": "/{url}",
+    "terms": "Ch(?:ittagong|attogram)\\s+port|customs\\s+clearance|cargo\\s+clearance|bay\\s+terminal|land\\s+port|paperless operations to begin by Dec|Bangladesh signs.{0,30}trade deal.{0,30}import|garment industry.{0,55}major buyers.{0,45}prices",
+    "strict_terms": true,
+    "limit": 7
+  }
+]

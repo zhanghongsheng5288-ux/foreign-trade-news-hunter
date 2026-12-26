@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "timezone": "Asia/Shanghai",
+  "high_risk_keywords": [
+    "suspend",
+    "suspension",
+    "closed",
+    "closure",
+    "attack",
+    "struck",
+    "sanction",
+    "prohibit",
+    "ban",
+    "tariff",
+    "recall",
+    "emergency",
+    "停运",
+    "关闭",
+    "袭击",
+    "制裁",
+    "禁运",
+    "关税",
+    "召回",
+    "紧急"
+  ],
+  "sources": [
+    {
+      "id": "us_federal_register",
+      "name": "Federal Register",
+      "market": "美国",
+      "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=40&order=newest",
+      "transport": "agent_web",
+      "transport_reason": "agent_metadata_snapshot",
+      "parser": "json_api",
+      "accept": "application/json",
+      "items_path": "results",
+      "fields": {
+        "title": "title",
+        "url": "html_url",
+        "published_at": "publication_date",
+        "summary": "abstract"
+      },
+      "fallback_catalog_url": "https://www.govinfo.gov/app/collection/FR",
+      "keywords": [
+        "export control",
+        "customs",
+        "trade remedy",
+        "antidumping",
+        "countervailing"
+      ]
+    },
+    {
+      "id": "uk_hmrc_atom",
+      "name": "HMRC News and Communications",
+      "market": "英国",
+      "url": "https://www.gov.uk/search/news-and-communications.atom?organisations%5B%5D=hm-revenue-customs",
+      "transport": "agent_web",
+      "transport_reason": "agent_metadata_snapshot",
+      "parser": "atom",
+      "accept": "application/atom+xml, application/xml;q=0.9",
+      "keywords": [
+        "customs",
+        "import",
+        "export",
+        "duty",
+        "trade"
+      ]
+    },
+    {
+      "id": "ca_recalls_directory",
+      "name": "Canada Recalls RSS Directory",
+      "market": "加拿大",
+      "url": "https://recalls-rappels.canada.ca/en/rss-feeds",
+      "transport": "agent_web",
+      "transport_reason": "agent_metadata_snapshot",
+      "parser": "html_links",
+      "include_url_regex": "recalls-rappels\\.canada\\.ca|canada\\.ca/.+rss",
+      "exclude_title_regex": "skip|privacy|contact|about government|language",
+      "max_items": 40,
+      "official_open_data_url": "https://recalls-rappels.canada.ca/sites/default/files/opendata-donneesouvertes/HCRSAMOpenData.json",
+      "rss_feed_urls": {
+        "consumer_products": "https://recalls-rappels.canada.ca/en/feed/consumer-products-alerts-recalls",
+        "cannabis": "https://recalls-rappels.canada.ca/en/feed/cannabis-alerts-recalls",
+        "health_products": "https://recalls-rappels.canada.ca/en/feed/health-products-alerts-recalls",
+        "medical_devices": "https://recalls-rappels.canada.ca/en/feed/medical-devices-alerts-recalls",
+        "food": "https://recalls-rappels.canada.ca/en/feed/cfia-alerts-recalls",
+        "vehicles": "https://wwwapps.tc.gc.ca/saf-sec-sur/7/vrdb-bdrv/search-recherche/rss.aspx?lang=eng"
+      },
+      "keywords": [
+        "consumer products",
+        "food",
+        "medical devices"
+      ]
+    },
+    {
+      "id": "sg_mpa_media",
+      "name": "MPA Singapore Media Releases",
+      "market": "新加坡/全球航运",
+      "url": "https://www.mpa.gov.sg/feeds/media-releases",
+      "transport": "agent_web",
+      "transport_reason": "agent_metadata_snapshot",
+      "parser": "rss",
+      "accept": "application/rss+xml, application/xml;q=0.9, text/xml;q=0.8",
+      "keywords": [
+        "vessel",
+        "port",
+        "maritime security",
+        "incident",
+        "oil spill"
+      ]
+    },
+    {
+      "id": "maersk_news",
+      "name": "Maersk News and Advisories",
+      "market": "全球航运",
+      "url": "https://www.maersk.com/news",
+      "transport": "direct_http",
+      "parser": "html_links",
+      "include_url_regex": "maersk\\.com/news/articles/",
+      "exclude_title_regex": "subscribe|view all|load more",
+      "max_items": 80,
+      "keywords": [
+        "service change",
+        "port omission",
+        "disruption",
+        "surcharge",
+        "operational update"
+      ]
+    },
+    {
+      "id": "cma_cgm_news",
+      "name": "CMA CGM Latest News",
+      "market": "全球航运",
+      "url": "https://www.cma-cgm.com/latest-news",
+      "transport": "agent_web",
+      "transport_reason": "agent_metadata_snapshot",
+      "parser": "html_links",
+      "include_url_regex": "cma-cgm\\.com/news/|cma-cgm\\.com/local/.+/news/",
+      "exclude_title_regex": "see the news|filters|login",
+      "max_items": 80,
+      "keywords": [
+        "service change",
+        "port omission",
+        "disruption",
+        "surcharge",
+        "operational update"
+      ]
+    }
+  ]
+}

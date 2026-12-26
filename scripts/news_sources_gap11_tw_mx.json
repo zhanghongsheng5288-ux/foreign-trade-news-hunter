@@ -1,0 +1,40 @@
+[
+  {
+    "market": "tw",
+    "name": "中国台湾行政院公报·按期核对货物进出口和商品检验",
+    "index": "https://gazette.nat.gov.tw/egFront/advancedSearchResult.do?action=doQuery&chapter=4&pubdateStart={date}&pubdateEnd={date}",
+    "hosts": [
+      "gazette.nat.gov.tw"
+    ],
+    "href": "^/EG_FileManager/eguploadpub/eg[0-9]+/ch04/type[0-9]+/gov(?:30|31)/num[0-9]+/Eg\\.pdf$",
+    "index_rows": "(?si)<a title=\"[^\"]*\" href=\"detail\\.do\\?metaid=[0-9]+&amp;log=detailLog\">(?P<title>(?:財政部(?:關務署)?|經濟部(?:國際貿易署|標準檢驗局)?)(?:令|公告|函)[：:][^<]+)</a>\\s*<button[^>]+?onclick=\"window\\.open\\(&quot;(?P<url>https://gazette\\.nat\\.gov\\.tw/EG_FileManager/eguploadpub/eg[0-9]+/ch04/type[0-9]+/gov(?:30|31)/num[0-9]+/Eg\\.pdf)&quot;\\)\"[^>]*>[\\s\\S]{0,220}?</p>\\s*<h4>(?P<date>20[0-9]{2}-[0-9]{2}-[0-9]{2})",
+    "title_regex": "(?m)^[ \\t\\u3000]*(?:主[ \\t\\u3000]*旨[：:]\\s*)?(?P<title>(?:(?:(?<=[:：])|(?<=[:：] ))[^\\f]{4,410}?(?=\\n[ \\t\\u3000]*(?:依[ \\t\\u3000]*據|說[ \\t\\u3000]*明|公告事項)[：:])|(?:修正|訂定|廢止|預告|公告|釋示)[^\\n\\f]{4,170}))(?:[ \\t\\u3000]*$)",
+    "date_regex": "(?m)^\\s*行\\s*政\\s*院\\s*公\\s*報[^\\n\\f]*?\\b(?P<date>20[0-9]{6})\\b",
+    "formats": [
+      "%Y%m%d"
+    ],
+    "terms": "反傾銷|平衡稅|關務|海關|關稅|通關|報關|報單|關港貿|貨物驗放|申請驗放|保稅|退稅|完稅|稅則|(?:輸出|輸入|進口|出口)(?:規定|貨品|貨物|限制|許可|查核|配額)|(?:限制|刪除|增列|修正).{0,55}(?:輸出|輸入|進口|出口)(?:規定|貨品|貨物|限制|許可|查核|配額)|應施檢驗[^」』；，]{0,25}(?:商品|產品)|商品檢驗(?:標準|規定|辦法)",
+    "strict_terms": true,
+    "date_from_index": false,
+    "pdf": true,
+    "timeout": 10,
+    "limit": 6
+  },
+  {
+    "market": "mx",
+    "name": "墨西哥 Transporte.mx ·当地海关、货运与外贸报道",
+    "index": [
+      "https://transporte.mx/tag/aduanas/feed/",
+      "https://transporte.mx/tag/comercio-exterior/feed/",
+      "https://transporte.mx/{year}/{month}/{day}/feed/"
+    ],
+    "hosts": [
+      "transporte.mx"
+    ],
+    "href": "^/[^/?]+/$",
+    "terms": "\\baduanas?:\\s*tr[aá]nsito|\\b(?:falla|sistema|despacho|control|cruce)\\s+aduaner[oa]s?.{0,95}\\b(?:exporta|importa|frontera|puerto|cruce)|\\bT-MEC\\b.{0,90}\\b(?:carga|aduana|fronter|export|import|industria)|\\bM[eé]xico exporta\\b|\\bexportaciones?\\b.{0,80}(?:EE\\.?\\s*UU|Estados Unidos|comercio exterior|de M[eé]xico)|\\baduanas?\\s+mar[ií]timas\\b|\\bpuertos?\\b.{0,80}\\b(?:mercanc[ií]as|contenedores|flete|importaciones|exportaciones)|\\bcarga a[eé]rea en M[eé]xico\\b|\\bimportaci[oó]n de camiones usados\\b|\\bAICM\\b.{0,55}\\bcarga a[eé]rea\\b|\\bnearshoring\\b.{0,80}\\blog[ií]stica\\b",
+    "strict_terms": true,
+    "timeout": 10,
+    "limit": 6
+  }
+]

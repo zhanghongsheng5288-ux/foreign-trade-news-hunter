@@ -1,0 +1,54 @@
+[
+  {
+    "market": "gb",
+    "name": "英国贸易救济局·调查与正式公告",
+    "index": [
+      "https://www.gov.uk/government/organisations/trade-remedies-authority",
+      "https://www.gov.uk/government/collections/trade-remedies-notices"
+    ],
+    "hosts": [
+      "gov.uk"
+    ],
+    "href": "^/government/(?:news/[^?#]+|publications/trade-remedies-notices?[-/][^?#]+)$",
+    "index_rows": "(?is)<li\\s+class=\"gem-c-document-list__item(?=\\s|\")[^\"]*\"[^>]*>(?:(?!class=\"gem-c-document-list__item(?=\\s|\")).){0,800}?<a\\b[^>]*href=\"(?P<url>/[^\"]+)\"[^>]*>(?P<title>[^<]+)</a>(?:(?!class=\"gem-c-document-list__item(?=\\s|\")).){0,700}?<time\\s+datetime=\"(?P<date>[^\"]+)\"",
+    "date_regex": "<meta\\s+name=\"govuk:first-published-at\"\\s+content=\"(?P<date>[^\"]+)\"",
+    "terms": "trade remed(?:y|ies)|anti[ -]?dumping|(?:countervailing|safeguard) measure|\\bimport trends monitor\\b",
+    "strict_terms": true,
+    "timeout": 9,
+    "limit": 6
+  },
+  {
+    "market": "gb",
+    "name": "英国税务海关总署·商品归类通告",
+    "index": "https://www.gov.uk/government/collections/tariff-notices",
+    "hosts": [
+      "gov.uk"
+    ],
+    "href": "^/guidance/[^?#]*tariff-notice[^?#]*$",
+    "index_rows": "(?is)<li\\s+class=\"gem-c-document-list__item(?=\\s|\")[^\"]*\"[^>]*>(?:(?!class=\"gem-c-document-list__item(?=\\s|\")).){0,800}?<a\\b[^>]*href=\"(?P<url>/[^\"]+)\"[^>]*>(?P<title>[^<]+)</a>(?:(?!class=\"gem-c-document-list__item(?=\\s|\")).){0,700}?<time\\s+datetime=\"(?P<date>[^\"]+)\"",
+    "date_regex": "<meta\\s+name=\"govuk:first-published-at\"\\s+content=\"(?P<date>[^\"]+)\"",
+    "terms": "tariff notice",
+    "strict_terms": true,
+    "timeout": 9,
+    "limit": 5
+  },
+  {
+    "market": "sg",
+    "name": "新加坡海事港务局·港区作业与通关通知原文",
+    "index": "https://www.mpa.gov.sg/feeds/media-releases",
+    "hosts": [
+      "mpa.gov.sg"
+    ],
+    "href": "^/media-centre/details/[^?#]+$",
+    "terms": "scheduled maintenance for ica system|marine soil investigation works at jurong island off .*jetty|\\bport clearance\\b|dredging works at .{0,75}\\bjetty\\b|\\b(?:temporary|complete) (?:port|channel) closure\\b|\\b(?:suspension|extension|implementation) of (?:port|cargo|trade|import|export)\\b|\\bmaritime declaration of health\\b|\\b(?:bunker|cargo|shipping|container|port operations|jetty|fairway|berth)\\b",
+    "strict_terms": true,
+    "metadata_date": false,
+    "date_from_index": true,
+    "timeout": 9,
+    "limit": 4,
+    "formats": [
+      "%d %b %Y",
+      "%d %B %Y"
+    ]
+  }
+]

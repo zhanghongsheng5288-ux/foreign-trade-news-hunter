@@ -1,0 +1,54 @@
+[
+  {
+    "market": "bn",
+    "name": "文莱海事及港务局·港费及清关通告",
+    "index": "https://mpabd.gov.bn/port-notices/",
+    "hosts": [
+      "mpabd.gov.bn"
+    ],
+    "href": "^/wp-content/uploads/[^?#]+\\.pdf$",
+    "index_rows": "(?is)<tr\\b[^>]*>\\s*<td\\b[^>]*>\\s*<a\\s+href=\"(?P<url>https://mpabd\\.gov\\.bn/[^\"]+\\.pdf)\"[^>]*>(?P<title>[^<]+)</a>\\s*</td>\\s*<td\\b[^>]*>\\s*BC/\\d{2}/\\d{4}\\s*</td>\\s*<td\\b[^>]*>\\s*(?P<date>\\d{1,2}(?:st|nd|rd|th)?\\s+[A-Za-z]{3,9}\\s+\\d{4})\\s*</td>",
+    "title_regex": "(?im)^\\s*(?P<title>(?:NOTIFICATION\\s+OF\\s+TEMPORARY\\s+SUSPENSION\\s+OF\\s+REVISED\\s+TARIFF\\s+PORT\\s+NOTICE\\s+NO\\.?\\s+BC\\s*/\\s*\\d{2}\\s*/\\s*\\d{4}|(?:REVISION\\s+OF\\s+TOWAGE\\s+TARIFF|REVISED\\s+TOWAGE\\s+TARIFF)\\b[^\\n]*|PORT\\s+CLEARANCE\\s+APPLICATION\\b[^\\n]*))",
+    "terms": "\\b(?:port clearance|port notice|towage tariff|fuel surcharge|port (?:fees|charges)|revised tariff)\\b",
+    "formats": [
+      "%d %B %Y",
+      "%d %b %Y",
+      "%dst %B %Y",
+      "%dnd %B %Y",
+      "%drd %B %Y",
+      "%dth %B %Y"
+    ],
+    "strict_terms": true,
+    "date_from_index": true,
+    "pdf": true,
+    "ocr_pdf": true,
+    "timeout": 24,
+    "limit": 2
+  },
+  {
+    "market": "bn",
+    "name": "文莱海事及港务局·港区通航作业通告",
+    "index": "https://mpabd.gov.bn/notice-to-mariners-{year}/",
+    "hosts": [
+      "mpabd.gov.bn"
+    ],
+    "href": "^/wp-content/uploads/[^?#]+\\.pdf$",
+    "index_rows": "(?is)<tr\\b[^>]*>\\s*<td[^>]*>(?:(?!</td>).){0,350}</td>\\s*<td[^>]*>\\s*(?:<p\\b[^>]*>\\s*)?<a href=\"(?P<url>https://mpabd\\.gov\\.bn/[^\"]+\\.pdf)\"[^>]*>(?P<title>(?:(?!</a>).)+)</a>(?:(?!</td>).)*</td>\\s*<td[^>]*>(?:\\s|<[^>]+>|&nbsp;)*(?P<date>\\d{1,2}(?:st|nd|rd|th)?\\s+[A-Za-z]{3,9}\\s+\\d{4})\\s*(?:</span>\\s*)?</td>",
+    "title_regex": "(?im)^\\s*(?P<title>(?:TEMPORARY\\s+CLOSURE\\s+OF\\s+MUARA\\s+CHANNEL(?:\\s+AND\\s+MUARA\\s+PORT\\s+WATER)?|FENDER\\s+REPAIR,?\\s+REMOVAL\\s+AND\\s+INSTALLATION\\s+WORKS\\s+AT\\s+MPABD\\s+KUALA\\s+BELAIT\\s+WHARF(?:\\s+AND\\s+MPABD\\s+SERASA\\s+FERRY\\s+TERMINAL)?|OFFSHORE\\s+CONSTRUCTION\\s+AND\\s+DREDGING\\s+WORKS\\s+AT\\s+PULAU\\s+MUARA\\s+BESAR))",
+    "terms": "temporary\\s+closure\\s+of\\s+muara\\s+channel|fender\\s+repair,?\\s+removal\\s+and\\s+installation|offshore\\s+construction\\s+and\\s+dredging\\s+works\\s+at\\s+pulau\\s+muara\\s+besar",
+    "formats": [
+      "%d %b %Y",
+      "%d %B %Y",
+      "%d %m %Y"
+    ],
+    "strict_terms": true,
+    "date_from_index": true,
+    "pdf": true,
+    "ocr_pdf": true,
+    "timeout": 16,
+    "limit": 2,
+    "months": {
+      "sept": 9
+    }
+  }
+]

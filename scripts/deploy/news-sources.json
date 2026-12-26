@@ -1,0 +1,17 @@
+[
+  {"id":"wto","label":"世界贸易组织","region":"全球","url":"https://www.wto.org/library/rss/latest_news_e.xml","kind":"rss","scope":"trade"},
+  {"id":"eu_tax","label":"欧盟税务与海关总司","region":"欧洲","url":"https://taxation-customs.ec.europa.eu/node/2/rss_en","kind":"rss","scope":"trade"},
+  {"id":"eu_trade","label":"欧盟贸易总司","region":"欧洲","url":"https://policy.trade.ec.europa.eu/node/2/rss_en","kind":"rss","scope":"trade"},
+  {"id":"eu_commission","label":"欧盟委员会","region":"欧洲","url":"https://commission.europa.eu/node/2/rss_en","kind":"rss"},
+  {"id":"uk_trade","market_id":"gb","label":"英国商业和贸易部","region":"欧洲","url":"https://www.gov.uk/search/news-and-communications.atom?organisations%5B%5D=department-for-business-and-trade","kind":"govuk_atom"},
+  {"id":"uk_hmrc","market_id":"gb","label":"英国税务与海关总署","region":"欧洲","url":"https://www.gov.uk/search/news-and-communications.atom?organisations%5B%5D=hm-revenue-customs","kind":"govuk_atom"},
+  {"id":"us_trade_register","market_id":"us","label":"美国联邦公报贸易管理局栏目","region":"北美","url":"https://www.federalregister.gov/api/v1/documents.json?per_page=40&order=newest&conditions%5Bagencies%5D%5B%5D=international-trade-administration","kind":"federal_register","scope":"trade"},
+  {"id":"us_cpsc","market_id":"us","label":"美国消费品安全委员会召回公告","region":"北美","url":"https://www.cpsc.gov/Newsroom/CPSC-RSS-Feed/Recalls-RSS","kind":"rss","scope":"trade"},
+  {"id":"hong_kong","market_id":"hk","label":"中国香港政府新闻处","region":"东亚及东南亚","url":"https://www.info.gov.hk/gia/rss/general_zh.xml","kind":"rss"},
+  {"id":"singapore_mpa","market_id":"sg","label":"新加坡海事及港务管理局","region":"东亚及东南亚","url":"https://www.mpa.gov.sg/feeds/media-releases","kind":"rss","scope":"trade"},
+  {"id":"india_pib","market_id":"in","label":"印度政府新闻局","region":"南亚","url":"https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3","kind":"rss"},
+  {"id":"brazil_mdic","market_id":"br","label":"巴西发展、工业、商业和服务部外贸栏目","region":"拉美","url":"https://www.gov.br/mdic/pt-br/assuntos/comercio-exterior/noticias/RSS","kind":"rss","scope":"trade"},
+  {"id":"south_africa","market_id":"za","label":"南非政府新闻处","region":"非洲","url":"https://www.gov.za/rss.xml","kind":"rss"},
+  {"id":"south_africa_sars","market_id":"za","label":"南非税务局","region":"非洲","url":"https://www.sars.gov.za/feed/?post_type=latest_news","kind":"rss"},
+  {"id":"new_zealand","market_id":"nz","label":"新西兰政府新闻处","region":"大洋洲","url":"https://www.beehive.govt.nz/rss.xml","kind":"rss"}
+]
