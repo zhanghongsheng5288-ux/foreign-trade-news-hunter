@@ -2,7 +2,7 @@
 
 把全球货物贸易新闻整理成中文早报。适合做进出口的业务人员，用于跟踪关税、海关、产品召回、港口和跨境供应变化。
 
-**v1.0.0-beta.1 · 公开测试版**　[下载 Skill 压缩包](https://github.com/zhanghongsheng5288-ux/foreign-trade-news-hunter/releases/download/v1.0.0-beta.1/foreign-trade-news-hunter-v1.0.0-beta.1.zip) · [安装与排查](references/runtime-operations.md) · [市场清单](references/markets.md) · [MIT 许可证](LICENSE)
+**v1.0.0-beta.2 · 公开测试版**　[下载 Skill 压缩包](https://github.com/zhanghongsheng5288-ux/foreign-trade-news-hunter/releases/download/v1.0.0-beta.2/foreign-trade-news-hunter-v1.0.0-beta.2.zip) · [安装与排查](references/runtime-operations.md) · [市场清单](references/markets.md) · [MIT 许可证](LICENSE)
 
 ## 第一次用
 

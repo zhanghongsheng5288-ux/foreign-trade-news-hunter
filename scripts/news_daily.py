@@ -257,6 +257,7 @@ def fetch_source(source: Source, window: date) -> tuple[Check, list[Notice]]:
     dates = []
     notices = []
     uncertain = 0
+    reference_day = max(window, datetime.now(BEIJING).date())
     for raw_title, raw_summary, raw_path, raw_date in rows:
         if not all(isinstance(value, str) for value in (raw_title, raw_summary, raw_path, raw_date)):
             uncertain += 1
@@ -282,6 +283,9 @@ def fetch_source(source: Source, window: date) -> tuple[Check, list[Notice]]:
                 # Sorting key only. Never emit an invented time for a local calendar date.
                 notices.append(Notice(source, title, summary, url, datetime.combine(
                     local, time.min, tzinfo=BEIJING), "local_day", local.isoformat()))
+            continue
+        if (stamped.date() - reference_day).days > 1:
+            uncertain += 1
             continue
         dates.append(stamped.date())
         topical = source.scope == "trade" or TRADE_TERMS.search(title)

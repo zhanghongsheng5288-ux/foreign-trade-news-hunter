@@ -517,6 +517,8 @@ def scan_source(source: LocalSource, market, window: date) -> SourceResult:
     candidates = {}
     readable = 0
     dated = set()
+    # Allow calendar-day differences across time zones, never infer a corrected year.
+    reference_day = max(window, datetime.now(BEIJING).date())
     for address in indexes:
         try:
             items = index_items(source, address, fetch(address, source.hosts, timeout=source.timeout))
@@ -528,6 +530,9 @@ def scan_source(source: LocalSource, market, window: date) -> SourceResult:
             continue
         readable += 1
         for item in items:
+            if item.published and (effective_day(item.published) - reference_day).days > 1:
+                issues.append("目录发布日期异常，未计入日期覆盖")
+                continue
             old = candidates.get(item.url)
             if old is None or (not old.title and item.title) or (old.published is None and item.published is not None):
                 candidates[item.url] = item
@@ -554,9 +559,12 @@ def scan_source(source: LocalSource, market, window: date) -> SourceResult:
         except (OSError, ValueError, HTTPException, EOFError) as error:
             failures.append(reason(error))
             continue
-        examined += 1
         stamp = original.published
         day = effective_day(stamp)
+        if (day - reference_day).days > 1:
+            failures.append("原文发布日期异常，未计入日期覆盖")
+            continue
+        examined += 1
         published_days.add(day)
         if day == window:
             precise = isinstance(stamp, datetime)

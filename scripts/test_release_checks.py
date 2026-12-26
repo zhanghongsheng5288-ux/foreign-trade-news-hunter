@@ -107,6 +107,33 @@ class ReleaseChecks(unittest.TestCase):
             self.assertEqual((row["found"], row["originals"], row["feed_candidates"]), (1, 1, 0))
             self.assertEqual(daily.deduplicate(items)[0].title, "market")
 
+    def test_malformed_future_year_cannot_extend_archive_coverage(self):
+        src = SOURCES["bn"][0]
+        rows = [
+            local.Publication("Archive", "https://example.test/a", date(2026, 1, 23)),
+            local.Publication("Archive", "https://example.test/b", date(2926, 12, 4)),
+            local.Publication("Undated", "https://example.test/c", None),
+        ]
+        with patch.object(local, "fetch", return_value=""), patch.object(local, "index_items", return_value=rows), \
+             patch.object(local, "verify", return_value=rows[1]):
+            detail = local.scan_source(src, None, DAY).detail
+        self.assertEqual(detail["date_to"], "2026-01-23")
+        self.assertFalse(detail["covered"])
+        self.assertEqual(detail["verified_originals"], 0)
+        self.assertTrue(any("异常" in issue for issue in detail["issues"]))
+
+    def test_future_year_does_not_cover_a_gap_in_feed(self):
+        feed = daily.Source("test", "Port", "Asia", "https://example.test/rss", "rss")
+        entries = [("Trade", "", "https://example.test/" + d, d + "T12:00:00+08:00")
+                   for d in ("2026-01-23", "2926-12-04")]
+        with patch.object(daily, "build_opener") as op, patch.object(daily, "feed_entries", return_value=entries):
+            op.return_value.open.return_value = BytesIO(b"test")
+            check, items = daily.fetch_source(feed, DAY)
+        self.assertEqual(check.state, "incomplete")
+        self.assertEqual(check.newest, "2026-01-23")
+        self.assertEqual(check.uncertain_dates, 1)
+        self.assertEqual(items, [])
+
     def test_pdf_attachment_must_match_notice(self):
         src = SOURCES["sg"][0]
         url = "https://www.mpa.gov.sg/media-centre/details/test"
